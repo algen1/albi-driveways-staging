@@ -24,6 +24,7 @@ BA=[("https://static.wixstatic.com/media/cc9fca_b73773f62448434d98a93dc7378d1e43
     (274,205,"Front garden to herringbone block-paving driveway")]
 TEL='tel:+447909600964'; WA='https://wa.me/447909600964'; MAIL='mailto:albidriveways@gmail.com'
 GBP='https://www.google.com/maps/place/Albi+Driveways+-+Patio,+Fencing+%26+Turfing/data=!4m2!3m1!1s0x48766d16af9b7369:0x182d48ddaf469a42'
+AREA_LINE="Covering Ruislip, Harrow, Uxbridge, Watford and anywhere within about 45 minutes' drive of Ruislip."
 AREAS=["Ruislip","Eastcote","Ickenham","Northwood","Pinner","Harrow","Wembley","Hillingdon","Uxbridge","Watford","Mill Hill"]
 def P(t): return f'<mark class="ph">[PLACEHOLDER: {html.escape(t)}]</mark>'
 PH=set()
@@ -69,7 +70,7 @@ def page(slug,title,desc,body,schema=None,active=''):
   <div class="ctas"><a class="btn btn-dark" href="{L('contact/')}">Get a free quote</a><a class="btn btn-ghost" href="{TEL}">📞 07909 600964</a><a class="btn btn-wa" href="{WA}">💬 WhatsApp</a></div>
 </div></div>
 <footer><div class="wrap"><div class="cols">
-<div><div class="brand"><img src="{LOGO}" alt=""><span style="color:#fff">ALBI <em>DRIVEWAYS</em></span></div><p style="margin-top:12px">Family-run block-paving driveways, patios, fencing and turfing, based in Ruislip (HA4).</p></div>
+<div><div class="brand"><img src="{LOGO}" alt=""><span style="color:#fff">ALBI <em>DRIVEWAYS</em></span></div><p style="margin-top:12px">Family-run block-paving driveways, patios, fencing and turfing, based in Ruislip (HA4).</p><p class="area-line">{AREA_LINE}</p></div>
 <div><h4>Services</h4><a href="{L('driveways/')}">Driveways</a><a href="{L('patios/')}">Patios</a><a href="{L('fencing/')}">Fencing</a><a href="{L('turfing-garden/')}">Turfing &amp; garden work</a><a href="{L('brickwork/')}">Brickwork (unconfirmed)</a></div>
 <div><h4>Local pages</h4><a href="{L('driveways-ruislip/')}">Driveways Ruislip</a><a href="{L('driveways-eastcote/')}">Driveways Eastcote</a><a href="{L('driveways-pinner/')}">Driveways Pinner</a><a href="{L('fencing-ruislip/')}">Fencing Ruislip</a><a href="{L('fencing-northwood/')}">Fencing Northwood</a><a href="{L('areas-we-cover/')}">All areas</a></div>
 <div><h4>Contact</h4><a href="{TEL}">07909 600964</a><a href="{WA}">WhatsApp</a><a href="{MAIL}">albidriveways@gmail.com</a><a href="{L('contact/')}">Free quote form</a><a href="https://www.instagram.com/albidriveways/">Instagram</a><a href="https://www.facebook.com/albidriveway">Facebook</a><a href="{GBP}">Google reviews</a></div>
@@ -166,8 +167,8 @@ home+=sec(f'''<div class="why"><img loading="lazy" src="{U(103,1000,750)}" alt="
 home+=sec(f'<p class="eyebrow">Recent work</p><h2>See our work</h2><p class="lead">Have a look at our before-and-after photos to see the difference a new driveway, patio or fence can make.</p>'+gallery(['drive'],4)+gallery(['patio','fence','turf'],2)+f'<p style="margin-top:22px"><a class="btn btn-dark" href="{{{{R}}}}before-afters/">See all our work &amp; before-and-afters →</a></p>')
 home+=sec(ba(BA[2:])+'','alt')
 home+=sec(f'<div class="rev-head"><div><p class="eyebrow">Reviews</p><h2>What our customers say</h2></div><div class="score"><div class="n">5.0</div><div><div class="stars">★★★★★</div><div class="g">from 160 Google reviews {RC}</div></div></div></div>'+review_ph(3)+f' <a href="{{{{R}}}}reviews/">More reviews →</a>')
-home+=sec(f'<div class="areas"><div><p class="eyebrow">Where we work</p><h2>Areas we cover</h2><p class="lead">We work across Ruislip, Eastcote, Ickenham, Northwood, Pinner, Harrow, Wembley, Hillingdon, Uxbridge, Watford and Mill Hill.</p>{chips(TOWNLINKS)}<p style="margin-top:18px"><a class="btn btn-dark" href="{{{{R}}}}areas-we-cover/">See all areas →</a></p></div><img class="rimg" loading="lazy" src="{U(212,900,675)}" alt="{ALT["drive"]}"></div>','alt')
-hfaq=[("Do you give free quotes?","Yes, every quote is free and there is no obligation."),("Which areas do you cover?","Ruislip, Eastcote, Ickenham, Northwood, Pinner, Harrow, Wembley, Hillingdon, Uxbridge, Watford and Mill Hill. If you are close to these, just ask."),("What materials do you use?","We use quality materials, including Marshalls bricks."),("Is your work guaranteed?","Yes. All our work comes with our guarantee. "+G),("Can I send photos on WhatsApp?","Yes – send photos of your driveway or garden to 07909 600964. "+ph("confirm WhatsApp is used on 07909 600964"))]
+home+=sec(f'<div class="areas"><div><p class="eyebrow">Where we work</p><h2>Areas we cover</h2><p class="lead">{AREA_LINE}</p>{chips(TOWNLINKS)}<p style="margin-top:18px"><a class="btn btn-dark" href="{{{{R}}}}areas-we-cover/">See all areas →</a></p></div><img class="rimg" loading="lazy" src="{U(212,900,675)}" alt="{ALT["drive"]}"></div>','alt')
+hfaq=[("Do you give free quotes?","Yes, every quote is free and there is no obligation."),("Which areas do you cover?",AREA_LINE+" If you are not sure, just ask."),("What materials do you use?","We use quality materials, including Marshalls bricks."),("Is your work guaranteed?","Yes. All our work comes with our guarantee. "+G),("Can I send photos on WhatsApp?","Yes – send photos of your driveway or garden to 07909 600964. "+ph("confirm WhatsApp is used on 07909 600964"))]
 home+=sec('<p class="eyebrow center">FAQ</p><h2 class="center">Common questions</h2>'+faq(hfaq))
 page('', 'Driveways, Patios & Fencing Ruislip | Albi Driveways',"Block paving driveways, patios & fencing in Ruislip, Pinner, Harrow, Uxbridge & Watford. 27+ years' experience, guaranteed work. Free, no-obligation quote.",home,[LB],'')
 
@@ -184,7 +185,7 @@ b+=sec(f'''<h2>Planning your new driveway</h2><p>Every home is different, so it 
 b+=sec('<h2>Recent driveways</h2>'+project_ph('drive',12)+f'<p style="margin-top:18px"><a href="{{{{R}}}}before-afters/">More before-and-after photos →</a></p>')
 b+=pgsec('drive','driveway')
 b+=sec('<h2>What our customers say</h2>'+review_ph(2,' about a driveway'),'alt')
-b+=sec(f'<h2>Areas we cover for driveways</h2><p>We lay driveways in Ruislip, Eastcote, Ickenham, Northwood, Pinner, Harrow, Wembley, Hillingdon, Uxbridge, Watford and Mill Hill.</p><p class="links-row">Local pages: <a href="{{{{R}}}}driveways-ruislip/">Driveways in Ruislip</a> · <a href="{{{{R}}}}driveways-eastcote/">Driveways in Eastcote</a> · <a href="{{{{R}}}}driveways-pinner/">Driveways in Pinner</a> · <a href="{{{{R}}}}areas-we-cover/">All areas</a></p>')
+b+=sec(f'<h2>Areas we cover for driveways</h2><p>{AREA_LINE}</p><p class="links-row">Local pages: <a href="{{{{R}}}}driveways-ruislip/">Driveways in Ruislip</a> · <a href="{{{{R}}}}driveways-eastcote/">Driveways in Eastcote</a> · <a href="{{{{R}}}}driveways-pinner/">Driveways in Pinner</a> · <a href="{{{{R}}}}areas-we-cover/">All areas</a></p>')
 b+=sec('<h2>Driveway FAQs</h2>'+faq(dfaq)+cta('Ready for a new driveway?'),'alt')
 page('driveways','Block Paving Driveways Ruislip & Harrow | Albi Driveways',"New block-paving driveways in Ruislip, Eastcote, Northwood, Pinner, Harrow & Watford. Marshalls bricks, guaranteed work, 27+ years. Get your free quote.",b,[faqschema(dfaq)],'driveways/')
 
@@ -197,7 +198,7 @@ b+=sec(f'<div class="two-col"><div><h2>Quality that lasts</h2><p>We take pride i
 b+=sec('<h2>Recent patios</h2>'+project_ph('patio',12)+f'<p style="margin-top:18px"><a href="{{{{R}}}}before-afters/">More before-and-after photos →</a></p>')
 b+=pgsec('patio','patio')
 b+=sec('<h2>What our customers say</h2>'+review_ph(2,' about a patio'),'alt')
-b+=sec(f'<h2>Areas we cover for patios</h2><p>We lay patios in Ruislip, Eastcote, Ickenham, Northwood, Pinner, Harrow, Wembley, Hillingdon, Uxbridge, Watford and Mill Hill. <a href="{{{{R}}}}areas-we-cover/">All areas</a></p>')
+b+=sec(f'<h2>Areas we cover for patios</h2><p>{AREA_LINE} <a href="{{{{R}}}}areas-we-cover/">All areas</a></p>')
 b+=sec('<h2>Patio FAQs</h2>'+faq(pfaq)+cta('Planning a new patio?'),'alt')
 page('patios','Patios Ruislip, Pinner & Harrow | Albi Driveways',"Patios designed and laid across Ruislip, Ickenham, Northwood, Pinner, Harrow & Mill Hill. Neat finish, guaranteed work, 27+ years. Free quote today.",b,[faqschema(pfaq)],'patios/')
 
@@ -210,7 +211,7 @@ b+=sec(f'''<h2>Things to think about before you replace a fence</h2>{ul(["<b>Who
 b+=sec('<h2>Recent fencing</h2>'+project_ph('fence',12))
 b+=pgsec('fence','fencing')
 b+=sec('<h2>What our customers say</h2>'+review_ph(2,' about fencing'),'alt')
-b+=sec(f'<h2>Areas we cover for fencing</h2><p>We put up fencing in Ruislip, Eastcote, Ickenham, Northwood, Pinner, Harrow, Wembley, Hillingdon, Uxbridge, Watford and Mill Hill.</p><p class="links-row">Local pages: <a href="{{{{R}}}}fencing-ruislip/">Fencing in Ruislip</a> · <a href="{{{{R}}}}fencing-northwood/">Fencing in Northwood</a> · <a href="{{{{R}}}}areas-we-cover/">All areas</a></p>')
+b+=sec(f'<h2>Areas we cover for fencing</h2><p>{AREA_LINE}</p><p class="links-row">Local pages: <a href="{{{{R}}}}fencing-ruislip/">Fencing in Ruislip</a> · <a href="{{{{R}}}}fencing-northwood/">Fencing in Northwood</a> · <a href="{{{{R}}}}areas-we-cover/">All areas</a></p>')
 b+=sec('<h2>Fencing FAQs</h2>'+faq(ffaq)+cta('Need a new fence?'),'alt')
 page('fencing','Fencing Ruislip, Northwood & Uxbridge | Albi Driveways',"Garden fencing installed and replaced in Ruislip, Eastcote, Ickenham, Northwood, Hillingdon & Uxbridge. 27+ years, guaranteed work. Free quote.",b,[faqschema([x for x in ffaq if 'take away' not in x[0]])],'fencing/')
 
@@ -223,7 +224,7 @@ b+=sec(f'<div class="two-col"><div><h2>Looking after your new lawn</h2><p>New tu
 b+=sec('<h2>Recent garden work</h2>'+project_ph('turf',10)+'<h3 style="margin-top:30px">Before &amp; after</h3>'+ba(BA[1:2]))
 b+=pgsec('turf','turfing and garden')
 b+=sec('<h2>What our customers say</h2>'+review_ph(2,' about turfing/garden work'),'alt')
-b+=sec(f'<h2>Areas we cover</h2><p>We lay turf and carry out garden work in Ruislip, Eastcote, Ickenham, Northwood, Pinner, Harrow, Wembley, Hillingdon, Uxbridge, Watford and Mill Hill. <a href="{{{{R}}}}areas-we-cover/">All areas</a></p>')
+b+=sec(f'<h2>Areas we cover</h2><p>{AREA_LINE} <a href="{{{{R}}}}areas-we-cover/">All areas</a></p>')
 b+=sec('<h2>Turfing FAQs</h2>'+faq(tfaq)+cta('Want a lawn you will love?'),'alt')
 page('turfing-garden','Turfing & Garden Work Ruislip & Harrow | Albi Driveways',"New lawns, turfing and garden work in Ruislip, Pinner, Harrow, Wembley & Watford. A local team with 27+ years' experience. Free, no-obligation quote.",b,[faqschema(tfaq)],'turfing-garden/')
 
@@ -231,17 +232,13 @@ page('turfing-garden','Turfing & Garden Work Ruislip & Harrow | Albi Driveways',
 b=f'''<section class="hero hero-s"><img src="{U(128,1920,900)}" alt="Charcoal block-paving driveway"><div class="wrap two"><div><p class="eyebrow light">Free quote</p><h1>Get Your Free, <span>No-Obligation Quote</span></h1><p class="sub">Thinking about a new driveway, patio, fence or lawn? Tell us a little about your project and we will get back to you to arrange a free visit and quote {ph('confirm typical response time, e.g. “within one working day”')}.</p><p class="sub">There is no pressure and no obligation, just honest advice and a clear price.</p></div>{quoteform('contact')}</div></section>'''
 b+=sec(f'''<div class="grid3"><div class="rev"><h3>Prefer to talk?</h3><p><b>Call or WhatsApp:</b> <a href="{TEL}">07909 600964</a> {ph('confirm WhatsApp is used on 07909 600964')}<br><b>Email:</b> <a href="{MAIL}">albidriveways@gmail.com</a><br><b>Hours:</b> {ph('confirm working hours (directory lists Mon–Sat 8am–6pm)')}</p><div class="ctas"><a class="btn btn-dark" href="{TEL}">📞 Call</a><a class="btn btn-wa" href="{WA}">💬 WhatsApp</a></div></div>
 <div class="rev"><h3>What happens next?</h3><ol class="plain"><li><b>We get in touch</b> to talk through your project and book a convenient time to visit.</li><li><b>We visit and measure up</b>, and talk through options with you.</li><li><b>You get a clear, written quote</b> {ph('confirm quotes are written')} with no obligation.</li></ol></div>
-<div class="rev"><h3>Areas we cover</h3><p>Based in Ruislip (HA4), we work across Ruislip, Eastcote, Ickenham, Northwood, Pinner, Harrow, Wembley, Hillingdon, Uxbridge, Watford and Mill Hill. <a href="{{{{R}}}}areas-we-cover/">See all areas</a></p><h3 style="margin-top:14px">Why choose us</h3><p>27+ years' experience {Y} · Marshalls bricks · Guaranteed work {G} · Rated five stars by 160 customers on Google {RC}</p></div></div>''')
+<div class="rev"><h3>Areas we cover</h3><p>{AREA_LINE} <a href="{{{{R}}}}areas-we-cover/">See all areas</a></p><h3 style="margin-top:14px">Why choose us</h3><p>27+ years' experience {Y} · Marshalls bricks · Guaranteed work {G} · Rated five stars by 160 customers on Google {RC}</p></div></div>''')
 page('contact','Free Driveway & Patio Quote | Contact Albi Driveways',"Request a free, no-obligation quote for a driveway, patio, fencing or turfing in Ruislip, Harrow, Uxbridge, Watford & nearby. Call or email us today.",b,None,'contact/')
 
-# ---------- AREAS
-rows=[("Ruislip (incl. Ruislip Manor &amp; South Ruislip)","HA4",'<a href="{{R}}driveways-ruislip/">Driveways in Ruislip</a> · <a href="{{R}}fencing-ruislip/">Fencing in Ruislip</a>'),("Eastcote","HA5",'<a href="{{R}}driveways-eastcote/">Driveways in Eastcote</a>'),("Ickenham","UB10","(page coming soon)"),("Northwood (incl. Northwood Hills)","HA6",'<a href="{{R}}fencing-northwood/">Fencing in Northwood</a>'),("Pinner","HA5",'<a href="{{R}}driveways-pinner/">Driveways in Pinner</a>'),("Harrow","HA1, HA2, HA3","(page coming soon)"),("Wembley","HA0, HA9","(page coming soon)"),("Hillingdon","UB8, UB10","(page coming soon)"),("Uxbridge","UB8","(page coming soon)"),("Watford","WD17, WD18, WD19, WD24, WD25","(page coming soon)"),("Mill Hill","NW7","(page coming soon)")]
-tbl='<div class="tbl"><table><thead><tr><th>Area</th><th>Postcodes (main)</th><th>Local pages</th></tr></thead><tbody>'+''.join(f'<tr><td>{a}</td><td>{p}</td><td>{l}</td></tr>' for a,p,l in rows)+'</tbody></table></div>'
-b=hero(212,'Areas we cover','Areas We Cover in <span>North West London and Watford</span>',f"Albi Driveways is based in Ruislip (HA4), and we have been working for homeowners across North West London and the Watford area for more than 27 years {Y}. Wherever you are in the areas below, we offer the same thing: quality workmanship, Marshalls bricks, guaranteed work and a free, no-obligation quote.")
-b+=sec(f'<h2>Towns and postcodes we cover</h2>{tbl}<p class="note">{ph("confirm postcode lists and that you work in all 11 areas regularly")}</p>')
-b+=sec(f'<div class="two-col"><div><h2>Our services in every area</h2>{ul(["<b>Block-paving driveways</b> – <a href=\"{{R}}driveways/\">Driveways</a>","<b>Patios</b> – <a href=\"{{R}}patios/\">Patios</a>","<b>Fencing</b> – <a href=\"{{R}}fencing/\">Fencing</a>","<b>Turfing and garden work</b> – <a href=\"{{R}}turfing-garden/\">Turfing &amp; Garden</a>"])}</div><div><h2>Local knowledge</h2><p>Working locally for so long means we know the area. Many homes around Ruislip, Eastcote and Pinner are 1920s and 1930s semi-detached and terraced houses, where the front garden is often turned into a driveway. Northwood and parts of Pinner have larger detached homes with bigger gardens. Harrow, Wembley and Watford have a real mix. Whatever your home, we will design a driveway, patio or fence that suits it.</p></div></div>','alt')
-b+=sec(f'<div class="mapbox">{ph("optional: embed a map of the service area")}</div><h2 style="margin-top:36px">Not sure if we cover you?</h2><p>If your area is close to the ones listed, just ask. Call <a href="{TEL}"><b>07909 600964</b></a> or email <a href="{MAIL}"><b>albidriveways@gmail.com</b></a>.</p><p style="margin-top:16px"><a class="btn btn-red" href="{{{{R}}}}contact/">Get a Free Quote</a></p>')
-page('areas-we-cover','Areas We Cover – Ruislip to Watford | Albi Driveways',"Driveways, patios, fencing and turfing in Ruislip, Eastcote, Ickenham, Northwood, Pinner, Harrow, Wembley, Hillingdon, Uxbridge, Watford & Mill Hill.",b,None,'areas-we-cover/')
+# ---------- AREAS (kept simple at the owner's request: short intro, compact town list, 45-minute line, quote CTA)
+b=hero(212,'Areas we cover','Areas We <span>Cover</span>',f"Albi Driveways is based in Ruislip and has worked for homeowners across North West London and the Watford area for more than 27 years {Y}. Wherever you are, you get the same quality work and a free, no-obligation quote.")
+b+=sec(f'<h2>Main towns we cover</h2>{chips(TOWNLINKS)}<p class="lead" style="margin-top:18px">We also travel further out, to anywhere within about 45 minutes\' drive of Ruislip, such as Southall, Sudbury, Chiswick and Notting Hill Gate.</p>'+cta('Not sure if we cover you? Just ask.'))
+page('areas-we-cover','Areas We Cover – Ruislip to Watford | Albi Driveways',"Driveways, patios, fencing and turfing in Ruislip, Harrow, Uxbridge, Watford and anywhere within about 45 minutes' drive of Ruislip. Free, no-obligation quotes.",b,None,'areas-we-cover/')
 
 # ---------- TOWN PAGES
 def town(slug,title,desc,h1,img,k,intro,blocks,local,town_,why,also,nearby,svc,svctype):

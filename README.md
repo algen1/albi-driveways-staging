@@ -43,6 +43,9 @@ docs/screenshots/       key screenshots of the staging site
 
 ## How to edit
 
+**Areas.** Keep it simple, as the owner asked. The one-line area statement is `AREA_LINE` near the top of `src/build.py`. It appears in the footer, on the home page, the contact page and the four service pages. The Areas page has a short intro, the town chips (`AREAS`, linking to the town pages through `TOWNLINKS`), a 45-minute line and a quote CTA. Only name towns already on the site or confirmed by the owner (confirmed further out: Southall, Sudbury, Harrow, Chiswick and Notting Hill Gate). Do not add postcode lists.
+
+
 **Copy and page structure.** All the text is in `src/build.py`:
 - One block per page, marked with a comment such as `# ---------- TURFING`.
 - Shared helpers: `hero()`, `sec()`, `faq()`, `cta()`, `review_ph()`, `town()`.
@@ -82,7 +85,7 @@ How the URLs are used:
 ## Rebuild
 
 ```bash
-python3 src/build.py          # wipes and regenerates dist/, prints "52 placeholders"
+python3 src/build.py          # wipes and regenerates dist/, prints "50 placeholders"
 git status                    # shows exactly which built pages changed
 ```
 
@@ -147,7 +150,7 @@ Wix CLI docs:
 > [!WARNING]
 > **Never connect albidriveways.com or any other domain. Never upload or release to `63f40276-7f3c-4d30-aab8-94b92b51ac2e` (the live site) or to "My Site 1". Keep `<meta name="robots" content="noindex, nofollow">` on every page.**
 
-## Open placeholders (52)
+## Open placeholders (50)
 
 These need confirming by the owner before any of this content could go live. The list is regenerated in `src/data/placeholders.json` on every build.
 
@@ -182,24 +185,22 @@ These need confirming by the owner before any of this content could go live. The
 29. confirm how bricks are chosen/matched
 30. confirm patio materials offered
 31. confirm planning wording
-32. confirm postcode lists and that you work in all 11 areas regularly
-33. confirm quotes are written
-34. confirm range of colours/patterns offered
-35. confirm removal/disposal included
-36. confirm these steps match how Albi Driveways works
-37. confirm typical driveway duration
-38. confirm typical fencing duration
-39. confirm typical patio duration
-40. confirm typical response time, e.g. “within one working day”
-41. confirm wall types and heights
-42. confirm what help you offer with dropped-kerb applications
-43. confirm whether any extra services (resin, tarmac, gravel, dropped kerbs, drainage, brickwork) are offered
-44. confirm working hours (directory lists Mon–Sat 8am–6pm)
-45. confirm you take on storm repair/replacement call-outs
-46. confirm your lawn aftercare advice
-47. confirm – e.g. “Yes, we remove and dispose of your old fencing as part of the job.”
-48. insurance / accreditations – add only if true (none listed yet)
-49. opening hours in LocalBusiness schema (Mon–Sat 08:00–18:00 is a placeholder)
-50. optional: embed a map of the service area
-51. priceRange "££" in schema – confirm or remove
-52. replace the broken Trustmary widget with a working Google reviews embed, or keep hand-picked quotes
+32. confirm quotes are written
+33. confirm range of colours/patterns offered
+34. confirm removal/disposal included
+35. confirm these steps match how Albi Driveways works
+36. confirm typical driveway duration
+37. confirm typical fencing duration
+38. confirm typical patio duration
+39. confirm typical response time, e.g. “within one working day”
+40. confirm wall types and heights
+41. confirm what help you offer with dropped-kerb applications
+42. confirm whether any extra services (resin, tarmac, gravel, dropped kerbs, drainage, brickwork) are offered
+43. confirm working hours (directory lists Mon–Sat 8am–6pm)
+44. confirm you take on storm repair/replacement call-outs
+45. confirm your lawn aftercare advice
+46. confirm – e.g. “Yes, we remove and dispose of your old fencing as part of the job.”
+47. insurance / accreditations – add only if true (none listed yet)
+48. opening hours in LocalBusiness schema (Mon–Sat 08:00–18:00 is a placeholder)
+49. priceRange "££" in schema – confirm or remove
+50. replace the broken Trustmary widget with a working Google reviews embed, or keep hand-picked quotes

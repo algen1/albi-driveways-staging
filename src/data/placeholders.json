@@ -30,7 +30,6 @@
  "confirm how bricks are chosen/matched",
  "confirm patio materials offered",
  "confirm planning wording",
- "confirm postcode lists and that you work in all 11 areas regularly",
  "confirm quotes are written",
  "confirm range of colours/patterns offered",
  "confirm removal/disposal included",
@@ -48,7 +47,6 @@
  "confirm – e.g. “Yes, we remove and dispose of your old fencing as part of the job.”",
  "insurance / accreditations – add only if true (none listed yet)",
  "opening hours in LocalBusiness schema (Mon–Sat 08:00–18:00 is a placeholder)",
- "optional: embed a map of the service area",
  "priceRange \"££\" in schema – confirm or remove",
  "replace the broken Trustmary widget with a working Google reviews embed, or keep hand-picked quotes"
 ]
