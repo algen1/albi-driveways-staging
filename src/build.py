@@ -238,7 +238,7 @@ page('contact','Free Driveway & Patio Quote | Contact Albi Driveways',"Request a
 # ---------- AREAS (kept simple at the owner's request: short intro, compact town list, 45-minute line, quote CTA)
 b=hero(212,'Areas we cover','Areas We <span>Cover</span>',f"Albi Driveways is based in Ruislip and has worked for homeowners across North West London and the Watford area for more than 27 years {Y}. Wherever you are, you get the same quality work and a free, no-obligation quote.")
 b+=sec(f'<h2>Main towns we cover</h2>{chips(TOWNLINKS)}<p class="lead" style="margin-top:18px">We also travel further out, to anywhere within about 45 minutes\' drive of Ruislip, such as Southall, Sudbury, Chiswick and Notting Hill Gate.</p>'+cta('Not sure if we cover you? Just ask.'))
-page('areas-we-cover','Areas We Cover – Ruislip to Watford | Albi Driveways',"Driveways, patios, fencing and turfing in Ruislip, Harrow, Uxbridge, Watford and anywhere within about 45 minutes' drive of Ruislip. Free, no-obligation quotes.",b,None,'areas-we-cover/')
+page('areas-we-cover','Areas We Cover – Ruislip to Watford | Albi Driveways',"Driveways, patios, fencing and turfing in Ruislip, Eastcote, Ickenham, Northwood, Pinner, Harrow, Wembley, Hillingdon, Uxbridge, Watford & Mill Hill.",b,None,'areas-we-cover/')
 
 # ---------- TOWN PAGES
 def town(slug,title,desc,h1,img,k,intro,blocks,local,town_,why,also,nearby,svc,svctype):
