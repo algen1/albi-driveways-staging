@@ -1,0 +1,30 @@
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Do you really cover Ealing from Ruislip?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. Ealing is roughly 20 minutes' drive from our base outside rush hour, and it is well within the area we cover. Southall is even closer."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Do I need permission for a new driveway in Ealing?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "You will need Ealing Council's approval for a new or wider dropped kerb. Paving more than 5 square metres of a front garden with a surface that does not let water through also needs planning permission, unless the rainwater drains to a lawn or border on your property. Conservation areas can have extra rules."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Do you give free quotes in Ealing?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. Every quote is free and there is no obligation."
+      }
+    }
+  ]
+}

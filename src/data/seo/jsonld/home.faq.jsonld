@@ -1,0 +1,46 @@
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Do you give free quotes?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes, every quote is free and there is no obligation."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Which areas do you cover?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Covering Ruislip, Harrow, Uxbridge, Watford and anywhere within about 45 minutes' drive of Ruislip. If you are not sure, just ask."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What materials do you use?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "We use quality materials, including Marshalls bricks."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Is your work guaranteed?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. All our work comes with our guarantee."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can I send photos on WhatsApp?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes – send photos of your driveway or garden to 07909 600964."
+      }
+    }
+  ]
+}

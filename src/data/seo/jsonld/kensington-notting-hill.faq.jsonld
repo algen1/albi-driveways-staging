@@ -1,0 +1,30 @@
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Do you work in Notting Hill and Kensington even though you are based in Ruislip?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. We regularly travel up to about 45 minutes from Ruislip, and this area is around 25 minutes away outside rush hour. Just tell us your postcode when you ask for a quote."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can you work on a garden that can only be reached through the house?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. We protect your floors and walls, carry materials through carefully and leave everything clean."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Do I need permission to change my front garden?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Possibly. Much of the area is in conservation areas, many homes are listed, and paving more than 5 square metres of a front garden with a surface that does not let water through needs planning permission unless rainwater drains within the property. It is worth checking with the council before work starts."
+      }
+    }
+  ]
+}

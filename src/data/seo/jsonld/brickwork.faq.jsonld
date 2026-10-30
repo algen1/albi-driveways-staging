@@ -1,0 +1,30 @@
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Can you build brick steps as part of a new patio?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. We can design and build brick steps at the same time as your patio, so everything matches."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Do I need planning permission for a garden wall?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Usually not for a low garden wall. In most cases a wall up to 2 metres high needs no planning permission, or 1 metre next to a road or footpath. Listed buildings and some conservation areas have extra rules."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Is your brickwork guaranteed?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. Our work comes with our guarantee."
+      }
+    }
+  ]
+}
