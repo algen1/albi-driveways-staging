@@ -164,8 +164,42 @@ def pgsec(k,label,cls=''):
     return sec(f'<h2>All our {label} photos <span class="count">({len(PG[k])})</span></h2><p class="lead">Every {label} photo from our own job library. Tap or click any photo to see it full size.</p>'+pgrid(k),cls)
 
 STEPSC=ph('confirm these steps match how Albi Driveways works')
-def review_ph(n,what='',more=True):
-    cards='<div class="grid3">'+''.join(f'<div class="rev"><div class="stars">★★★★★</div><p>{ph("add a real Google review"+what+" with first name and town")}</p><small>— Google review</small></div>' for _ in range(n))+'</div>'
+def load_google_reviews():
+    raw=open(os.path.join(ROOT,'docs','google-reviews.md'),encoding='utf-8').read()
+    out={}
+    for block in re.split(r'\n### ',raw)[1:]:
+        lines=block.splitlines()
+        name=re.match(r'\d+\. (.+)$',lines[0]).group(1)
+        rating=next((l for l in lines if l.startswith('- Rating:')),'')
+        if '5 stars' not in rating:
+            continue
+        paras,cur=[],[]
+        for l in lines:
+            if not l.startswith('>'): continue
+            body=l[2:] if l.startswith('> ') else l[1:]
+            if body.strip()=='' and cur:
+                paras.append(' '.join(cur)); cur=[]
+            else:
+                cur.append(body)
+        if cur: paras.append(' '.join(cur))
+        out[name]=' '.join(paras)
+    return out
+GREV=load_google_reviews()
+def cred(name):
+    parts=name.split()
+    if len(parts)==1: return parts[0]
+    last=parts[-1]
+    initial=last if len(last)==1 else last[0]
+    return parts[0]+' '+initial+'.'
+def RQ(*names):
+    items=[]
+    for name in names:
+        assert name in GREV, name
+        items.append((GREV[name],cred(name)))
+    return items
+def review_cards(items, more=True):
+    cls='grid3'+(' rev-1' if len(items)==1 else '')
+    cards=f'<div class="{cls}">'+''.join(f'<div class="rev"><div class="stars">★★★★★</div><p>{html.escape(q)}</p><small>— {html.escape(who)}, Google review</small></div>' for q,who in items)+'</div>'
     btns='<p class="ctas" style="margin-top:18px">'
     if more: btns+='<a class="btn btn-dark" href="{{R}}reviews/">Read more reviews</a>'
     btns+=f'<a class="btn btn-dark" href="{GBP}">Read our reviews on Google</a></p>'
@@ -185,7 +219,7 @@ cards=''.join(f'<article class="svc"><a href="{{{{R}}}}{s}"><img loading="lazy" 
 home+=sec(f'<p class="eyebrow">What we do</p><h2>Our services</h2><p class="lead">Every job starts with a free, no-obligation quote, so you know exactly what you are getting before any work begins.</p><div class="grid4">{cards}</div><p class="note">We also offer drainage.</p>')
 home+=sec(f'''<div class="why"><img loading="lazy" src="{U(103,1000,750)}" alt="{ALT['drive']}"><div><p class="eyebrow">Why us</p><h2>Why homeowners choose Albi Driveways</h2>{ul([f"<b>More than 27 years' experience</b> – we have been doing this for a long time and it shows in the finish.","<b>Quality materials</b> – including Marshalls bricks, chosen to last.",f"<b>10-year guarantee</b> – every job is backed by our 10-year guarantee.","<b>Free, no-obligation quotes</b> – clear pricing with no pressure.",f"<b>Local and trusted</b> – based in Ruislip, with five-star reviews from neighbours across the area."])}</div></div>''','alt')
 home+=sec(f'<p class="eyebrow">Recent work</p><h2>See our work</h2><p class="lead">Have a look at photos of our driveways, patios, fencing and gardens.</p>'+gallery(['drive'],4)+gallery(['patio','fence','turf'],2)+f'<p style="margin-top:22px"><a class="btn btn-dark" href="{{{{R}}}}our-work/">See all our work →</a></p>')
-home+=sec(f'<div class="rev-head"><div><p class="eyebrow">Reviews</p><h2>What our customers say</h2></div><div class="score"><div class="n">5.0</div><div><div class="stars">★★★★★</div><div class="g">from 160 Google reviews</div></div></div></div>'+review_ph(3))
+home+=sec(f'<div class="rev-head"><div><p class="eyebrow">Reviews</p><h2>What our customers say</h2></div><div class="score"><div class="n">5.0</div><div><div class="stars">★★★★★</div><div class="g">from 160 Google reviews</div></div></div></div>'+review_cards(RQ('Kat Freitas','Matt Crane','Altin Muzaka')))
 home+=sec(f'<div class="areas"><div><p class="eyebrow">Where we work</p><h2>Areas we cover</h2><p class="lead">{AREA_LINE}</p>{chips(TOWNLINKS)}<p style="margin-top:18px"><a class="btn btn-dark" href="{{{{R}}}}areas-we-cover/">See all areas →</a></p></div><img class="rimg" loading="lazy" src="{U(212,900,675)}" alt="{ALT["drive"]}"></div>','alt')
 hfaq=[("Do you give free quotes?","Yes, every quote is free and there is no obligation."),("Which areas do you cover?",AREA_LINE+" If you are not sure, just ask."),("What materials do you use?","We use quality materials, including Marshalls bricks."),("Is your work guaranteed?","Yes. All our work comes with a 10-year guarantee.")]
 home+=sec('<p class="eyebrow center">FAQ</p><h2 class="center">Common questions</h2>'+faq(hfaq))
@@ -200,7 +234,7 @@ b+=sec(f'''<div class="two-col"><div><h2>Why choose block paving?</h2><p>Block p
 b+=sec('<h2>How we build your driveway</h2>'+ol([("Dig out the old drive",""),("Lay a hardcore and concrete base","This gives a strong foundation and stops weeds growing through."),("Level out the sand",""),("Lay the block paving",""),("Fill the gaps with kiln-dried sand",""),("Apply a strong, quality sealer","This protects the driveway from wear and weather.")],'steps-6'),'dark')
 b+=sec('<h2>Our 10-year guarantee</h2><p>All our driveways are backed by our 10-year guarantee, giving you peace of mind long after we have finished.</p>','alt')
 b+=pgsec('drive','driveway')
-b+=sec('<h2>What our customers say</h2>'+review_ph(2,' about a driveway'),'alt')
+b+=sec('<h2>What our customers say</h2>'+review_cards(RQ('Jennifer S')),'alt')
 b+=sec(f'<h2>Areas we cover for driveways</h2><p>{AREA_LINE}</p><p class="links-row">Local pages: <a href="{{{{R}}}}driveways-ruislip/">Driveways in Ruislip</a> · <a href="{{{{R}}}}driveways-eastcote/">Driveways in Eastcote</a> · <a href="{{{{R}}}}driveways-pinner/">Driveways in Pinner</a> · <a href="{{{{R}}}}areas-we-cover/">All areas</a></p>'+WCLROW)
 b+=sec('<h2>Driveway FAQs</h2>'+faq(dfaq)+cta('Ready for a new driveway?'),'alt')
 page('driveways','Block Paving Driveways Ruislip & Harrow | Albi Driveways',"New block-paving driveways in Ruislip, Eastcote, Northwood, Pinner, Harrow & Watford. Marshalls bricks, guaranteed work, 27+ years. Get your free quote.",b,[faqschema(dfaq)],'driveways/')
@@ -212,7 +246,7 @@ b+=sec(f'''<div class="two-col"><div><h2>A patio designed around your garden</h2
 b+=sec('<h2>How we lay your patio</h2>'+ol([("Free visit and quote","We look at your garden, talk through your ideas and give you a clear, no-obligation quote."),("Agreeing the design","We confirm the layout and finish with you before work begins."),("Preparing the ground","The area is cleared, dug out and levelled so your patio has a solid base."),("Laying the patio","Laid carefully, with neat joints, cuts and edges."),("Finishing and tidy-up","We clean up and leave your garden ready to enjoy.")])+f'<p class="note">{STEPSC}</p>','dark')
 b+=sec(f'<div class="two-col"><div><h2>Quality that lasts</h2><p>We take pride in using quality materials and careful workmanship, so your patio keeps looking good for years. All our patios are backed by our 10-year guarantee.</p></div><div><h2>Patios with turf or fencing</h2><p>Many customers combine a new patio with a fresh lawn or new fencing, so the whole garden is finished at once. Doing it together usually means less disruption. <a href="{{{{R}}}}turfing-garden/">Turfing &amp; garden work</a> · <a href="{{{{R}}}}fencing/">Fencing</a></p></div></div>','alt')
 b+=pgsec('patio','patio')
-b+=sec('<h2>What our customers say</h2>'+review_ph(2,' about a patio'),'alt')
+b+=sec('<h2>What our customers say</h2>'+review_cards(RQ('Daniel Potgieter')),'alt')
 b+=sec(f'<h2>Areas we cover for patios</h2><p>{AREA_LINE} <a href="{{{{R}}}}areas-we-cover/">All areas</a></p>'+WCLROW)
 b+=sec('<h2>Patio FAQs</h2>'+faq(pfaq)+cta('Planning a new patio?'),'alt')
 page('patios','Patios Ruislip, Pinner & Harrow | Albi Driveways',"Patios designed and laid across Ruislip, Ickenham, Northwood, Pinner, Harrow & Mill Hill. Neat finish, guaranteed work, 27+ years. Free quote today.",b,[faqschema(pfaq)],'patios/')
@@ -224,7 +258,7 @@ b+=sec(f'''<div class="two-col"><div><h2>Our fencing services</h2>{ul(["<b>New f
 b+=sec('<h2>How we put up your fence</h2>'+ol([("Free visit and quote","We look at the boundary, measure up and give you a clear, no-obligation quote."),("Removing the old fence","If needed, we take down and clear away the old fencing "+ph("confirm removal/disposal included")+"."),("Setting the posts","The posts are set firmly and in line, because a fence is only as strong as its posts."),("Fitting the fence","The fence goes up straight, level and secure."),("Tidy-up","We leave your garden clean and tidy.")])+f'<p class="note">{STEPSC}</p>','dark')
 b+=sec(f'''<h2>Things to think about before you replace a fence</h2>{ul(["<b>Who owns the fence?</b> Check your property deeds, and have a quick chat with your neighbour before work starts. It saves disagreements later.","<b>Combining jobs</b> – if you are also planning a patio, turf or a new driveway, doing it together can save time and disruption."])}<h2 style="margin-top:40px">Our 10-year guarantee</h2><p>All our fencing is backed by our 10-year guarantee.</p>''','alt')
 b+=pgsec('fence','fencing')
-b+=sec('<h2>What our customers say</h2>'+review_ph(2,' about fencing'),'alt')
+b+=sec('<h2>What our customers say</h2>'+review_cards(RQ('Balazs Timar')),'alt')
 b+=sec(f'<h2>Areas we cover for fencing</h2><p>{AREA_LINE}</p><p class="links-row">Local pages: <a href="{{{{R}}}}fencing-ruislip/">Fencing in Ruislip</a> · <a href="{{{{R}}}}fencing-northwood/">Fencing in Northwood</a> · <a href="{{{{R}}}}areas-we-cover/">All areas</a></p>'+WCLROW)
 b+=sec('<h2>Fencing FAQs</h2>'+faq(ffaq)+cta('Need a new fence?'),'alt')
 page('fencing','Fencing Ruislip, Northwood & Uxbridge | Albi Driveways',"Garden fencing installed and replaced in Ruislip, Eastcote, Ickenham, Northwood, Hillingdon & Uxbridge. 27+ years, guaranteed work. Free quote.",b,[faqschema([x for x in ffaq if 'take away' not in x[0]])],'fencing/')
@@ -236,7 +270,7 @@ b+=sec(f'''<div class="two-col"><div><h2>Our turfing and garden services</h2>{ul
 b+=sec('<h2>How we lay new turf</h2>'+ol([("Free visit and quote","We look at the garden, talk through what you want and give you a clear, no-obligation quote."),("Clearing the area","Old grass, weeds and debris are removed "+ph("confirm")+"."),("Preparing the ground","The soil is levelled and prepared so the new turf can root well."),("Laying the turf","Laid neatly, with tight joins and clean edges."),("Aftercare advice","We tell you how to water and look after the new lawn so it establishes quickly.")])+f'<p class="note">{STEPSC}</p>','dark')
 b+=sec(f'<div class="two-col"><div><h2>Looking after your new lawn</h2><p>New turf needs regular watering for the first few weeks, especially in warm or dry weather. Try to keep off it while the roots establish, and leave the first cut until the grass has taken hold. We will give you simple aftercare tips when we finish.</p></div><div><h2>Turf, patio and fencing together</h2><p>Many of our customers combine new turf with a patio or new fencing. It is a great way to get a complete, finished garden in one go, with one team and less disruption. <a href="{{{{R}}}}patios/">Patios</a> · <a href="{{{{R}}}}fencing/">Fencing</a></p></div></div>','alt')
 b+=pgsec('turf','turfing and garden')
-b+=sec('<h2>What our customers say</h2>'+review_ph(2,' about turfing/garden work'),'alt')
+b+=sec('<h2>What our customers say</h2>'+review_cards(RQ('JULIE Alexander')),'alt')
 b+=sec(f'<h2>Areas we cover</h2><p>{AREA_LINE} <a href="{{{{R}}}}areas-we-cover/">All areas</a></p>'+WCLROW)
 b+=sec('<h2>Turfing FAQs</h2>'+faq(tfaq)+cta('Want a lawn you will love?'),'alt')
 page('turfing-garden','Turfing & Garden Work Ruislip & Harrow | Albi Driveways',"New lawns, turfing and garden work in Ruislip, Pinner, Harrow, Wembley & Watford. A local team with 27+ years' experience. Free, no-obligation quote.",b,[faqschema(tfaq)],'turfing-garden/')
@@ -258,7 +292,6 @@ def town(slug,title,desc,h1,img,k,intro,blocks,local,town_,why,also,nearby,svc,s
     b=hero(img,f'{town_} · local page',h1,intro)
     for h,c in blocks: b+=sec(f'<h2>{h}</h2>{c}')
     b+=sec(f'<h2>Local things to think about</h2>{ul(local)}','alt')
-    b+=sec(f'<h2>What {town_} customers say</h2>'+review_ph(1,f" from {'an' if town_[0] in 'AEIOU' else 'a'} {town_} customer"),'alt')
     b+=sec(f'<h2>{why}</h2>{ul([f"Local team, based in Ruislip {ph(chr(39)+"confirm Ruislip (HA4) base can be shown publicly"+chr(39)) if False else ""}".strip(), "More than 27 years' experience.", "10-year guarantee and free, no-obligation quotes.", "Rated five stars by 160 customers on Google."])}<p>{also}</p>')
     b+=sec(cta(f'Get a free {"driveway" if k=="drive" else "fencing"} quote in {town_}.')+f'<h3 style="margin-top:30px">Nearby areas</h3><p class="links-row">{nearby}</p>','alt')
     sch={"@context":"https://schema.org","@type":"Service","name":svc,"serviceType":svctype,"url":"https://www.albidriveways.com/"+slug,"provider":{"@id":"https://www.albidriveways.com/#business"},"areaServed":{"@type":"City","name":town_}}
@@ -304,7 +337,7 @@ page('our-work',*META['/our-work/'],b,None,'our-work/')
 
 # ---------- REVIEWS
 b=hero(9,'Reviews','What Our <span>Customers Say</span>',f'Albi Driveways is rated 5.0 on Google, from 160 reviews.')
-b+=sec(f'<div class="rev-head"><h2>Google reviews</h2><div class="score"><div class="n">5.0</div><div><div class="stars">★★★★★</div><div class="g">from 160 Google reviews</div></div></div></div>'+review_ph(6,more=False))
+b+=sec(f'<div class="rev-head"><h2>Google reviews</h2><div class="score"><div class="n">5.0</div><div><div class="stars">★★★★★</div><div class="g">from 160 Google reviews</div></div></div></div>'+review_cards(RQ('Parina P','Greg Dunn','Uma Venkataraman','Josh Smith','S Patel','Debbie Williams'), more=False))
 page('reviews',*META['/reviews/'],b,None,'reviews/')
 
 # ---------- BRICKWORK (optional, unconfirmed)

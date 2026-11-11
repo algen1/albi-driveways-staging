@@ -306,10 +306,6 @@ Ealing has a real mix of houses. Close to the Broadway and around Ealing Common 
 - **Conservation areas:** Ealing has a large number of conservation areas, including much of central Ealing [CONFIRM]. If your home is in one, extra rules can apply to front gardens, walls and boundaries, so it is worth checking with the council first.
 - **Parking and access:** many Ealing roads are in controlled parking zones. We will agree with you where our van and any skip can go, and whether a parking suspension or skip licence is needed [CONFIRM how you handle this].
 
-#### What Ealing customers say
-
-[ADD REAL REVIEW – genuine Google review from an Ealing or Southall customer, with first name and area]
-
 #### Why choose Albi Driveways in Ealing?
 
 - A family-run team based in Ruislip, about 20 minutes away [CONFIRM].
@@ -419,10 +415,6 @@ Many Chiswick front gardens are small, with a path to the front door, a low wall
 - **Access through the house:** with terraced homes, materials often have to come through the house or a side passage. We protect floors and walkways and keep the site tidy [CONFIRM].
 - **Parking:** most Chiswick streets are in controlled parking zones, so we will agree van and skip arrangements with you in advance [CONFIRM].
 
-#### What Chiswick customers say
-
-[ADD REAL REVIEW – genuine Google review from a Chiswick customer, with first name]
-
 #### Why choose Albi Driveways in Chiswick?
 
 - More than 27 years' experience and quality materials, including Marshalls bricks.
@@ -527,10 +519,6 @@ We help you choose a layout and finish that suits a period home [CONFIRM patio m
 #### Westminster
 
 We can also take on garden and patio work in residential parts of Westminster, including Bayswater and Maida Vale. Please get in touch to check we can fit your job in.
-
-#### What customers say
-
-[ADD REAL REVIEW – genuine Google review from a customer in this area, with first name and area]
 
 More on our [Patios](/patios/index.html), [Turfing & Garden](/turfing-garden/index.html) and [Fencing](/fencing/index.html) services, or see [Our Work](/our-work/index.html).
 

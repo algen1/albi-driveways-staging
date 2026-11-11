@@ -92,6 +92,7 @@ section{padding:88px 0}
 .rev .stars{font-size:1.05rem}
 .rev p{margin:10px 0 14px;font-size:.98rem}
 .rev small{color:var(--muted);font-weight:600}
+.grid3.rev-1{grid-template-columns:minmax(0,32rem)}
 /* areas */
 .areas{display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:start}
 .chips{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}
