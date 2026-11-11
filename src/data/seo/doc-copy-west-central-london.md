@@ -302,8 +302,6 @@ Ealing has a real mix of houses. Close to the Broadway and around Ealing Common 
 
 #### Local things to think about in Ealing
 
-- **Dropped kerbs:** Need a dropped kerb? These are installed by your local council, so you'll need to apply to them directly.
-- **Conservation areas:** Ealing has a large number of conservation areas, including much of central Ealing [CONFIRM]. If your home is in one, extra rules can apply to front gardens, walls and boundaries, so it is worth checking with the council first.
 - **Parking and access:** many Ealing roads are in controlled parking zones. We will agree with you where our van and any skip can go, and whether a parking suspension or skip licence is needed [CONFIRM how you handle this].
 
 #### Why choose Albi Driveways in Ealing?
@@ -411,7 +409,6 @@ Many Chiswick front gardens are small, with a path to the front door, a low wall
 
 #### Local things to think about in Chiswick
 
-- **Conservation areas:** Chiswick is in the London Borough of Hounslow, and large parts of it, including Bedford Park, Strand on the Green, Turnham Green and Chiswick Mall, are conservation areas [CONFIRM]. Some streets also have extra controls on front gardens and boundaries, so check with Hounslow Council before making changes [CONFIRM].
 - **Access through the house:** with terraced homes, materials often have to come through the house or a side passage. We protect floors and walkways and keep the site tidy [CONFIRM].
 - **Parking:** most Chiswick streets are in controlled parking zones, so we will agree van and skip arrangements with you in advance [CONFIRM].
 
@@ -512,7 +509,6 @@ We help you choose a layout and finish that suits a period home [CONFIRM patio m
 
 #### Local things to think about
 
-- **Conservation areas and listed buildings:** Most of the Royal Borough of Kensington and Chelsea is in conservation areas, including large parts of Notting Hill, Holland Park and Kensington, and many houses are listed [CONFIRM]. Front gardens, walls, railings and steps can need consent. We will flag anything to check with the council before work starts.
 - **Access through the house:** many jobs mean carrying materials through a hallway or down to a garden flat. We protect floors and walls and keep the work tidy [CONFIRM].
 - **Parking and permits:** parking is tight and almost every street is controlled, so we will agree van and skip arrangements in advance, including any parking suspension or skip licence [CONFIRM]. The Congestion Charge applies to parts of Westminster but not to most of Notting Hill or Kensington [CONFIRM].
 
