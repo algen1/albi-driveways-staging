@@ -159,13 +159,16 @@ def pgsec(k,label,cls=''):
     return sec(f'<h2>All our {label} photos <span class="count">({len(PG[k])})</span></h2><p class="lead">Every {label} photo from our own job library. Tap or click any photo to see it full size.</p>'+pgrid(k),cls)
 
 STEPSC=ph('confirm these steps match how Albi Driveways works')
-def review_ph(n,what=''):
-    return '<div class="grid3">'+''.join(f'<div class="rev"><div class="stars">★★★★★</div><p>{ph("add a real Google review"+what+" with first name and town")}</p><small>— Google review</small></div>' for _ in range(n))+f'</div><p style="margin-top:18px"><a class="btn btn-dark" href="{GBP}">Read our reviews on Google</a></p>'
+def review_ph(n,what='',more=True):
+    cards='<div class="grid3">'+''.join(f'<div class="rev"><div class="stars">★★★★★</div><p>{ph("add a real Google review"+what+" with first name and town")}</p><small>— Google review</small></div>' for _ in range(n))+'</div>'
+    btns='<p class="ctas" style="margin-top:18px">'
+    if more: btns+='<a class="btn btn-dark" href="{{R}}reviews/">Read more reviews</a>'
+    btns+=f'<a class="btn btn-dark" href="{GBP}">Read our reviews on Google</a></p>'
+    return cards+btns
 def project_ph(k,n=6,town=''):
     return f'<p>{ph("add a real local project – captions naming the town"+(" ("+town+")" if town else "")+" and 2–3 sentences")}</p>'+gallery([k],n,cap='Location to be confirmed')
 
 LB=J('localbusiness')
-PH.add('priceRange "££" in schema – confirm or remove')
 
 # ---------- HOME
 home=hero('home','Ruislip · Eastcote · Pinner · Harrow · Watford','Driveways, Patios &amp; Fencing in <span>Ruislip and North West London</span>',
@@ -177,9 +180,9 @@ svc=[('driveways/',9,'drive','Block-paving driveways','A new driveway makes a bi
  ('turfing-garden/',14,'turf','Turfing and garden work','From a fresh new lawn to getting a tired garden back in shape, we can help with turfing and general garden work.','Turfing &amp; Garden')]
 cards=''.join(f'<article class="svc"><a href="{{{{R}}}}{s}"><img loading="lazy" src="{U(i,800,600)}" alt="{ALT[k]}"></a><div class="b"><h3>{t}</h3><p>{d}</p><a href="{{{{R}}}}{s}">{l} →</a></div></article>' for s,i,k,t,d,l in svc)
 home+=sec(f'<p class="eyebrow">What we do</p><h2>Our services</h2><p class="lead">Every job starts with a free, no-obligation quote, so you know exactly what you are getting before any work begins.</p><div class="grid4">{cards}</div><p class="note">We also offer drainage.</p>')
-home+=sec(f'''<div class="why"><img loading="lazy" src="{U(103,1000,750)}" alt="{ALT['drive']}"><div><p class="eyebrow">Why us</p><h2>Why homeowners choose Albi Driveways</h2>{ul([f"<b>More than 27 years' experience</b> – we have been doing this for a long time and it shows in the finish.","<b>Quality materials</b> – including Marshalls bricks, chosen to last.",f"<b>10-year guarantee</b> – every job is backed by our 10-year guarantee.","<b>Free, no-obligation quotes</b> – clear pricing with no pressure.",f"<b>Local and trusted</b> – based in Ruislip, with five-star reviews from neighbours across the area."])}<p class="note">{ph("insurance / accreditations – add only if true (none listed yet)")}</p></div></div>''','alt')
+home+=sec(f'''<div class="why"><img loading="lazy" src="{U(103,1000,750)}" alt="{ALT['drive']}"><div><p class="eyebrow">Why us</p><h2>Why homeowners choose Albi Driveways</h2>{ul([f"<b>More than 27 years' experience</b> – we have been doing this for a long time and it shows in the finish.","<b>Quality materials</b> – including Marshalls bricks, chosen to last.",f"<b>10-year guarantee</b> – every job is backed by our 10-year guarantee.","<b>Free, no-obligation quotes</b> – clear pricing with no pressure.",f"<b>Local and trusted</b> – based in Ruislip, with five-star reviews from neighbours across the area."])}</div></div>''','alt')
 home+=sec(f'<p class="eyebrow">Recent work</p><h2>See our work</h2><p class="lead">Have a look at photos of our driveways, patios, fencing and gardens.</p>'+gallery(['drive'],4)+gallery(['patio','fence','turf'],2)+f'<p style="margin-top:22px"><a class="btn btn-dark" href="{{{{R}}}}our-work/">See all our work →</a></p>')
-home+=sec(f'<div class="rev-head"><div><p class="eyebrow">Reviews</p><h2>What our customers say</h2></div><div class="score"><div class="n">5.0</div><div><div class="stars">★★★★★</div><div class="g">from 160 Google reviews</div></div></div></div>'+review_ph(3)+f' <a href="{{{{R}}}}reviews/">More reviews →</a>')
+home+=sec(f'<div class="rev-head"><div><p class="eyebrow">Reviews</p><h2>What our customers say</h2></div><div class="score"><div class="n">5.0</div><div><div class="stars">★★★★★</div><div class="g">from 160 Google reviews</div></div></div></div>'+review_ph(3))
 home+=sec(f'<div class="areas"><div><p class="eyebrow">Where we work</p><h2>Areas we cover</h2><p class="lead">{AREA_LINE}</p>{chips(TOWNLINKS)}<p style="margin-top:18px"><a class="btn btn-dark" href="{{{{R}}}}areas-we-cover/">See all areas →</a></p></div><img class="rimg" loading="lazy" src="{U(212,900,675)}" alt="{ALT["drive"]}"></div>','alt')
 hfaq=[("Do you give free quotes?","Yes, every quote is free and there is no obligation."),("Which areas do you cover?",AREA_LINE+" If you are not sure, just ask."),("What materials do you use?","We use quality materials, including Marshalls bricks."),("Is your work guaranteed?","Yes. All our work comes with a 10-year guarantee.")]
 home+=sec('<p class="eyebrow center">FAQ</p><h2 class="center">Common questions</h2>'+faq(hfaq))
@@ -242,7 +245,7 @@ page('turfing-garden','Turfing & Garden Work Ruislip & Harrow | Albi Driveways',
 
 # ---------- CONTACT
 b=f'''<section class="hero hero-s"><img src="{U(128,1920,900)}" alt="Charcoal block-paving driveway"><div class="wrap two"><div><p class="eyebrow light">Free quote</p><h1>Get Your Free, <span>No-Obligation Quote</span></h1><p class="sub">Thinking about a new driveway, patio, fence or lawn? Tell us a little about your project and we will get back to you to arrange a free visit and quote {ph('confirm typical response time, e.g. “within one working day”')}.</p><p class="sub">There is no pressure and no obligation, just honest advice and a clear price.</p></div>{quoteform('contact')}</div></section>'''
-b+=sec(f'''<div class="grid3"><div class="rev"><h3>Prefer to talk?</h3><p><b>Call or WhatsApp:</b> <a href="{TEL}">07909 600964</a> {ph('confirm WhatsApp is used on 07909 600964')}<br><b>Email:</b> <a href="{MAIL}">albidriveways@gmail.com</a><br><b>Hours:</b> Monday to Saturday, 7am–6pm. Closed Sunday.</p><div class="ctas"><a class="btn btn-dark" href="{TEL}">📞 Call</a><a class="btn btn-wa" href="{WA}">💬 WhatsApp</a></div></div>
+b+=sec(f'''<div class="grid3"><div class="rev"><h3>Prefer to talk?</h3><p><b>Call or WhatsApp:</b> <a href="{TEL}">07909 600964</a> or <a href="{WA}">WhatsApp</a><br><b>Email:</b> <a href="{MAIL}">albidriveways@gmail.com</a><br><b>Hours:</b> Monday to Saturday, 7am–6pm. Closed Sunday.</p><div class="ctas"><a class="btn btn-dark" href="{TEL}">📞 Call</a><a class="btn btn-wa" href="{WA}">💬 WhatsApp</a></div></div>
 <div class="rev"><h3>What happens next?</h3><ol class="plain"><li><b>We get in touch</b> to talk through your project and book a convenient time to visit.</li><li><b>We visit and measure up</b>, and talk through options with you.</li><li><b>You get a clear, written quote</b> {ph('confirm quotes are written')} with no obligation.</li></ol></div>
 <div class="rev"><h3>Areas we cover</h3><p>{AREA_LINE} <a href="{{{{R}}}}areas-we-cover/">See all areas</a></p><h3 style="margin-top:14px">Why choose us</h3><p>More than 27 years' experience · Marshalls bricks · 10-year guarantee · Rated five stars by 160 customers on Google</p></div></div>''')
 page('contact','Free Driveway & Patio Quote | Contact Albi Driveways',"Request a free, no-obligation quote for a driveway, patio, fencing or turfing in Ruislip, Harrow, Uxbridge, Watford & nearby. Call or email us today.",b,None,'contact/')
@@ -304,7 +307,7 @@ page('our-work',*META['/our-work/'],b,None,'our-work/')
 
 # ---------- REVIEWS
 b=hero(9,'Reviews','What Our <span>Customers Say</span>',f'Albi Driveways is rated 5.0 on Google, from 160 reviews.')
-b+=sec(f'<div class="rev-head"><h2>Google reviews</h2><div class="score"><div class="n">5.0</div><div><div class="stars">★★★★★</div><div class="g">from 160 Google reviews</div></div></div></div>'+review_ph(6)+f'<p class="note">{ph("replace the broken Trustmary widget with a working Google reviews embed, or keep hand-picked quotes")}</p>')
+b+=sec(f'<div class="rev-head"><h2>Google reviews</h2><div class="score"><div class="n">5.0</div><div><div class="stars">★★★★★</div><div class="g">from 160 Google reviews</div></div></div></div>'+review_ph(6,more=False))
 page('reviews',*META['/reviews/'],b,None,'reviews/')
 
 # ---------- BRICKWORK (optional, unconfirmed)
@@ -374,7 +377,7 @@ def wcl_page(slug,img,label):
             b+=sec(box+nb,cls)
         elif 'customers say' in h:
             rv=[x for x in ls if 'ADD REAL REVIEW' in x]; rest=[x for x in ls if 'ADD REAL REVIEW' not in x]
-            b+=sec(f'<h2>{html.escape(h)}</h2><div class="rev"><div class="stars">★★★★★</div>{blocks(rv,slug)}<small>— Google review</small></div><p style="margin-top:18px"><a class="btn btn-dark" href="{GBP}">Read our reviews on Google</a></p>{blocks(rest,slug)}',cls)
+            b+=sec(f'<h2>{html.escape(h)}</h2><div class="rev"><div class="stars">★★★★★</div>{blocks(rv,slug)}<small>— Google review</small></div><p class="ctas" style="margin-top:18px"><a class="btn btn-dark" href="{{{{R}}}}reviews/">Read more reviews</a><a class="btn btn-dark" href="{GBP}">Read our reviews on Google</a></p>{blocks(rest,slug)}',cls)
         else:
             b+=sec(f'<h2>{html.escape(h)}</h2>'+blocks(ls,slug),cls)
     fs=faqschema(faqs)

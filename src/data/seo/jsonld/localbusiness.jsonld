@@ -9,7 +9,6 @@
   "description": "Block-paving driveways, patios, fencing, turfing and garden work from a Ruislip-based team, covering North West London, Watford and West & Central London. Over 27 years' experience, Marshalls bricks, 10-year guarantee and free quotes.",
   "telephone": "+447909600964",
   "email": "albidriveways@gmail.com",
-  "priceRange": "££",
   "areaServed": [
     {
       "@type": "GeoCircle",
@@ -95,6 +94,14 @@
     {
       "@type": "Place",
       "name": "Westminster"
+    },
+    {
+      "@type": "Place",
+      "name": "Bayswater"
+    },
+    {
+      "@type": "Place",
+      "name": "Maida Vale"
     }
   ],
   "hasOfferCatalog": {

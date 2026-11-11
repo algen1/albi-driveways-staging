@@ -89,7 +89,7 @@ How the URLs are used:
 ## Rebuild
 
 ```bash
-python3 src/build.py          # wipes and regenerates dist/, prints "60 placeholders"
+python3 src/build.py          # wipes and regenerates dist/, prints "55 placeholders"
 git status                    # shows exactly which built pages changed
 ```
 
@@ -155,7 +155,7 @@ Wix CLI docs:
 > [!WARNING]
 > **Never connect albidriveways.com or any other domain. Never upload or release to `63f40276-7f3c-4d30-aab8-94b92b51ac2e` (the live site) or to "My Site 1". Keep `<meta name="robots" content="noindex, nofollow">` on every page.**
 
-## Open placeholders (60)
+## Open placeholders (55)
 
 These need confirming by the owner before any of this content could go live. The list is regenerated in `src/data/placeholders.json` on every build.
 
@@ -174,48 +174,43 @@ These need confirming by the owner before any of this content could go live. The
 13. /kensington-notting-hill/ – [ADD REAL REVIEW – genuine Google review from a customer in this area, with first name and area]
 14. /kensington-notting-hill/ – [CONFIRM fence types offered]
 15. /kensington-notting-hill/ – [CONFIRM patio materials offered]
-16. /kensington-notting-hill/ – [CONFIRM which areas, e.g. Bayswater or Maida Vale]
-17. /kensington-notting-hill/ – [CONFIRM wording]
-18. /kensington-notting-hill/ – [CONFIRM]
-19. OPTIONAL PAGE – brickwork is NOT confirmed by the owner. Publish only if Algen confirms brickwork is offered.
-20. add a real Google review about a driveway with first name and town
-21. add a real Google review about a patio with first name and town
-22. add a real Google review about fencing with first name and town
-23. add a real Google review about turfing/garden work with first name and town
-24. add a real Google review from a Northwood customer with first name and town
-25. add a real Google review from a Pinner customer with first name and town
-26. add a real Google review from a Ruislip customer with first name and town
-27. add a real Google review from an Eastcote customer with first name and town
-28. add a real Google review with first name and town
-29. add a real local project – captions naming the town (Eastcote) and 2–3 sentences
-30. add a real local project – captions naming the town (Northwood) and 2–3 sentences
-31. add a real local project – captions naming the town (Pinner) and 2–3 sentences
-32. add a real local project – captions naming the town (Ruislip) and 2–3 sentences
-33. add a real local project – captions naming the town and 2–3 sentences
-34. confirm
-35. confirm TPO wording
-36. confirm WhatsApp is used on 07909 600964
-37. confirm conservation-area wording
-38. confirm exact scope of garden work offered
-39. confirm fence types offered (panels, posts, gravel boards etc.)
-40. confirm full list
-41. confirm garden clearance is offered
-42. confirm gates are offered – remove if not
-43. confirm how bricks are chosen/matched
-44. confirm patio materials offered
-45. confirm planning wording
-46. confirm quotes are written
-47. confirm range of colours/patterns offered
-48. confirm removal/disposal included
-49. confirm these steps match how Albi Driveways works
-50. confirm typical driveway duration
-51. confirm typical fencing duration
-52. confirm typical patio duration
-53. confirm typical response time, e.g. “within one working day”
-54. confirm wall types and heights
-55. confirm you take on storm repair/replacement call-outs
-56. confirm your lawn aftercare advice
-57. confirm – e.g. “Yes, we remove and dispose of your old fencing as part of the job.”
-58. insurance / accreditations – add only if true (none listed yet)
-59. priceRange "££" in schema – confirm or remove
-60. replace the broken Trustmary widget with a working Google reviews embed, or keep hand-picked quotes
+16. /kensington-notting-hill/ – [CONFIRM wording]
+17. /kensington-notting-hill/ – [CONFIRM]
+18. OPTIONAL PAGE – brickwork is NOT confirmed by the owner. Publish only if Algen confirms brickwork is offered.
+19. add a real Google review about a driveway with first name and town
+20. add a real Google review about a patio with first name and town
+21. add a real Google review about fencing with first name and town
+22. add a real Google review about turfing/garden work with first name and town
+23. add a real Google review from a Northwood customer with first name and town
+24. add a real Google review from a Pinner customer with first name and town
+25. add a real Google review from a Ruislip customer with first name and town
+26. add a real Google review from an Eastcote customer with first name and town
+27. add a real Google review with first name and town
+28. add a real local project – captions naming the town (Eastcote) and 2–3 sentences
+29. add a real local project – captions naming the town (Northwood) and 2–3 sentences
+30. add a real local project – captions naming the town (Pinner) and 2–3 sentences
+31. add a real local project – captions naming the town (Ruislip) and 2–3 sentences
+32. add a real local project – captions naming the town and 2–3 sentences
+33. confirm
+34. confirm TPO wording
+35. confirm conservation-area wording
+36. confirm exact scope of garden work offered
+37. confirm fence types offered (panels, posts, gravel boards etc.)
+38. confirm full list
+39. confirm garden clearance is offered
+40. confirm gates are offered – remove if not
+41. confirm how bricks are chosen/matched
+42. confirm patio materials offered
+43. confirm planning wording
+44. confirm quotes are written
+45. confirm range of colours/patterns offered
+46. confirm removal/disposal included
+47. confirm these steps match how Albi Driveways works
+48. confirm typical driveway duration
+49. confirm typical fencing duration
+50. confirm typical patio duration
+51. confirm typical response time, e.g. “within one working day”
+52. confirm wall types and heights
+53. confirm you take on storm repair/replacement call-outs
+54. confirm your lawn aftercare advice
+55. confirm – e.g. “Yes, we remove and dispose of your old fencing as part of the job.”

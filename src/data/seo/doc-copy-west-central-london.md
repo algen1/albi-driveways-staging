@@ -559,7 +559,7 @@ We help you choose a layout and finish that suits a period home [CONFIRM patio m
 
 #### Westminster
 
-We can also take on garden and patio work in residential parts of Westminster [CONFIRM which areas, e.g. Bayswater or Maida Vale]. Please get in touch to check we can fit your job in.
+We can also take on garden and patio work in residential parts of Westminster, including Bayswater and Maida Vale. Please get in touch to check we can fit your job in.
 
 #### Recent work in this area
 
