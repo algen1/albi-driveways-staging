@@ -31,15 +31,7 @@
       "name": "Is your work guaranteed?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Yes. All our work comes with our guarantee."
-      }
-    },
-    {
-      "@type": "Question",
-      "name": "Can I send photos on WhatsApp?",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "Yes – send photos of your driveway or garden to 07909 600964."
+        "text": "Yes. All our work comes with a 10-year guarantee."
       }
     }
   ]

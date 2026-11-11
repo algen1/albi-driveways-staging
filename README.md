@@ -89,7 +89,7 @@ How the URLs are used:
 ## Rebuild
 
 ```bash
-python3 src/build.py          # wipes and regenerates dist/, prints "72 placeholders"
+python3 src/build.py          # wipes and regenerates dist/, prints "60 placeholders"
 git status                    # shows exactly which built pages changed
 ```
 
@@ -155,79 +155,67 @@ Wix CLI docs:
 > [!WARNING]
 > **Never connect albidriveways.com or any other domain. Never upload or release to `63f40276-7f3c-4d30-aab8-94b92b51ac2e` (the live site) or to "My Site 1". Keep `<meta name="robots" content="noindex, nofollow">` on every page.**
 
-## Open placeholders (72)
+## Open placeholders (60)
 
 These need confirming by the owner before any of this content could go live. The list is regenerated in `src/data/placeholders.json` on every build.
 
 1. /chiswick/ – [ADD REAL PROJECT – photo(s) and 2–3 sentences about a genuine Chiswick job]
 2. /chiswick/ – [ADD REAL REVIEW – genuine Google review from a Chiswick customer, with first name]
 3. /chiswick/ – [CONFIRM patio materials offered]
-4. /chiswick/ – [CONFIRM terms]
-5. /chiswick/ – [CONFIRM wording]
-6. /chiswick/ – [CONFIRM]
-7. /ealing/ – [ADD REAL PROJECT – photo(s) and 2–3 sentences about a genuine Ealing or Southall job, with the area named in the caption]
-8. /ealing/ – [ADD REAL REVIEW – genuine Google review from an Ealing or Southall customer, with first name and area]
-9. /ealing/ – [CONFIRM how you handle this]
-10. /ealing/ – [CONFIRM terms]
-11. /ealing/ – [CONFIRM what help you offer]
-12. /ealing/ – [CONFIRM wording and whether permeable options are offered]
-13. /ealing/ – [CONFIRM wording]
-14. /ealing/ – [CONFIRM]
-15. /kensington-notting-hill/ – [ADD REAL PROJECT – photo(s) and 2–3 sentences about a genuine Notting Hill, Holland Park or Kensington job]
-16. /kensington-notting-hill/ – [ADD REAL REVIEW – genuine Google review from a customer in this area, with first name and area]
-17. /kensington-notting-hill/ – [CONFIRM fence types offered]
-18. /kensington-notting-hill/ – [CONFIRM patio materials offered]
-19. /kensington-notting-hill/ – [CONFIRM terms]
-20. /kensington-notting-hill/ – [CONFIRM which areas, e.g. Bayswater or Maida Vale]
-21. /kensington-notting-hill/ – [CONFIRM wording]
-22. /kensington-notting-hill/ – [CONFIRM]
-23. OPTIONAL PAGE – brickwork is NOT confirmed by the owner. Publish only if Algen confirms brickwork is offered.
-24. add a real Google review about a driveway with first name and town
-25. add a real Google review about a patio with first name and town
-26. add a real Google review about fencing with first name and town
-27. add a real Google review about turfing/garden work with first name and town
-28. add a real Google review from a Northwood customer with first name and town
-29. add a real Google review from a Pinner customer with first name and town
-30. add a real Google review from a Ruislip customer with first name and town
-31. add a real Google review from an Eastcote customer with first name and town
-32. add a real Google review with first name and town
-33. add a real local project – captions naming the town (Eastcote) and 2–3 sentences
-34. add a real local project – captions naming the town (Northwood) and 2–3 sentences
-35. add a real local project – captions naming the town (Pinner) and 2–3 sentences
-36. add a real local project – captions naming the town (Ruislip) and 2–3 sentences
-37. add a real local project – captions naming the town and 2–3 sentences
-38. add more real before/after pairs with town captions
-39. confirm
-40. confirm 27+ years
-41. confirm TPO wording
-42. confirm WhatsApp is used on 07909 600964
-43. confirm conservation-area wording
-44. confirm current Google review count – 160
-45. confirm exact scope of garden work offered
-46. confirm fence types offered (panels, posts, gravel boards etc.)
-47. confirm full list
-48. confirm garden clearance is offered
-49. confirm gates are offered – remove if not
-50. confirm guarantee length and terms
-51. confirm how bricks are chosen/matched
-52. confirm patio materials offered
-53. confirm planning wording
-54. confirm quotes are written
-55. confirm range of colours/patterns offered
-56. confirm removal/disposal included
-57. confirm these steps match how Albi Driveways works
-58. confirm typical driveway duration
-59. confirm typical fencing duration
-60. confirm typical patio duration
-61. confirm typical response time, e.g. “within one working day”
-62. confirm wall types and heights
-63. confirm what help you offer with dropped-kerb applications
-64. confirm whether any extra services (resin, tarmac, gravel, dropped kerbs, drainage, brickwork) are offered
-65. confirm working hours (directory lists Mon–Sat 8am–6pm)
-66. confirm you take on storm repair/replacement call-outs
-67. confirm your lawn aftercare advice
-68. confirm – e.g. “Yes, we remove and dispose of your old fencing as part of the job.”
-69. insurance / accreditations – add only if true (none listed yet)
-70. opening hours in LocalBusiness schema (Mon–Sat 08:00–18:00 is a placeholder)
-71. priceRange "££" in schema – confirm or remove
-72. replace the broken Trustmary widget with a working Google reviews embed, or keep hand-picked quotes
+4. /chiswick/ – [CONFIRM wording]
+5. /chiswick/ – [CONFIRM]
+6. /ealing/ – [ADD REAL PROJECT – photo(s) and 2–3 sentences about a genuine Ealing or Southall job, with the area named in the caption]
+7. /ealing/ – [ADD REAL REVIEW – genuine Google review from an Ealing or Southall customer, with first name and area]
+8. /ealing/ – [CONFIRM how you handle this]
+9. /ealing/ – [CONFIRM wording and whether permeable options are offered]
+10. /ealing/ – [CONFIRM wording]
+11. /ealing/ – [CONFIRM]
+12. /kensington-notting-hill/ – [ADD REAL PROJECT – photo(s) and 2–3 sentences about a genuine Notting Hill, Holland Park or Kensington job]
+13. /kensington-notting-hill/ – [ADD REAL REVIEW – genuine Google review from a customer in this area, with first name and area]
+14. /kensington-notting-hill/ – [CONFIRM fence types offered]
+15. /kensington-notting-hill/ – [CONFIRM patio materials offered]
+16. /kensington-notting-hill/ – [CONFIRM which areas, e.g. Bayswater or Maida Vale]
+17. /kensington-notting-hill/ – [CONFIRM wording]
+18. /kensington-notting-hill/ – [CONFIRM]
+19. OPTIONAL PAGE – brickwork is NOT confirmed by the owner. Publish only if Algen confirms brickwork is offered.
+20. add a real Google review about a driveway with first name and town
+21. add a real Google review about a patio with first name and town
+22. add a real Google review about fencing with first name and town
+23. add a real Google review about turfing/garden work with first name and town
+24. add a real Google review from a Northwood customer with first name and town
+25. add a real Google review from a Pinner customer with first name and town
+26. add a real Google review from a Ruislip customer with first name and town
+27. add a real Google review from an Eastcote customer with first name and town
+28. add a real Google review with first name and town
+29. add a real local project – captions naming the town (Eastcote) and 2–3 sentences
+30. add a real local project – captions naming the town (Northwood) and 2–3 sentences
+31. add a real local project – captions naming the town (Pinner) and 2–3 sentences
+32. add a real local project – captions naming the town (Ruislip) and 2–3 sentences
+33. add a real local project – captions naming the town and 2–3 sentences
+34. confirm
+35. confirm TPO wording
+36. confirm WhatsApp is used on 07909 600964
+37. confirm conservation-area wording
+38. confirm exact scope of garden work offered
+39. confirm fence types offered (panels, posts, gravel boards etc.)
+40. confirm full list
+41. confirm garden clearance is offered
+42. confirm gates are offered – remove if not
+43. confirm how bricks are chosen/matched
+44. confirm patio materials offered
+45. confirm planning wording
+46. confirm quotes are written
+47. confirm range of colours/patterns offered
+48. confirm removal/disposal included
+49. confirm these steps match how Albi Driveways works
+50. confirm typical driveway duration
+51. confirm typical fencing duration
+52. confirm typical patio duration
+53. confirm typical response time, e.g. “within one working day”
+54. confirm wall types and heights
+55. confirm you take on storm repair/replacement call-outs
+56. confirm your lawn aftercare advice
+57. confirm – e.g. “Yes, we remove and dispose of your old fencing as part of the job.”
+58. insurance / accreditations – add only if true (none listed yet)
+59. priceRange "££" in schema – confirm or remove
+60. replace the broken Trustmary widget with a working Google reviews embed, or keep hand-picked quotes

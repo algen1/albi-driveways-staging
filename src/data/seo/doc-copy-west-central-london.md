@@ -258,7 +258,7 @@ Phone: 07909 600964 [CONFIRM]. Email: albidriveways@gmail.com. The `sameAs` Goog
 | Page | Change |
 |---|---|
 | /areas-we-cover/ | Meta is currently 160 characters (too long). New meta (150): "Driveways, patios, fencing and turfing across Ruislip, Harrow, Uxbridge and Watford, plus Ealing, Chiswick and Kensington. Free, no-obligation quotes." |
-| /before-afters/ | Meta is currently 123 characters. New title "Our Work: Before & After Photos \| Albi Driveways" and a 148-character meta (see meta.csv) |
+| /our-work/ (moved from /before-afters/) | Title and meta are in meta.csv; before-and-after wording was removed at the owners request |
 | /reviews/ | Title "Reviews \| Albi Driveways" is generic. New title "Customer Reviews \| Driveways & Patios \| Albi Driveways" and a longer meta [CONFIRM wording] |
 
 ## 2c. Location pages (3 recommended – not doorway pages)
@@ -284,13 +284,13 @@ Services mentioned are only the confirmed ones: block-paving driveways, patios, 
 - **Meta (154):** Block-paving driveways, patios, fencing and turfing in Ealing W5 & W13, from a Ruislip team about 20 minutes away. 27+ years, guaranteed work. Free quote.
 - **H1:** Driveways and Patios in Ealing
 - **Word count:** about 445 words of main copy plus FAQs and CTA
-- **Image alt text ideas:** New block-paving driveway on a 1930s semi in Ealing [ADD REAL PROJECT] · Patio in a long Victorian back garden in West Ealing [ADD REAL PROJECT] · Before and after front garden driveway in Southall [ADD REAL PROJECT]
+- **Image alt text ideas:** New block-paving driveway on a 1930s semi in Ealing [ADD REAL PROJECT] · Patio in a long Victorian back garden in West Ealing [ADD REAL PROJECT] · Front garden driveway in Southall [ADD REAL PROJECT]
 
 #### Page copy
 
 # Driveways and Patios in Ealing
 
-Ealing is only about 20 minutes' drive from our base in Ruislip Gardens [CONFIRM], and it is one of the areas we are happy to travel to for driveways, patios, fencing and turf. Whether you live near Ealing Broadway, around Pitshanger, Northfields or West Ealing, or over in Southall, we bring the same care and the same guaranteed workmanship that our customers in Ruislip and Harrow know us for. We have more than 27 years' experience [CONFIRM] and use quality materials, including Marshalls bricks.
+Ealing is only about 20 minutes' drive from our base in Ruislip Gardens [CONFIRM], and it is one of the areas we are happy to travel to for driveways, patios, fencing and turf. Whether you live near Ealing Broadway, around Pitshanger, Northfields or West Ealing, or over in Southall, we bring the same care and the same workmanship, backed by our 10-year guarantee, that our customers in Ruislip and Harrow know us for. We have more than 27 years' experience and use quality materials, including Marshalls bricks.
 
 #### Driveways and patios that suit Ealing homes
 
@@ -302,7 +302,7 @@ Ealing has a real mix of houses. Close to the Broadway and around Ealing Common 
 
 #### Local things to think about in Ealing
 
-- **Dropped kerbs:** a new or wider dropped kerb (vehicle crossover) needs approval from Ealing Council before you can legally drive over the pavement. We can talk you through it at your quote visit [CONFIRM what help you offer].
+- **Dropped kerbs:** Need a dropped kerb? These are installed by your local council, so you'll need to apply to them directly.
 - **Front-garden paving rules:** in England, paving more than 5 square metres of a front garden with a surface that does not let water through needs planning permission, unless rainwater runs to a lawn or border within your property. We will plan the layout with this in mind [CONFIRM wording and whether permeable options are offered].
 - **Conservation areas:** Ealing has a large number of conservation areas, including much of central Ealing [CONFIRM]. If your home is in one, extra rules can apply to front gardens, walls and boundaries, so it is worth checking with the council first.
 - **Parking and access:** many Ealing roads are in controlled parking zones. We will agree with you where our van and any skip can go, and whether a parking suspension or skip licence is needed [CONFIRM how you handle this].
@@ -318,11 +318,11 @@ Ealing has a real mix of houses. Close to the Broadway and around Ealing Common 
 #### Why choose Albi Driveways in Ealing?
 
 - A family-run team based in Ruislip, about 20 minutes away [CONFIRM].
-- More than 27 years' experience [CONFIRM].
-- Guaranteed work [CONFIRM terms] and free, no-obligation quotes.
-- Rated five stars by 160 customers on Google [CONFIRM].
+- More than 27 years' experience.
+- 10-year guarantee and free, no-obligation quotes.
+- Rated five stars by 160 customers on Google.
 
-See our main [Driveways](/driveways/index.html), [Patios](/patios/index.html), [Fencing](/fencing/index.html) and [Turfing & Garden](/turfing-garden/index.html) pages for more detail, or browse [Our Work](/before-afters/index.html).
+See our main [Driveways](/driveways/index.html), [Patios](/patios/index.html), [Fencing](/fencing/index.html) and [Turfing & Garden](/turfing-garden/index.html) pages for more detail, or browse [Our Work](/our-work/index.html).
 
 #### Ealing FAQs
 
@@ -330,7 +330,7 @@ See our main [Driveways](/driveways/index.html), [Patios](/patios/index.html), [
 Yes. Ealing is roughly 20 minutes' drive from our base outside rush hour [CONFIRM], and it is well within the area we cover. Southall is even closer.
 
 **Do I need permission for a new driveway in Ealing?**
-You will need Ealing Council's approval for a new or wider dropped kerb. Paving more than 5 square metres of a front garden with a surface that does not let water through also needs planning permission, unless the rainwater drains to a lawn or border on your property. Conservation areas can have extra rules [CONFIRM wording].
+Need a dropped kerb? These are installed by your local council, so you'll need to apply to them directly. Paving more than 5 square metres of a front garden with a surface that does not let water through also needs planning permission, unless the rainwater drains to a lawn or border on your property. Conservation areas can have extra rules [CONFIRM wording].
 
 **Do you give free quotes in Ealing?**
 Yes. Every quote is free and there is no obligation.
@@ -413,7 +413,7 @@ Nearby: [Areas we cover](/areas-we-cover/index.html) · Southall · Sudbury · [
 
 # Patios and Front Gardens in Chiswick
 
-Chiswick is full of character, from the riverside at Strand on the Green to the leafy streets around Turnham Green, Grove Park and Bedford Park. Most homes here are Victorian and Edwardian terraces and semis with compact front gardens and long, narrow back gardens, so the work we do in Chiswick is mostly patios, front-garden paving, fencing and turf rather than large new driveways. Albi Driveways is based in Ruislip, around 25 minutes' drive away outside rush hour [CONFIRM], and has more than 27 years' experience [CONFIRM].
+Chiswick is full of character, from the riverside at Strand on the Green to the leafy streets around Turnham Green, Grove Park and Bedford Park. Most homes here are Victorian and Edwardian terraces and semis with compact front gardens and long, narrow back gardens, so the work we do in Chiswick is mostly patios, front-garden paving, fencing and turf rather than large new driveways. Albi Driveways is based in Ruislip, around 25 minutes' drive away outside rush hour [CONFIRM], and has more than 27 years' experience.
 
 #### Patios for Chiswick gardens
 
@@ -432,7 +432,7 @@ Many Chiswick front gardens are small, with a path to the front door, a low wall
 #### Local things to think about in Chiswick
 
 - **Conservation areas:** Chiswick is in the London Borough of Hounslow, and large parts of it, including Bedford Park, Strand on the Green, Turnham Green and Chiswick Mall, are conservation areas [CONFIRM]. Some streets also have extra controls on front gardens and boundaries, so check with Hounslow Council before making changes [CONFIRM].
-- **Front-garden paving rules:** paving more than 5 square metres of a front garden with a surface that does not let water through needs planning permission, unless rainwater runs to a lawn or border within your property. A new dropped kerb needs Hounslow Council's approval [CONFIRM wording].
+- **Front-garden paving rules:** paving more than 5 square metres of a front garden with a surface that does not let water through needs planning permission, unless rainwater runs to a lawn or border within your property [CONFIRM wording]. Need a dropped kerb? These are installed by your local council, so you'll need to apply to them directly.
 - **Access through the house:** with terraced homes, materials often have to come through the house or a side passage. We protect floors and walkways and keep the site tidy [CONFIRM].
 - **Parking:** most Chiswick streets are in controlled parking zones, so we will agree van and skip arrangements with you in advance [CONFIRM].
 
@@ -446,11 +446,11 @@ Many Chiswick front gardens are small, with a path to the front door, a low wall
 
 #### Why choose Albi Driveways in Chiswick?
 
-- More than 27 years' experience [CONFIRM] and quality materials, including Marshalls bricks.
-- Guaranteed work [CONFIRM terms] and free, no-obligation quotes.
-- Rated five stars by 160 customers on Google [CONFIRM].
+- More than 27 years' experience and quality materials, including Marshalls bricks.
+- 10-year guarantee and free, no-obligation quotes.
+- Rated five stars by 160 customers on Google.
 
-More on our [Patios](/patios/index.html), [Fencing](/fencing/index.html) and [Turfing & Garden](/turfing-garden/index.html) services, or see [Our Work](/before-afters/index.html).
+More on our [Patios](/patios/index.html), [Fencing](/fencing/index.html) and [Turfing & Garden](/turfing-garden/index.html) services, or see [Our Work](/our-work/index.html).
 
 #### Chiswick FAQs
 
@@ -537,7 +537,7 @@ Nearby: [Ealing](/ealing/index.html) · [Kensington & Notting Hill](/kensington-
 
 # Patios and Gardens in Notting Hill, Holland Park and Kensington
 
-From the pastel terraces around Notting Hill Gate to the grand villas of Holland Park and the garden squares of Kensington, gardens in this part of London are often small, special and hard to get to. Albi Driveways is based in Ruislip, about 25 minutes' drive away outside rush hour [CONFIRM], and we travel in for patios, garden paving, turf and fencing. We have more than 27 years' experience [CONFIRM] and our work is guaranteed [CONFIRM terms].
+From the pastel terraces around Notting Hill Gate to the grand villas of Holland Park and the garden squares of Kensington, gardens in this part of London are often small, special and hard to get to. Albi Driveways is based in Ruislip, about 25 minutes' drive away outside rush hour [CONFIRM], and we travel in for patios, garden paving, turf and fencing. We have more than 27 years' experience and our work comes with a 10-year guarantee.
 
 #### Patios and garden paving
 
@@ -569,7 +569,7 @@ We can also take on garden and patio work in residential parts of Westminster [C
 
 [ADD REAL REVIEW – genuine Google review from a customer in this area, with first name and area]
 
-More on our [Patios](/patios/index.html), [Turfing & Garden](/turfing-garden/index.html) and [Fencing](/fencing/index.html) services, or see [Our Work](/before-afters/index.html).
+More on our [Patios](/patios/index.html), [Turfing & Garden](/turfing-garden/index.html) and [Fencing](/fencing/index.html) services, or see [Our Work](/our-work/index.html).
 
 #### FAQs
 
