@@ -46,7 +46,7 @@ footer .cols span{display:block;margin:4px 0}
 .quote-card h3{font-size:1.9rem;margin-bottom:4px}
 .quote-card p{color:var(--muted);font-size:.92rem;margin-bottom:14px}
 .quote-card label{display:block;font-size:.8rem;font-weight:600;margin:10px 0 4px}
-.quote-card input,.quote-card select,.quote-card textarea{width:100%;padding:11px 12px;border:1px solid #cfcac0;border-radius:7px;font:inherit;font-size:.95rem;background:#fff}
+.quote-card input,.quote-card textarea{width:100%;padding:11px 12px;border:1px solid #cfcac0;border-radius:7px;font:inherit;font-size:.95rem;background:#fff}
 .quote-card .row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .quote-card button{width:100%;margin-top:14px;justify-content:center;cursor:pointer}
 .quote-card small{display:block;margin-top:10px;color:var(--muted);font-size:.78rem;text-align:center}
@@ -157,7 +157,6 @@ ol.plain{padding-left:20px;margin-top:10px}ol.plain li{margin:6px 0}
 .rev h3{font-size:1.5rem;margin-bottom:6px}
 .chips a{border:1px solid var(--ink);background:var(--ink);color:#fff !important;border-radius:999px;padding:8px 16px;font-weight:600;font-size:.92rem;text-decoration:none}
 .preview-note{margin-top:12px;background:#fff3cd;border:2px solid #d9a400;color:#5a4500;padding:12px;border-radius:8px;font-size:.88rem;font-weight:600}
-.quote-card input[type=file]{padding:8px;font-size:.85rem}
 .mapbox{margin-top:10px}
 @media (max-width:600px){ .grid4{grid-template-columns:1fr !important} .hero h1{font-size:2.3rem} .brand img{width:38px;height:38px} .brand span{font-size:1.15rem !important} .nav-cta .btn{padding:8px 10px;font-size:.85rem} header.nav .wrap{padding:0 14px} }
 @media (max-width:900px){

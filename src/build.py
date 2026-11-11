@@ -115,9 +115,8 @@ def quoteform(k):
     return f'''<form class="quote-card" data-preview novalidate id="quote-{k}"><h3>Get your free quote</h3><p>Tell us about your project and we will get back to you to arrange a free visit and quote.</p>
 <div class="row"><div><label>Name *</label><input name="name" required placeholder="Your name"></div><div><label>Phone *</label><input name="phone" type="tel" required placeholder="07…"></div></div>
 <label>Email *</label><input name="email" type="email" required placeholder="you@example.com">
-<div class="row"><div><label>Service</label><select name="service"><option>Driveway</option><option>Patio</option><option>Fencing</option><option>Turfing &amp; garden work</option><option>Drainage</option><option>Other</option></select></div><div><label>Postcode *</label><input name="postcode" required placeholder="e.g. HA4"></div></div>
+<label>Postcode *</label><input name="postcode" required placeholder="e.g. HA4">
 <label>Tell us about your project</label><textarea name="message" rows="3" placeholder="Size, current surface, what you'd like…"></textarea>
-<label>Photos of the area (optional)</label><input type="file" name="photos" accept="image/*" multiple>
 <button class="btn btn-red" type="submit">Send my quote request</button>
 <div class="preview-note" hidden>Preview only – this staging form does not send anything. On the live site this would go to albidriveways@gmail.com and show: “Thanks – we have received your request and will be in touch soon to arrange your free quote.”</div>
 <small>Prefer to talk? Call <a href="{TEL}">07909 600964</a> or <a href="{WA}">WhatsApp</a></small></form>'''
