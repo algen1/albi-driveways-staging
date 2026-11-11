@@ -164,7 +164,7 @@ ol.plain{padding-left:20px;margin-top:10px}ol.plain li{margin:6px 0}
  nav.links{display:none}
  .hero{min-height:auto}
  .hero .wrap,.why,.areas{grid-template-columns:1fr}
- .grid3,.steps,ol.steps{grid-template-columns:1fr}
+ .grid3,.steps,ol.steps,ol.steps.steps-6{grid-template-columns:1fr}
  .grid4{grid-template-columns:1fr 1fr}
  .gal{grid-template-columns:1fr 1fr;grid-auto-rows:170px}
  .gal .w2{grid-column:span 2}
