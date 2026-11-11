@@ -12,14 +12,6 @@
     },
     {
       "@type": "Question",
-      "name": "Can I pave my front garden in Chiswick?",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "Often, yes, but paving more than 5 square metres with a surface that does not let water through needs planning permission unless rainwater drains to a lawn or border on your property. Conservation areas can have extra rules, so it is worth checking with Hounslow Council first."
-      }
-    },
-    {
-      "@type": "Question",
       "name": "Do you give free quotes in Chiswick?",
       "acceptedAnswer": {
         "@type": "Answer",

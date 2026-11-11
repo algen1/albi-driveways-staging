@@ -303,13 +303,8 @@ Ealing has a real mix of houses. Close to the Broadway and around Ealing Common 
 #### Local things to think about in Ealing
 
 - **Dropped kerbs:** Need a dropped kerb? These are installed by your local council, so you'll need to apply to them directly.
-- **Front-garden paving rules:** in England, paving more than 5 square metres of a front garden with a surface that does not let water through needs planning permission, unless rainwater runs to a lawn or border within your property. We will plan the layout with this in mind [CONFIRM wording and whether permeable options are offered].
 - **Conservation areas:** Ealing has a large number of conservation areas, including much of central Ealing [CONFIRM]. If your home is in one, extra rules can apply to front gardens, walls and boundaries, so it is worth checking with the council first.
 - **Parking and access:** many Ealing roads are in controlled parking zones. We will agree with you where our van and any skip can go, and whether a parking suspension or skip licence is needed [CONFIRM how you handle this].
-
-#### Recent work in Ealing
-
-[ADD REAL PROJECT – photo(s) and 2–3 sentences about a genuine Ealing or Southall job, with the area named in the caption]
 
 #### What Ealing customers say
 
@@ -328,9 +323,6 @@ See our main [Driveways](/driveways/index.html), [Patios](/patios/index.html), [
 
 **Do you really cover Ealing from Ruislip?**
 Yes. Ealing is roughly 20 minutes' drive from our base outside rush hour [CONFIRM], and it is well within the area we cover. Southall is even closer.
-
-**Do I need permission for a new driveway in Ealing?**
-Need a dropped kerb? These are installed by your local council, so you'll need to apply to them directly. Paving more than 5 square metres of a front garden with a surface that does not let water through also needs planning permission, unless the rainwater drains to a lawn or border on your property. Conservation areas can have extra rules [CONFIRM wording].
 
 **Do you give free quotes in Ealing?**
 Yes. Every quote is free and there is no obligation.
@@ -354,14 +346,6 @@ Nearby: [Areas we cover](/areas-we-cover/index.html) · Southall · Sudbury · [
       "acceptedAnswer": {
         "@type": "Answer",
         "text": "Yes. Ealing is roughly 20 minutes' drive from our base outside rush hour, and it is well within the area we cover. Southall is even closer."
-      }
-    },
-    {
-      "@type": "Question",
-      "name": "Do I need permission for a new driveway in Ealing?",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "You will need Ealing Council's approval for a new or wider dropped kerb. Paving more than 5 square metres of a front garden with a surface that does not let water through also needs planning permission, unless the rainwater drains to a lawn or border on your property. Conservation areas can have extra rules."
       }
     },
     {
@@ -432,13 +416,8 @@ Many Chiswick front gardens are small, with a path to the front door, a low wall
 #### Local things to think about in Chiswick
 
 - **Conservation areas:** Chiswick is in the London Borough of Hounslow, and large parts of it, including Bedford Park, Strand on the Green, Turnham Green and Chiswick Mall, are conservation areas [CONFIRM]. Some streets also have extra controls on front gardens and boundaries, so check with Hounslow Council before making changes [CONFIRM].
-- **Front-garden paving rules:** paving more than 5 square metres of a front garden with a surface that does not let water through needs planning permission, unless rainwater runs to a lawn or border within your property [CONFIRM wording]. Need a dropped kerb? These are installed by your local council, so you'll need to apply to them directly.
 - **Access through the house:** with terraced homes, materials often have to come through the house or a side passage. We protect floors and walkways and keep the site tidy [CONFIRM].
 - **Parking:** most Chiswick streets are in controlled parking zones, so we will agree van and skip arrangements with you in advance [CONFIRM].
-
-#### Recent work in Chiswick
-
-[ADD REAL PROJECT – photo(s) and 2–3 sentences about a genuine Chiswick job]
 
 #### What Chiswick customers say
 
@@ -456,9 +435,6 @@ More on our [Patios](/patios/index.html), [Fencing](/fencing/index.html) and [Tu
 
 **Can you lay a patio if the only access is through the house?**
 Yes. Many Chiswick jobs are like this. We protect your floors and walkways, carry materials through carefully and leave everything clean [CONFIRM].
-
-**Can I pave my front garden in Chiswick?**
-Often, yes, but paving more than 5 square metres with a surface that does not let water through needs planning permission unless rainwater drains to a lawn or border on your property. Conservation areas can have extra rules, so it is worth checking with Hounslow Council first [CONFIRM wording].
 
 **Do you give free quotes in Chiswick?**
 Yes. Every quote is free and there is no obligation.
@@ -482,14 +458,6 @@ Nearby: [Ealing](/ealing/index.html) · [Kensington & Notting Hill](/kensington-
       "acceptedAnswer": {
         "@type": "Answer",
         "text": "Yes. Many Chiswick jobs are like this. We protect your floors and walkways, carry materials through carefully and leave everything clean."
-      }
-    },
-    {
-      "@type": "Question",
-      "name": "Can I pave my front garden in Chiswick?",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "Often, yes, but paving more than 5 square metres with a surface that does not let water through needs planning permission unless rainwater drains to a lawn or border on your property. Conservation areas can have extra rules, so it is worth checking with Hounslow Council first."
       }
     },
     {
@@ -553,17 +521,12 @@ We help you choose a layout and finish that suits a period home [CONFIRM patio m
 #### Local things to think about
 
 - **Conservation areas and listed buildings:** Most of the Royal Borough of Kensington and Chelsea is in conservation areas, including large parts of Notting Hill, Holland Park and Kensington, and many houses are listed [CONFIRM]. Front gardens, walls, railings and steps can need consent. We will flag anything to check with the council before work starts.
-- **Front-garden paving rules:** paving more than 5 square metres of a front garden with a surface that does not let water through needs planning permission unless rainwater drains within the property [CONFIRM wording]. Here, this mostly affects front gardens and lightwell areas rather than driveways.
 - **Access through the house:** many jobs mean carrying materials through a hallway or down to a garden flat. We protect floors and walls and keep the work tidy [CONFIRM].
 - **Parking and permits:** parking is tight and almost every street is controlled, so we will agree van and skip arrangements in advance, including any parking suspension or skip licence [CONFIRM]. The Congestion Charge applies to parts of Westminster but not to most of Notting Hill or Kensington [CONFIRM].
 
 #### Westminster
 
 We can also take on garden and patio work in residential parts of Westminster, including Bayswater and Maida Vale. Please get in touch to check we can fit your job in.
-
-#### Recent work in this area
-
-[ADD REAL PROJECT – photo(s) and 2–3 sentences about a genuine Notting Hill, Holland Park or Kensington job]
 
 #### What customers say
 
@@ -578,9 +541,6 @@ Yes. We regularly travel up to about 45 minutes from Ruislip [CONFIRM], and this
 
 **Can you work on a garden that can only be reached through the house?**
 Yes. We protect your floors and walls, carry materials through carefully and leave everything clean [CONFIRM].
-
-**Do I need permission to change my front garden?**
-Possibly. Much of the area is in conservation areas, many homes are listed, and paving more than 5 square metres of a front garden with a surface that does not let water through needs planning permission unless rainwater drains within the property. It is worth checking with the council before work starts [CONFIRM wording].
 
 #### Get a free quote
 
@@ -611,14 +571,6 @@ Nearby: [Chiswick](/chiswick/index.html) · [Ealing](/ealing/index.html) · [Are
         "text": "Yes. We protect your floors and walls, carry materials through carefully and leave everything clean."
       }
     },
-    {
-      "@type": "Question",
-      "name": "Do I need permission to change my front garden?",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "Possibly. Much of the area is in conservation areas, many homes are listed, and paving more than 5 square metres of a front garden with a surface that does not let water through needs planning permission unless rainwater drains within the property. It is worth checking with the council before work starts."
-      }
-    }
   ]
 }
 ```

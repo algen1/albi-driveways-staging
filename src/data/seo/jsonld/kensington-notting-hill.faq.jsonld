@@ -17,14 +17,6 @@
         "@type": "Answer",
         "text": "Yes. We protect your floors and walls, carry materials through carefully and leave everything clean."
       }
-    },
-    {
-      "@type": "Question",
-      "name": "Do I need permission to change my front garden?",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "Possibly. Much of the area is in conservation areas, many homes are listed, and paving more than 5 square metres of a front garden with a surface that does not let water through needs planning permission unless rainwater drains within the property. It is worth checking with the council before work starts."
-      }
     }
   ]
 }

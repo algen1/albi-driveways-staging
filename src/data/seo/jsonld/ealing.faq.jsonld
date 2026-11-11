@@ -12,14 +12,6 @@
     },
     {
       "@type": "Question",
-      "name": "Do I need permission for a new driveway in Ealing?",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "Need a dropped kerb? These are installed by your local council, so you'll need to apply to them directly. Paving more than 5 square metres of a front garden with a surface that does not let water through also needs planning permission, unless the rainwater drains to a lawn or border on your property. Conservation areas can have extra rules."
-      }
-    },
-    {
-      "@type": "Question",
       "name": "Do you give free quotes in Ealing?",
       "acceptedAnswer": {
         "@type": "Answer",
