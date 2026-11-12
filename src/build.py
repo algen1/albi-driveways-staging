@@ -41,7 +41,7 @@ ALT={'drive':'Block-paving driveway laid by Albi Driveways','patio':'Garden pati
 
 NAV=[('Home',''),('Driveways','driveways/'),('Patios','patios/'),('Fencing','fencing/'),('Garden','turfing-garden/'),('Areas','areas-we-cover/'),('Reviews','reviews/')]
 
-def page(slug,title,desc,body,schema=None,active='',band=True,extra_js=None):
+def page(slug,title,desc,body,schema=None,active='',band=True):
     route='/' if slug=='' else f'/{slug}/'
     assert META[route]==(title,desc),('meta.csv mismatch',route)
     BUILT.add(route)
@@ -59,7 +59,6 @@ def page(slug,title,desc,body,schema=None,active='',band=True,extra_js=None):
         f'<a class="btn btn-wa" href="{WA}">💬 WhatsApp</a></div>'
         '</div></div>'
     )
-    extra_scripts=''.join(f'\n<script src="{pre}{src}" defer></script>' for src in (extra_js or []))
     doc=f'''<!doctype html><html lang="en-GB"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
@@ -86,7 +85,7 @@ def page(slug,title,desc,body,schema=None,active='',band=True,extra_js=None):
 <div><h4>Contact</h4><a href="{TEL}">07909 600964</a><a href="{WA}">WhatsApp</a><a href="{MAIL}">albidriveways@gmail.com</a><a href="{L('contact/')}">Free quote form</a><a href="https://www.instagram.com/albidriveways/">Instagram</a><a href="https://www.facebook.com/albidriveway">Facebook</a><a href="{GBP}">Google reviews</a></div>
 </div><div class="copy">© 2026 Albi Driveways · STAGING PREVIEW for owner review: not the live site, not indexed. Yellow [PLACEHOLDER] tags mark details still to be confirmed.</div></div></footer>
 <div class="mbar"><a href="{TEL}" style="background:#161616">📞 Call</a><a href="{WA}" style="background:#1fa855">💬 WhatsApp</a><a href="{L('contact/')}" style="background:#d71920">Free quote</a></div>
-<script src="{pre}assets/site.js"></script>{extra_scripts}
+<script src="{pre}assets/site.js"></script>
 </body></html>'''
     d=os.path.join(OUT,slug); os.makedirs(d,exist_ok=True)
     doc=re.sub(r'href="((?:\.\./)?(?:[a-z-]+/)?)"', lambda m: 'href="'+(m.group(1) or '')+'index.html"' if not m.group(1).startswith(('http',)) else m.group(0), doc)
@@ -145,6 +144,14 @@ def ol(items, extra=''):
         parts.append(f'<li class="step"><h3>{title}</h3>{body}</li>')
     return f'<ol class="{cls}">'+''.join(parts)+'</ol>'
 def sec(inner,cls=''): return f'<section class="{cls}"><div class="wrap">{inner}</div></section>'
+def area_note():
+    return (
+        '<div class="area-note">'
+        "<h3>Don't see your area?</h3>"
+        "<p>We often travel further for the right job. Get in touch and we'll let you know if we can help.</p>"
+        '<p><a href="{{R}}contact/">Get a free quote →</a></p>'
+        '</div>'
+    )
 def cta(h,extra=''): return f'<div class="cta-box"><h3>{h}</h3><p>Get your free, no-obligation quote today. Call <a href="{TEL}"><b>07909 600964</b></a>, email <a href="{MAIL}"><b>albidriveways@gmail.com</b></a>, or use our <a href="{{{{R}}}}contact/">quote form</a>.{extra}</p><div class="ctas"><a class="btn btn-red" href="{{{{R}}}}contact/">Get a Free Quote</a><a class="btn btn-dark" href="{TEL}">📞 Call</a><a class="btn btn-wa" href="{WA}">💬 WhatsApp</a></div></div>'
 def chips(links=None):
     links=links or {}
@@ -239,7 +246,7 @@ home+=sec('<h2>See our work</h2><p class="lead">Tap a photo to see more of our w
     ('turfing-garden/','turf','M014','Garden','Newly laid striped turf either side of a slab path'),
 ]))
 home+=sec(f'<div class="rev-head"><div><p class="eyebrow">Reviews</p><h2>What our customers say</h2></div><div class="score"><div class="n">5.0</div><div><div class="stars">★★★★★</div><div class="g">from 160 Google reviews</div></div></div></div>'+review_cards(RQ('Kat Freitas','Matt Crane','Altin Muzaka')))
-home+=sec(f'<div class="areas"><div><p class="eyebrow">Where we work</p><h2>Areas we cover</h2><p class="lead">{AREA_LINE}</p>{chips(TOWNLINKS)}<p style="margin-top:18px"><a class="btn btn-dark" href="{{{{R}}}}areas-we-cover/">See all areas →</a></p></div><img class="rimg" loading="lazy" src="{U(162,900,675)}" alt="{ALT["drive"]}"></div>','alt')
+home+=sec(f'<div class="areas"><div><p class="eyebrow">Where we work</p><h2>Areas we cover</h2><p class="lead">{AREA_LINE}</p>{chips(TOWNLINKS)}{area_note()}<p style="margin-top:18px"><a class="btn btn-dark" href="{{{{R}}}}areas-we-cover/">See all areas →</a></p></div><img class="rimg" loading="lazy" src="{U(162,900,675)}" alt="{ALT["drive"]}"></div>','alt')
 hfaq=[("Do you give free quotes?","Yes, every quote is free and there is no obligation."),("Which areas do you cover?",AREA_LINE+" If you are not sure, just ask."),("What materials do you use?","We use quality materials, including Marshalls bricks."),("Is your work guaranteed?","Yes. All our work comes with a 10-year guarantee.")]
 home+=sec('<p class="eyebrow center">FAQ</p><h2 class="center">Common questions</h2>'+faq(hfaq))
 page('', 'Driveways, Patios & Fencing Ruislip | Albi Driveways',"Block paving driveways, patios & fencing in Ruislip, Pinner, Harrow, Uxbridge & Watford. 27+ years' experience, guaranteed work. Free, no-obligation quote.",home,[LB,faqschema(hfaq)],'')
@@ -296,15 +303,8 @@ page('contact','Free Driveway & Patio Quote | Contact Albi Driveways',"Request a
 
 # ---------- AREAS (kept simple at the owner's request: short intro, compact town list, 45-minute line, quote CTA)
 b=hero(139,'Areas we cover','Areas We <span>Cover</span>',f"Albi Driveways is based in Ruislip and has worked for homeowners across North West London and the Watford area for more than 27 years. Wherever you are, you get the same quality work and a free, no-obligation quote.")
-b+=sec(f'<h2>Main towns we cover</h2>{chips(TOWNLINKS)}<p class="lead" style="margin-top:18px">We also work across West &amp; Central London, including <a href="{{{{R}}}}ealing/">Ealing</a>, Southall, Sudbury, <a href="{{{{R}}}}chiswick/">Chiswick</a>, <a href="{{{{R}}}}kensington-notting-hill/">Kensington</a> and <a href="{{{{R}}}}kensington-notting-hill/">Notting Hill</a>.</p>')
-b+=sec(
-    '<p class="lead">The shaded area shows where we work. Not sure if you\'re covered? Just ask.</p>'
-    '<div id="coverage-map" class="coverage-map" data-asset-base="{{R}}assets/vendor/leaflet/" role="region" aria-label="Map of the area Albi Driveways covers around Ruislip"></div>'
-    '<p class="map-attrib">Map data © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors.</p>'
-    '<noscript><p>The map needs JavaScript. Not sure if you\'re covered? Just ask.</p></noscript>'
-    +cta('Not sure if we cover you? Just ask.')
-)
-page('areas-we-cover',*META['/areas-we-cover/'],b,None,'areas-we-cover/',band=False,extra_js=['assets/areas-map.js'])
+b+=sec(f'<h2>Main towns we cover</h2>{chips(TOWNLINKS)}<p class="lead" style="margin-top:18px">We also work across West &amp; Central London, including <a href="{{{{R}}}}ealing/">Ealing</a>, Southall, Sudbury, <a href="{{{{R}}}}chiswick/">Chiswick</a>, <a href="{{{{R}}}}kensington-notting-hill/">Kensington</a> and <a href="{{{{R}}}}kensington-notting-hill/">Notting Hill</a>.</p>'+area_note())
+page('areas-we-cover',*META['/areas-we-cover/'],b,None,'areas-we-cover/',band=False)
 
 # ---------- TOWN PAGES
 def town(slug,title,desc,h1,img,k,intro,blocks,local,town_,why,also,nearby,svc,svctype):
