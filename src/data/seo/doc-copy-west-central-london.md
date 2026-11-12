@@ -298,7 +298,7 @@ Ealing has a real mix of houses. Close to the Broadway and around Ealing Common 
 
 - **Block-paving driveways** suit the wider frontages of semis and detached homes, giving off-street parking with a smart, hard-wearing finish.
 - **Patios** turn long, narrow Victorian and Edwardian back gardens into usable outdoor space for dining and relaxing.
-- **Fencing and turf** finish the garden off, whether you are replacing tired boundary fences or starting again with a fresh lawn.
+- **Fencing and turf** finish the garden off, whether you are replacing tired boundary fences or starting again with fresh turf.
 
 #### Local things to think about in Ealing
 
@@ -311,7 +311,7 @@ Ealing has a real mix of houses. Close to the Broadway and around Ealing Common 
 - 10-year guarantee and free, no-obligation quotes.
 - Rated five stars by 160 customers on Google.
 
-See our main [Driveways](/driveways/index.html), [Patios](/patios/index.html), [Fencing](/fencing/index.html) and [Turfing & Garden](/turfing-garden/index.html) pages for more detail.
+See our main [Driveways](/driveways/index.html), [Patios](/patios/index.html), [Fencing](/fencing/index.html) and [Garden](/turfing-garden/index.html) pages for more detail.
 
 #### Ealing FAQs
 
@@ -385,7 +385,7 @@ Nearby: [Areas we cover](/areas-we-cover/index.html) · Southall · Sudbury · [
 - **Meta (142):** Patios, front-garden paving, fencing and turfing for Chiswick W4 homes, from period terraces to family semis. Guaranteed work and free quotes.
 - **H1:** Patios and Front Gardens in Chiswick
 - **Word count:** about 456 words of main copy plus FAQs and CTA
-- **Image alt text ideas:** New patio in a narrow Victorian back garden in Chiswick [ADD REAL PROJECT] · Front path and garden on an Edwardian terrace in Chiswick W4 [ADD REAL PROJECT] · Patio and fresh lawn in a Chiswick garden [ADD REAL PROJECT]
+- **Image alt text ideas:** New patio in a narrow Victorian back garden in Chiswick [ADD REAL PROJECT] · Front path and garden on an Edwardian terrace in Chiswick W4 [ADD REAL PROJECT] · Patio and fresh turf in a Chiswick garden [ADD REAL PROJECT]
 
 #### Page copy
 
@@ -399,7 +399,7 @@ A well-planned patio can make a narrow Chiswick garden feel bigger and far more 
 
 - **A patio by the back doors or side return**, so you can step straight out to a table and chairs.
 - **A patio at the end of the garden** to catch the evening sun.
-- **Patio, lawn and fencing together**, so the whole garden is finished in one go.
+- **Patio, turf and fencing together**, so the whole garden is finished in one go.
 
 We help you choose the layout and finish to suit your home [CONFIRM patio materials offered].
 
@@ -418,7 +418,7 @@ Many Chiswick front gardens are small, with a path to the front door, a low wall
 - 10-year guarantee and free, no-obligation quotes.
 - Rated five stars by 160 customers on Google.
 
-More on our [Patios](/patios/index.html), [Fencing](/fencing/index.html) and [Turfing & Garden](/turfing-garden/index.html) services.
+More on our [Patios](/patios/index.html), [Fencing](/fencing/index.html) and [Garden](/turfing-garden/index.html) services.
 
 #### Chiswick FAQs
 
@@ -488,7 +488,7 @@ Nearby: [Ealing](/ealing/index.html) · [Kensington & Notting Hill](/kensington-
 - **Meta (153):** Patios, garden paving, turfing and fencing in Notting Hill, Holland Park and Kensington, for terraces, mews and garden flats. Free, no-obligation quotes.
 - **H1:** Patios and Gardens in Notting Hill, Holland Park and Kensington
 - **Word count:** about 420 words of main copy plus FAQs and CTA
-- **Image alt text ideas:** Courtyard patio behind a Victorian terrace in Notting Hill [ADD REAL PROJECT] · Garden flat patio and lawn in Holland Park [ADD REAL PROJECT] · Front path and steps on a stucco terrace in Kensington [ADD REAL PROJECT]
+- **Image alt text ideas:** Courtyard patio behind a Victorian terrace in Notting Hill [ADD REAL PROJECT] · Garden flat patio and turf in Holland Park [ADD REAL PROJECT] · Front path and steps on a stucco terrace in Kensington [ADD REAL PROJECT]
 
 #### Page copy
 
@@ -502,7 +502,7 @@ Most homes here are Victorian stucco and brick terraces, mews houses and garden 
 
 - **Patios and courtyards** that make the most of a compact space, with room for a table and planting.
 - **Front-garden and path paving** for the steps up to the front door, the path and the area around the railings [CONFIRM].
-- **Turf and lawns** to bring a tired garden back to life.
+- **Turf and gardens** to bring a tired garden back to life.
 - **Fencing** for rear boundaries between neighbouring gardens [CONFIRM fence types offered].
 
 We help you choose a layout and finish that suits a period home [CONFIRM patio materials offered].
@@ -516,7 +516,7 @@ We help you choose a layout and finish that suits a period home [CONFIRM patio m
 
 We can also take on garden and patio work in residential parts of Westminster, including Bayswater and Maida Vale. Please get in touch to check we can fit your job in.
 
-More on our [Patios](/patios/index.html), [Turfing & Garden](/turfing-garden/index.html) and [Fencing](/fencing/index.html) services.
+More on our [Patios](/patios/index.html), [Garden](/turfing-garden/index.html) and [Fencing](/fencing/index.html) services.
 
 #### FAQs
 
