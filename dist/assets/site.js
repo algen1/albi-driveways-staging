@@ -13,7 +13,7 @@ document.querySelectorAll('nav.links a').forEach(function(a){a.addEventListener(
   var img=lb.querySelector('img'),cap=lb.querySelector('figcaption'),items=[],i=0,last=null;
   function show(n){
     i=(n+items.length)%items.length;var a=items[i],t=a.querySelector('img');
-    img.src=a.href;img.alt=t?t.alt:'';cap.textContent=(t?t.alt.replace(/ \(photo \d+ of \d+\)$/,'')+' — ':'')+(i+1)+' / '+items.length;
+    img.src=a.href;img.alt=t?t.alt:'';cap.textContent=(t?t.alt.replace(/ \(photo \d+ of \d+\)$/,'')+': ':'')+(i+1)+' / '+items.length;
     var p=items[(i+1)%items.length];if(p){var pre=new Image();pre.src=p.href;}
   }
   function open(list,n){items=list;last=document.activeElement;lb.hidden=false;document.body.classList.add('lb-open');show(n);lb.querySelector('.lb-close').focus();}

@@ -1,4 +1,4 @@
-# Albi Driveways – West & Central London SEO pack (Oct 2026)
+# Albi Driveways: West & Central London SEO pack (Oct 2026)
 
 Prepared for Algen Rrihnaj, 27 October 2026. This is a proposals document only. Nothing has been changed or published on the live Wix site or on staging.
 
@@ -53,9 +53,9 @@ Drive times are free-flow estimates from Ruislip Gardens (approx. 51.560, −0.4
 | 5 | Holland Park | RBKC (parts in Hammersmith & Fulham) | 15.4 km | 17.1 km | ~23 min | **Stretch.** Patios and gardens only |
 | 6 | Notting Hill Gate | RBKC | 15.9 km | 18.0 km | ~26 min | **Stretch.** Patios and gardens only |
 | 7 | Kensington | RBKC | 16.5 km | 18.6 km | ~26 min | **Stretch.** Patios and gardens only |
-| 8 | Westminster (Parliament Sq) | City of Westminster | 20.8 km | 23.7 km | ~38 min | **Furthest stretch – flagged** |
+| 8 | Westminster (Parliament Sq) | City of Westminster | 20.8 km | 23.7 km | ~38 min | **Furthest stretch: flagged** |
 
-**⚠ Westminster flag:** Westminster is within 45 minutes only in free-flowing traffic (~38 min). At normal working hours expect roughly 50–75+ minutes each way, and the Congestion Charge zone applies to central Westminster. That makes it borderline for the "about 45 minutes" rule [CONFIRM Algen is happy to take Westminster jobs, and which parts, e.g. Bayswater or Maida Vale]. All other new areas are comfortably within 45 minutes even allowing for some traffic.
+**⚠ Westminster flag:** Westminster is within 45 minutes only in free-flowing traffic (~38 min). At normal working hours expect roughly 50 to 75+ minutes each way, and the Congestion Charge zone applies to central Westminster. That makes it borderline for the "about 45 minutes" rule [CONFIRM Algen is happy to take Westminster jobs, and which parts, e.g. Bayswater or Maida Vale]. All other new areas are comfortably within 45 minutes even allowing for some traffic.
 
 For comparison with the existing areas: Watford is about 24 minutes free-flow and Mill Hill about 26 minutes.
 
@@ -239,8 +239,8 @@ Phone: 07909 600964 [CONFIRM]. Email: albidriveways@gmail.com. The `sameAs` Goog
 ## 2b. Meta guidance
 
 **Rules for every page:**
-- **Titles:** under 60 characters, one primary place per title, service first, brand last. For example "Patios & Front Gardens Chiswick | Albi Driveways". Don't stack several towns in one title on location pages. The hub pages can keep their current 2–3 town titles, because they are about the core area.
-- **Meta descriptions:** 140–155 characters. Name the service and the place, add one trust point (27+ years [CONFIRM] / guaranteed work) and a call to action (free quote). Use a postcode district where it helps (W4, W5, W11).
+- **Titles:** under 60 characters, one primary place per title, service first, brand last. For example "Patios & Front Gardens Chiswick | Albi Driveways". Don't stack several towns in one title on location pages. The hub pages can keep their current 2 to 3 town titles, because they are about the core area.
+- **Meta descriptions:** 140 to 155 characters. Name the service and the place, add one trust point (27+ years [CONFIRM] / guaranteed work) and a call to action (free quote). Use a postcode district where it helps (W4, W5, W11).
 - **Unique per page:** never reuse a title or description. Don't put place names in the meta that the page doesn't actually talk about.
 - **H1:** match the page's search intent in plain words. It can differ slightly from the title.
 - **Canonical:** staging pages have no canonical tag. Add a self-referencing canonical at launch (see handoff README). Keep `noindex, nofollow` on staging.
@@ -261,7 +261,7 @@ Phone: 07909 600964 [CONFIRM]. Email: albidriveways@gmail.com. The `sameAs` Goog
 | /our-work/ (moved from /before-afters/) | Title and meta are in meta.csv; before-and-after wording was removed at the owners request |
 | /reviews/ | Title "Reviews \| Albi Driveways" is generic. New title "Customer Reviews \| Driveways & Patios \| Albi Driveways" and a longer meta [CONFIRM wording] |
 
-## 2c. Location pages (3 recommended – not doorway pages)
+## 2c. Location pages (3 recommended: not doorway pages)
 
 **Why 3, and why these:**
 - **/ealing/** is driveways and patios. It also covers Southall in the copy (same council, 12 minutes away).
@@ -311,7 +311,7 @@ Ealing has a real mix of houses. Close to the Broadway and around Ealing Common 
 - 10-year guarantee and free, no-obligation quotes.
 - Rated five stars by 160 customers on Google.
 
-See our main [Driveways](/driveways/index.html), [Patios](/patios/index.html), [Fencing](/fencing/index.html) and [Turfing & Garden](/turfing-garden/index.html) pages for more detail, or browse [Our Work](/our-work/index.html).
+See our main [Driveways](/driveways/index.html), [Patios](/patios/index.html), [Fencing](/fencing/index.html) and [Turfing & Garden](/turfing-garden/index.html) pages for more detail.
 
 #### Ealing FAQs
 
@@ -418,7 +418,7 @@ Many Chiswick front gardens are small, with a path to the front door, a low wall
 - 10-year guarantee and free, no-obligation quotes.
 - Rated five stars by 160 customers on Google.
 
-More on our [Patios](/patios/index.html), [Fencing](/fencing/index.html) and [Turfing & Garden](/turfing-garden/index.html) services, or see [Our Work](/our-work/index.html).
+More on our [Patios](/patios/index.html), [Fencing](/fencing/index.html) and [Turfing & Garden](/turfing-garden/index.html) services.
 
 #### Chiswick FAQs
 
@@ -516,7 +516,7 @@ We help you choose a layout and finish that suits a period home [CONFIRM patio m
 
 We can also take on garden and patio work in residential parts of Westminster, including Bayswater and Maida Vale. Please get in touch to check we can fit your job in.
 
-More on our [Patios](/patios/index.html), [Turfing & Garden](/turfing-garden/index.html) and [Fencing](/fencing/index.html) services, or see [Our Work](/our-work/index.html).
+More on our [Patios](/patios/index.html), [Turfing & Garden](/turfing-garden/index.html) and [Fencing](/fencing/index.html) services.
 
 #### FAQs
 
@@ -592,11 +592,11 @@ Nearby: [Chiswick](/chiswick/index.html) · [Ealing](/ealing/index.html) · [Are
 }
 ```
 
-### 2c.4 OPTIONAL note – brickwork (add only if Algen confirms brickwork)
+### 2c.4 OPTIONAL note: brickwork (add only if Algen confirms brickwork)
 
 If Algen confirms brickwork, a single line can go on /kensington-notting-hill/ and /chiswick/ under the patio section: "We can also build brick steps and low garden walls to go with your new patio [CONFIRM]." Link it to /brickwork/. Leave it out otherwise.
 
-## 2d. Visible site – keep it simple
+## 2d. Visible site: keep it simple
 
 - The short core areas list stays as it is: Ruislip, Eastcote, Ickenham, Northwood, Pinner, Harrow, Wembley, Hillingdon, Uxbridge, Watford, Mill Hill. Don't add a wall of place names anywhere.
 - **Areas page (/areas-we-cover/):** replace the existing "We also travel further out…" sentence with one line [suggested wording]:
@@ -656,15 +656,15 @@ GBP allows up to 20 service areas and no longer supports a radius. Proposed exac
   - "front garden"
 
 **When to expect movement:**
-- **Weeks 1–4:** pages indexed; first impressions on long-tail queries such as "patio installers chiswick w4".
-- **Months 2–4:** impressions grow for Ealing, Southall and Sudbury; average position improves, typically from 30–50 towards 10–20; first clicks.
-- **Months 4–9:** realistic areas can reach page 1 for long-tail and some head terms if real projects and reviews are added. Central areas (Kensington, Notting Hill, Westminster) may still be on pages 2–3. That's normal for such competitive areas.
-- **Months 9–12+:** judge the stretch areas. If there are impressions but no enquiries after about 9 months, focus back on the realistic areas.
+- **Weeks 1 to 4:** pages indexed; first impressions on long-tail queries such as "patio installers chiswick w4".
+- **Months 2 to 4:** impressions grow for Ealing, Southall and Sudbury; average position improves, typically from 30 to 50 towards 10 to 20; first clicks.
+- **Months 4 to 9:** realistic areas can reach page 1 for long-tail and some head terms if real projects and reviews are added. Central areas (Kensington, Notting Hill, Westminster) may still be on pages 2 to 3. That's normal for such competitive areas.
+- **Months 9 to 12+:** judge the stretch areas. If there are impressions but no enquiries after about 9 months, focus back on the realistic areas.
 - **Also track:**
   - enquiries by postcode in the contact form/email, which is the real goal
   - GBP Insights: searches and calls by area
 
-Search Console data is delayed by about 2–3 days, so compare 28-day periods, not days.
+Search Console data is delayed by about 2 to 3 days, so compare 28-day periods, not days.
 
 ---
 

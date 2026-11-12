@@ -102,6 +102,54 @@
     {
       "@type": "Place",
       "name": "Maida Vale"
+    },
+    {
+      "@type": "Place",
+      "name": "Hanger Lane"
+    },
+    {
+      "@type": "Place",
+      "name": "West Drayton"
+    },
+    {
+      "@type": "Place",
+      "name": "South Ruislip"
+    },
+    {
+      "@type": "Place",
+      "name": "Ruislip Manor"
+    },
+    {
+      "@type": "Place",
+      "name": "Ruislip Gardens"
+    },
+    {
+      "@type": "Place",
+      "name": "Northolt"
+    },
+    {
+      "@type": "Place",
+      "name": "Greenford"
+    },
+    {
+      "@type": "Place",
+      "name": "Hayes"
+    },
+    {
+      "@type": "Place",
+      "name": "Yiewsley"
+    },
+    {
+      "@type": "Place",
+      "name": "Harefield"
+    },
+    {
+      "@type": "Place",
+      "name": "Perivale"
+    },
+    {
+      "@type": "Place",
+      "name": "Notting Hill"
     }
   ],
   "hasOfferCatalog": {
