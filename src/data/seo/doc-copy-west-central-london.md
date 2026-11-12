@@ -503,7 +503,6 @@ Most homes here are Victorian stucco and brick terraces, mews houses and garden 
 - **Patios and courtyards** that make the most of a compact space, with room for a table and planting.
 - **Front-garden and path paving** for the steps up to the front door, the path and the area around the railings [CONFIRM].
 - **Turf and gardens** to bring a tired garden back to life.
-- **Fencing** for rear boundaries between neighbouring gardens [CONFIRM fence types offered].
 
 We help you choose a layout and finish that suits a period home.
 
