@@ -401,7 +401,7 @@ A well-planned patio can make a narrow Chiswick garden feel bigger and far more 
 - **A patio at the end of the garden** to catch the evening sun.
 - **Patio, turf and fencing together**, so the whole garden is finished in one go.
 
-We help you choose the layout and finish to suit your home [CONFIRM patio materials offered].
+We help you choose the layout and finish to suit your home.
 
 #### Front gardens and paths
 
@@ -505,7 +505,7 @@ Most homes here are Victorian stucco and brick terraces, mews houses and garden 
 - **Turf and gardens** to bring a tired garden back to life.
 - **Fencing** for rear boundaries between neighbouring gardens [CONFIRM fence types offered].
 
-We help you choose a layout and finish that suits a period home [CONFIRM patio materials offered].
+We help you choose a layout and finish that suits a period home.
 
 #### Local things to think about
 

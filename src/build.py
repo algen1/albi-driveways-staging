@@ -48,7 +48,7 @@ ALT={'drive':'Block-paving driveway laid by Albi Driveways','patio':'Garden pati
 
 NAV=[('Home',''),('Driveways','driveways/'),('Patios','patios/'),('Fencing','fencing/'),('Garden','turfing-garden/'),('Areas','areas-we-cover/'),('Reviews','reviews/')]
 
-def page(slug,title,desc,body,schema=None,active=''):
+def page(slug,title,desc,body,schema=None,active='',band=True):
     route='/' if slug=='' else f'/{slug}/'
     assert META[route]==(title,desc),('meta.csv mismatch',route)
     BUILT.add(route)
@@ -57,6 +57,15 @@ def page(slug,title,desc,body,schema=None,active=''):
     nav=''.join(f'<a href="{L(p)}"{" class=on" if p==active else ""}>{html.escape(n)}</a>' for n,p in NAV)
     sch=''.join(f'<script type="application/ld+json">{json.dumps(s,ensure_ascii=False)}</script>' for s in (schema or []))
     b=body.replace('{{R}}',pre if pre else '')
+    band_html='' if not band else (
+        '<div class="band"><div class="wrap">'
+        '<div><h2>Ready for a free, no-obligation quote?</h2>'
+        '<p>Driveways, patios, fencing and turfing across Ruislip, North West London and Watford.</p></div>'
+        f'<div class="ctas"><a class="btn btn-dark" href="{L("contact/")}">Get a free quote</a>'
+        f'<a class="btn btn-ghost" href="{TEL}">📞 07909 600964</a>'
+        f'<a class="btn btn-wa" href="{WA}">💬 WhatsApp</a></div>'
+        '</div></div>'
+    )
     doc=f'''<!doctype html><html lang="en-GB"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
@@ -75,10 +84,7 @@ def page(slug,title,desc,body,schema=None,active=''):
 <div class="nav-cta"><a class="btn btn-red" href="{L('contact/')}">Free quote</a><button class="burger" aria-label="Menu" onclick="document.getElementById('menu').classList.toggle('open')">☰</button></div>
 </div></header>
 <main>{b}</main>
-<div class="band"><div class="wrap">
-  <div><h2>Ready for a free, no-obligation quote?</h2><p>Driveways, patios, fencing and turfing across Ruislip, North West London and Watford.</p></div>
-  <div class="ctas"><a class="btn btn-dark" href="{L('contact/')}">Get a free quote</a><a class="btn btn-ghost" href="{TEL}">📞 07909 600964</a><a class="btn btn-wa" href="{WA}">💬 WhatsApp</a></div>
-</div></div>
+{band_html}
 <footer><div class="wrap"><div class="cols">
 <div><div class="brand"><img src="{LOGO}" alt=""><span style="color:#fff">ALBI <em>DRIVEWAYS</em></span></div><p style="margin-top:12px">Family-run block-paving driveways, patios, fencing and turfing, based in Ruislip (HA4).</p><p class="area-line">{AREA_LINE}</p></div>
 <div><h4>Services</h4><a href="{L('driveways/')}">Driveways</a><a href="{L('patios/')}">Patios</a><a href="{L('fencing/')}">Fencing</a><a href="{L('turfing-garden/')}">Garden work</a><span>Drainage</span></div>
@@ -226,11 +232,14 @@ page('', 'Driveways, Patios & Fencing Ruislip | Albi Driveways',"Block paving dr
 
 # ---------- DRIVEWAYS
 dfaq=[("How much does a new block-paving driveway cost?","It depends on the size of the area, the current surface, access and the design you choose. The best way to get an accurate price is a free, no-obligation quote. We visit, measure up and give you a clear price."),
-("How long does it take to lay a driveway?","Most driveways take a few days, depending on size and the ground underneath "+ph("confirm typical driveway duration")+". We will give you a timescale with your quote."),
 ("Is your work guaranteed?","Yes. All our driveways come with a 10-year guarantee."),("Do you give free quotes?","Yes, every quote is free and there is no obligation.")]
 b=hero(118,'Block-paving driveways','Block-Paving Driveways in <span>Ruislip and North West London</span>',f"Your driveway is the first thing people see when they arrive at your home. A well-laid block-paving driveway gives you a smart, practical place to park and adds kerb appeal that lasts for years. At Albi Driveways we have been designing and laying block-paving driveways for more than 27 years, for homes across Ruislip, Harrow, Watford and the surrounding areas.")
-b+=sec(f'''<div class="two-col"><div><h2>Why choose block paving?</h2><p>Block paving is one of the most popular choices for driveways in North West London, and for good reason:</p>{ul(["<b>Hard-wearing:</b> a properly laid block-paved driveway copes with daily parking for years.","<b>Easy to repair:</b> if a block is ever damaged, it can be lifted and replaced without redoing the whole drive.","<b>Adds value:</b> a tidy, well-designed driveway improves how your home looks from the street."])}<p>We use quality materials, including Marshalls bricks, so your driveway looks good and lasts. We also offer drainage as part of our driveway work.</p><p class="guarantee-line">Every driveway is backed by our 10-year guarantee.</p></div><img class="rimg" loading="lazy" src="{U(78,900,675)}" alt="Charcoal block-paving driveway with red border"></div>''')
-b+=sec('<h2>How we build your driveway</h2>'+ol([("Dig out the old drive",""),("Lay a hardcore and concrete base","This gives a strong foundation and stops weeds growing through."),("Level out the sand",""),("Lay the block paving",""),("Fill the gaps with kiln-dried sand",""),("Apply a strong, quality sealer","This protects the driveway from wear and weather.")],'steps-6'),'dark')
+b+=sec(f'''<div class="two-col"><div><h2>Why choose block paving?</h2><p>Block paving is one of the most popular choices for driveways in North West London, and for good reason:</p>{ul(["<b>Hard-wearing:</b> a properly laid block-paved driveway copes with daily parking for years.","<b>Easy to repair:</b> if a block is ever damaged, it can be lifted and replaced without redoing the whole drive.","<b>Adds value:</b> a tidy, well-designed driveway improves how your home looks from the street."])}<p>We use quality materials, including Marshalls bricks, so your driveway looks good and lasts. We also offer drainage as part of our driveway work.</p></div><img class="rimg" loading="lazy" src="{U(78,900,675)}" alt="Charcoal block-paving driveway with red border"></div>''')
+b+=sec('<h2>What makes our driveways different</h2>'
+        '<p><b>A solid base that lasts.</b> We dig out properly and lay a hardcore and concrete base under every driveway. It gives a strong foundation, so your drive won\'t sink or dip over time, and weeds can\'t push up from below.</p>'
+        '<p><b>Sealed to stay strong.</b> Once the blocks are laid and the joints filled with kiln-dried sand, we finish with a high-quality sealer. It binds the blocks together so they hold firm under daily car use, and it protects them from rain, frost and wear.</p>'
+        '<p><b>Built to keep weeds out.</b> Between the concrete base, tightly filled joints and the sealer, weeds have nowhere to grow, so your driveway stays clean and looks new for years.</p>'
+        '<p class="guarantee-line">Every driveway is backed by our 10-year guarantee.</p>','alt')
 b+=pgsec('drive','driveway')
 b+=sec('<h2>What our customers say</h2>'+review_cards(RQ('Jennifer S','Ness Bassoli','vipool trivedy')),'alt')
 b+=sec(f'<h2>Areas we cover for driveways</h2><p>{AREA_LINE}</p><p class="links-row">Local pages: <a href="{{{{R}}}}driveways-ruislip/">Driveways in Ruislip</a> · <a href="{{{{R}}}}driveways-eastcote/">Driveways in Eastcote</a> · <a href="{{{{R}}}}driveways-pinner/">Driveways in Pinner</a> · <a href="{{{{R}}}}areas-we-cover/">All areas</a></p>'+WCLROW)
@@ -239,7 +248,7 @@ page('driveways','Block Paving Driveways Ruislip & Harrow | Albi Driveways',"New
 
 # ---------- PATIOS
 b=hero(35,'Patios','Patio Installers in <span>Ruislip, Pinner and Harrow</span>',f"A new patio turns your garden into an extra room: somewhere to eat outside on summer evenings, relax at the weekend or have friends round. At Albi Driveways we have been designing and laying patios for more than 27 years, for homes across Ruislip, Pinner, Harrow and North West London.")
-b+=sec(f'''<div class="two-col"><div><h2>A patio designed around your garden</h2><p>No two gardens are the same. We start by finding out how you want to use the space:</p>{ul(["<b>Dining and entertaining:</b> room for a table, chairs and a barbecue.","<b>Relaxing:</b> a quiet spot in the sun, or in the shade.","<b>Linking the house and garden:</b> a smooth step out from the back door or patio doors.","<b>Making a small garden work harder:</b> a neat patio can make a compact garden feel bigger and easier to look after."])}<p>We then help you choose the size, shape, layout and finish to suit your home {ph('confirm patio materials offered')}.</p></div><img class="rimg" loading="lazy" src="{U(3,900,675)}" alt="Garden patio with raised planter and timber bench"></div>''')
+b+=sec(f'''<div class="two-col"><div><h2>A patio designed around your garden</h2><p>No two gardens are the same. We start by finding out how you want to use the space:</p>{ul(["<b>Dining and entertaining:</b> room for a table, chairs and a barbecue.","<b>Relaxing:</b> a quiet spot in the sun, or in the shade.","<b>Linking the house and garden:</b> a smooth step out from the back door or patio doors.","<b>Making a small garden work harder:</b> a neat patio can make a compact garden feel bigger and easier to look after."])}<p>We then help you choose the size, shape, layout and finish to suit your home.</p></div><img class="rimg" loading="lazy" src="{U(3,900,675)}" alt="Garden patio with raised planter and timber bench"></div>''')
 b+=sec(f'<div class="two-col"><div><h2>Quality that lasts</h2><p>We take pride in using quality materials and careful workmanship, so your patio keeps looking good for years. All our patios are backed by our 10-year guarantee.</p></div><div><h2>Patios with turf or fencing</h2><p>Many customers combine a new patio with new turf or new fencing, so the whole garden is finished at once. Doing it together usually means less disruption. <a href="{{{{R}}}}turfing-garden/">Garden work</a> · <a href="{{{{R}}}}fencing/">Fencing</a></p></div></div>','alt')
 b+=pgsec('patio','patio')
 b+=sec('<h2>What our customers say</h2>'+review_cards(RQ('Daniel Potgieter')),'alt')
@@ -275,7 +284,7 @@ page('contact','Free Driveway & Patio Quote | Contact Albi Driveways',"Request a
 # ---------- AREAS (kept simple at the owner's request: short intro, compact town list, 45-minute line, quote CTA)
 b=hero(212,'Areas we cover','Areas We <span>Cover</span>',f"Albi Driveways is based in Ruislip and has worked for homeowners across North West London and the Watford area for more than 27 years. Wherever you are, you get the same quality work and a free, no-obligation quote.")
 b+=sec(f'<h2>Main towns we cover</h2>{chips(TOWNLINKS)}<p class="lead" style="margin-top:18px">We also work across West &amp; Central London, including <a href="{{{{R}}}}ealing/">Ealing</a>, Southall, Sudbury, <a href="{{{{R}}}}chiswick/">Chiswick</a>, <a href="{{{{R}}}}kensington-notting-hill/">Kensington</a> and <a href="{{{{R}}}}kensington-notting-hill/">Notting Hill</a>.</p>'+cta('Not sure if we cover you? Just ask.'))
-page('areas-we-cover',*META['/areas-we-cover/'],b,None,'areas-we-cover/')
+page('areas-we-cover',*META['/areas-we-cover/'],b,None,'areas-we-cover/',band=False)
 
 # ---------- TOWN PAGES
 def town(slug,title,desc,h1,img,k,intro,blocks,local,town_,why,also,nearby,svc,svctype):
