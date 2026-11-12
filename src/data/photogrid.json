@@ -232,15 +232,6 @@
       "live": true
     },
     {
-      "id": "X33",
-      "group": [
-        "X33"
-      ],
-      "full": "https://static.wixstatic.com/media/cc9fca_00ff89a6b7404b67a36c1ca71f59a3dd~mv2_d_1600_1200_s_2.jpg",
-      "alt": "Front garden being prepared for a new driveway (work in progress)",
-      "live": true
-    },
-    {
       "id": "X35",
       "group": [
         "X35"
@@ -277,30 +268,12 @@
       "live": true
     },
     {
-      "id": "X49",
-      "group": [
-        "X49"
-      ],
-      "full": "https://static.wixstatic.com/media/cc9fca_ae26a38d229145eea35eb6e8239bfe61~mv2_d_1600_1200_s_2.jpg",
-      "alt": "Old front surface broken out ready for a new driveway (work in progress)",
-      "live": true
-    },
-    {
       "id": "X54",
       "group": [
         "X54"
       ],
       "full": "https://static.wixstatic.com/media/cc9fca_eb15aeb8eb0c4b67af1b390f70aa276a~mv2_d_1200_1600_s_2.jpg",
       "alt": "Block-paving driveway laid by Albi Driveways (photo 30 of 130)",
-      "live": true
-    },
-    {
-      "id": "X56",
-      "group": [
-        "X56"
-      ],
-      "full": "https://static.wixstatic.com/media/cc9fca_ef64052f219d403e9aabc6e85b9d5184~mv2_d_1600_1200_s_2.jpg",
-      "alt": "Front garden cleared with rubble ready for a new driveway (work in progress)",
       "live": true
     },
     {
@@ -1276,16 +1249,6 @@
       "live": false
     },
     {
-      "id": "M237",
-      "group": [
-        "M237",
-        "M290"
-      ],
-      "full": "https://static.wixstatic.com/media/cc9fca_8bfc57b1e1f74ec8bc6eaf1c0d9f7188~mv2.jpg",
-      "alt": "Front of a house before a new driveway (before photo)",
-      "live": false
-    },
-    {
       "id": "M238",
       "group": [
         "M238",
@@ -1293,54 +1256,6 @@
       ],
       "full": "https://static.wixstatic.com/media/cc9fca_74be3853f83c46d8a92f97a3d69bcf03~mv2.jpg",
       "alt": "New charcoal block-paving driveway in front of the same house (after photo)",
-      "live": false
-    },
-    {
-      "id": "M240",
-      "group": [
-        "M240",
-        "M293"
-      ],
-      "full": "https://static.wixstatic.com/media/cc9fca_43a877167be746708588ee1118d8acc1~mv2.jpg",
-      "alt": "Front garden before a new driveway (before photo)",
-      "live": false
-    },
-    {
-      "id": "M253",
-      "group": [
-        "M253"
-      ],
-      "full": "https://static.wixstatic.com/media/cc9fca_2d6beaf6a26743d081cb5fe5cdd28312~mv2.jpg",
-      "alt": "Front garden dug out ready for a new driveway (work in progress)",
-      "live": false
-    },
-    {
-      "id": "M255",
-      "group": [
-        "M255"
-      ],
-      "full": "https://static.wixstatic.com/media/cc9fca_fe7694b7005d47d5976f428d46c704cd~mv2.jpg",
-      "alt": "Excavator clearing a front garden for a new driveway (work in progress)",
-      "live": false
-    },
-    {
-      "id": "M256",
-      "group": [
-        "M256",
-        "M274"
-      ],
-      "full": "https://static.wixstatic.com/media/cc9fca_d30168e989264965a46e9d3b99c89a87~mv2.jpg",
-      "alt": "Mini excavator digging out a front garden for a herringbone driveway (work in progress)",
-      "live": false
-    },
-    {
-      "id": "M270",
-      "group": [
-        "M270",
-        "M273"
-      ],
-      "full": "https://static.wixstatic.com/media/cc9fca_3d3f6e7b25f04eee8d563c30b624701c~mv2.jpg",
-      "alt": "Mini excavator preparing ground for a new driveway (work in progress)",
       "live": false
     },
     {

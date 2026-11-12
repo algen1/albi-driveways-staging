@@ -37,18 +37,11 @@ def C(tag,pg):
 WCL='<a href="{{R}}ealing/">Ealing</a> · <a href="{{R}}chiswick/">Chiswick</a> · <a href="{{R}}kensington-notting-hill/">Kensington &amp; Notting Hill</a>'
 WCLROW='<p class="links-row">West &amp; Central London: '+WCL+'</p>'
 
-GAL={
- 'drive':[118,78,9,103,139,212,124,70,92,82,163,205,84,162,117,128],
- 'patio':[35,3,37,44,46,53,61,63,195,196,55,60],
- 'fence':[27,24,25,28,29,30,32,34,197,200,26,31],
- 'turf':[15,14,50,51,146,154,189,190,85,42],
- 'brick':[47,68,91,147,175,177,178,186,191],
-}
 ALT={'drive':'Block-paving driveway laid by Albi Driveways','patio':'Garden patio laid by Albi Driveways','fence':'New garden fencing installed by Albi Driveways','turf':'Freshly laid turf in a back garden','brick':'Brick steps and edging by Albi Driveways'}
 
 NAV=[('Home',''),('Driveways','driveways/'),('Patios','patios/'),('Fencing','fencing/'),('Garden','turfing-garden/'),('Areas','areas-we-cover/'),('Reviews','reviews/')]
 
-def page(slug,title,desc,body,schema=None,active='',band=True):
+def page(slug,title,desc,body,schema=None,active='',band=True,extra_js=None):
     route='/' if slug=='' else f'/{slug}/'
     assert META[route]==(title,desc),('meta.csv mismatch',route)
     BUILT.add(route)
@@ -66,6 +59,7 @@ def page(slug,title,desc,body,schema=None,active='',band=True):
         f'<a class="btn btn-wa" href="{WA}">💬 WhatsApp</a></div>'
         '</div></div>'
     )
+    extra_scripts=''.join(f'\n<script src="{pre}{src}" defer></script>' for src in (extra_js or []))
     doc=f'''<!doctype html><html lang="en-GB"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
@@ -92,7 +86,7 @@ def page(slug,title,desc,body,schema=None,active='',band=True):
 <div><h4>Contact</h4><a href="{TEL}">07909 600964</a><a href="{WA}">WhatsApp</a><a href="{MAIL}">albidriveways@gmail.com</a><a href="{L('contact/')}">Free quote form</a><a href="https://www.instagram.com/albidriveways/">Instagram</a><a href="https://www.facebook.com/albidriveway">Facebook</a><a href="{GBP}">Google reviews</a></div>
 </div><div class="copy">© 2026 Albi Driveways · STAGING PREVIEW for owner review: not the live site, not indexed. Yellow [PLACEHOLDER] tags mark details still to be confirmed.</div></div></footer>
 <div class="mbar"><a href="{TEL}" style="background:#161616">📞 Call</a><a href="{WA}" style="background:#1fa855">💬 WhatsApp</a><a href="{L('contact/')}" style="background:#d71920">Free quote</a></div>
-<script src="{pre}assets/site.js"></script>
+<script src="{pre}assets/site.js"></script>{extra_scripts}
 </body></html>'''
     d=os.path.join(OUT,slug); os.makedirs(d,exist_ok=True)
     doc=re.sub(r'href="((?:\.\./)?(?:[a-z-]+/)?)"', lambda m: 'href="'+(m.group(1) or '')+'index.html"' if not m.group(1).startswith(('http',)) else m.group(0), doc)
@@ -102,20 +96,31 @@ def page(slug,title,desc,body,schema=None,active='',band=True):
 def hero(img,eyebrow,h1,sub,form=False):
     f=quoteform('hero') if form else ''
     cls='hero' if form else 'hero hero-s'
+    brow=f'<p class="eyebrow light">{eyebrow}</p>' if eyebrow else ''
+    ctas=(f'<div class="ctas"><a class="btn btn-red" href="{{{{R}}}}contact/">Get a free quote</a>'
+          f'<a class="btn btn-ghost" href="{TEL}">📞 Call 07909 600964</a>'
+          f'<a class="btn btn-wa" href="{WA}">💬 WhatsApp us</a></div>')
+    wrap=f'<div class="wrap{" two" if form else ""}"><div>'
     if img=='home':
         pic=('<picture>'
              '<source media="(max-width:900px)" srcset="{{R}}assets/home-hero-mobile.webp">'
              '<img class="home-hero" src="{{R}}assets/home-hero.webp" width="1920" height="1497" '
              'alt="Herringbone block-paved driveway by Albi Driveways" fetchpriority="high">'
              '</picture>')
-        return f'''<section class="{cls} hero-home">{pic}<div class="wrap{' two' if form else ''}"><div>
-<p class="eyebrow light">{eyebrow}</p><h1>{h1}</h1><p class="sub">{sub}</p>
-<div class="ctas"><a class="btn btn-red" href="{{{{R}}}}contact/">Get a free quote</a><a class="btn btn-ghost" href="{TEL}">📞 Call 07909 600964</a><a class="btn btn-wa" href="{WA}">💬 WhatsApp us</a></div>
-</div>{f}</div></section>'''
-    return f'''<section class="{cls}"><img src="{U(img,1920,1100)}" alt="{ALT.get('drive')}" fetchpriority="high"><div class="wrap{' two' if form else ''}"><div>
-<p class="eyebrow light">{eyebrow}</p><h1>{h1}</h1><p class="sub">{sub}</p>
-<div class="ctas"><a class="btn btn-red" href="{{{{R}}}}contact/">Get a free quote</a><a class="btn btn-ghost" href="{TEL}">📞 Call 07909 600964</a><a class="btn btn-wa" href="{WA}">💬 WhatsApp us</a></div>
-</div>{f}</div></section>'''
+        brand=('<div class="hero-brand">'
+               '<img class="hero-logo" src="{{R}}assets/logo-on-dark.png" srcset="{{R}}assets/logo-on-dark.png 600w" '
+               'width="110" height="110" alt="Albi Driveways" decoding="async">'
+               '<span class="hero-wordmark">ALBI <em>DRIVEWAYS</em></span>'
+               '</div>')
+        return f'<section class="{cls} hero-home">{pic}{wrap}{brand}{brow}<h1>{h1}</h1><p class="sub">{sub}</p>{ctas}</div>{f}</div></section>'
+    if img=='driveways':
+        pic=('<picture>'
+             '<source media="(max-width:900px)" srcset="{{R}}assets/driveways-hero-mobile.webp">'
+             '<img src="{{R}}assets/driveways-hero.webp" width="1024" height="768" '
+             'alt="Red herringbone block-paved driveway by Albi Driveways" fetchpriority="high">'
+             '</picture>')
+        return f'<section class="{cls}">{pic}{wrap}{brow}<h1>{h1}</h1><p class="sub">{sub}</p>{ctas}</div>{f}</div></section>'
+    return f'<section class="{cls}"><img src="{U(img,1920,1100)}" alt="{ALT.get("drive")}" fetchpriority="high">{wrap}{brow}<h1>{h1}</h1><p class="sub">{sub}</p>{ctas}</div>{f}</div></section>'
 
 def quoteform(k):
     return f'''<form class="quote-card" data-preview novalidate id="quote-{k}"><h3>Get your free quote</h3><p>Tell us about your project. We'll get back to you within one day.</p>
@@ -125,14 +130,6 @@ def quoteform(k):
 <button class="btn btn-red" type="submit">Send my quote request</button>
 <div class="preview-note" hidden>Preview only: this staging form does not send anything. On the live site this would go to albidriveways@gmail.com and show: “Thanks. We have received your request. We'll get back to you within one day.”</div>
 <small>Prefer to talk? Call <a href="{TEL}">07909 600964</a> or <a href="{WA}">WhatsApp</a></small></form>'''
-
-def gallery(keys,n=12,cap=None):
-    items=[]
-    for k in keys:
-        for i in GAL[k][:n]: items.append((k,i))
-    out=''.join(f'<figure><img loading="lazy" src="{U(i,800,600)}" alt="{ALT[k]}"><figcaption>{cap or ALT[k].replace(" by Albi Driveways","").replace(" laid","").replace(" installed","")}</figcaption></figure>' for k,i in items)
-    return f'<div class="gal">{out}</div>'
-
 
 def faq(items):
     return '<div class="faq">'+''.join(f'<details><summary>{q}</summary><p>{a}</p></details>' for q,a in items)+'</div>'
@@ -213,8 +210,8 @@ def review_cards(items, more=True):
 LB=J('localbusiness')
 
 # ---------- HOME
-home=hero('home','Ruislip · Eastcote · Pinner · Harrow · Watford','Driveways, Patios &amp; Fencing in <span>Ruislip and North West London</span>',
- f'Welcome to Albi Driveways. For more than 27 years we have been building block-paving driveways, patios and fencing, and laying turf, for homeowners across Ruislip and North West London. We use quality materials, including Marshalls bricks, and all our work comes with a 10-year guarantee.',form=True)
+home=hero('home','','Driveways, Patios &amp; Fencing in <span>Ruislip and West London</span>',
+ 'For more than 27 years we have been building block-paving driveways, patios and fencing, and laying turf, for homeowners across Ruislip and North West London. We use quality materials, including Marshalls bricks, and all our work comes with a 10-year guarantee.',form=True)
 home+=f'''<div class="trustbar"><div class="wrap"><div><b>★★★★★ Rated five stars by 160 customers on Google</b></div><div>✓ Marshalls bricks</div><div>✓ 10-year guarantee</div><div>✓ Free, no-obligation quotes</div></div></div>'''
 svc=[('driveways/',9,'drive','Block-paving driveways','A new driveway makes a big difference to how your home looks and gives you somewhere safe and tidy to park. We design and lay block-paving driveways to suit your home, your space and your budget.','Driveways'),
  ('patios/',44,'patio','Patios','Get more out of your garden with a new patio for dining, relaxing or entertaining. We plan the layout with you and lay it to a neat, lasting finish.','Patios'),
@@ -223,9 +220,26 @@ svc=[('driveways/',9,'drive','Block-paving driveways','A new driveway makes a bi
 cards=''.join(f'<article class="svc"><a href="{{{{R}}}}{s}"><img loading="lazy" src="{U(i,800,600)}" alt="{ALT[k]}"></a><div class="b"><h3>{t}</h3><p>{d}</p><a href="{{{{R}}}}{s}">{l} →</a></div></article>' for s,i,k,t,d,l in svc)
 home+=sec(f'<p class="eyebrow">What we do</p><h2>Our services</h2><p class="lead">Every job starts with a free, no-obligation quote, so you know exactly what you are getting before any work begins.</p><div class="grid4">{cards}</div><p class="note">We also offer drainage.</p>')
 home+=sec(f'''<div class="why"><img loading="lazy" src="{U(103,1000,750)}" alt="{ALT['drive']}"><div><p class="eyebrow">Why us</p><h2>Why homeowners choose Albi Driveways</h2>{ul([f"<b>More than 27 years' experience:</b> we have been doing this for a long time and it shows in the finish.","<b>Quality materials:</b> including Marshalls bricks, chosen to last.",f"<b>10-year guarantee:</b> every job is backed by our 10-year guarantee.","<b>Free, no-obligation quotes:</b> clear pricing with no pressure.",f"<b>Local and trusted:</b> based in Ruislip, with five-star reviews from neighbours across the area."])}</div></div>''','alt')
-home+=sec('<p class="eyebrow">Recent work</p><h2>See our work</h2><p class="lead">Have a look at photos of our driveways, patios, fencing and gardens.</p>'+gallery(['drive'],4)+gallery(['patio','fence','turf'],2))
+def work_cards(items):
+    cards=[]
+    for href, cat, iid, label, alt in items:
+        it=next(x for x in PG[cat] if x['id']==iid)
+        cards.append(
+            f'<a class="work-card" href="{{{{R}}}}{href}">'
+            f'<img loading="lazy" src="{U(it["full"],900,675)}" width="900" height="675" alt="{html.escape(alt)}">'
+            f'<span class="work-card-label">{label}</span>'
+            f'<span class="work-card-cue">View page →</span>'
+            f'</a>'
+        )
+    return '<div class="work-cards">'+''.join(cards)+'</div>'
+home+=sec('<h2>See our work</h2><p class="lead">Tap a photo to see more of our work.</p>'+work_cards([
+    ('driveways/','drive','M123','Driveways','Finished charcoal block-paving driveway'),
+    ('patios/','patio','M003','Patios','Garden patio with a raised planter and timber bench'),
+    ('fencing/','fence','X11','Fencing','Finished closeboard garden fence with concrete posts'),
+    ('turfing-garden/','turf','M014','Garden','Newly laid striped turf either side of a slab path'),
+]))
 home+=sec(f'<div class="rev-head"><div><p class="eyebrow">Reviews</p><h2>What our customers say</h2></div><div class="score"><div class="n">5.0</div><div><div class="stars">★★★★★</div><div class="g">from 160 Google reviews</div></div></div></div>'+review_cards(RQ('Kat Freitas','Matt Crane','Altin Muzaka')))
-home+=sec(f'<div class="areas"><div><p class="eyebrow">Where we work</p><h2>Areas we cover</h2><p class="lead">{AREA_LINE}</p>{chips(TOWNLINKS)}<p style="margin-top:18px"><a class="btn btn-dark" href="{{{{R}}}}areas-we-cover/">See all areas →</a></p></div><img class="rimg" loading="lazy" src="{U(212,900,675)}" alt="{ALT["drive"]}"></div>','alt')
+home+=sec(f'<div class="areas"><div><p class="eyebrow">Where we work</p><h2>Areas we cover</h2><p class="lead">{AREA_LINE}</p>{chips(TOWNLINKS)}<p style="margin-top:18px"><a class="btn btn-dark" href="{{{{R}}}}areas-we-cover/">See all areas →</a></p></div><img class="rimg" loading="lazy" src="{U(162,900,675)}" alt="{ALT["drive"]}"></div>','alt')
 hfaq=[("Do you give free quotes?","Yes, every quote is free and there is no obligation."),("Which areas do you cover?",AREA_LINE+" If you are not sure, just ask."),("What materials do you use?","We use quality materials, including Marshalls bricks."),("Is your work guaranteed?","Yes. All our work comes with a 10-year guarantee.")]
 home+=sec('<p class="eyebrow center">FAQ</p><h2 class="center">Common questions</h2>'+faq(hfaq))
 page('', 'Driveways, Patios & Fencing Ruislip | Albi Driveways',"Block paving driveways, patios & fencing in Ruislip, Pinner, Harrow, Uxbridge & Watford. 27+ years' experience, guaranteed work. Free, no-obligation quote.",home,[LB,faqschema(hfaq)],'')
@@ -233,7 +247,7 @@ page('', 'Driveways, Patios & Fencing Ruislip | Albi Driveways',"Block paving dr
 # ---------- DRIVEWAYS
 dfaq=[("How much does a new block-paving driveway cost?","It depends on the size of the area, the current surface, access and the design you choose. The best way to get an accurate price is a free, no-obligation quote. We visit, measure up and give you a clear price."),
 ("Is your work guaranteed?","Yes. All our driveways come with a 10-year guarantee."),("Do you give free quotes?","Yes, every quote is free and there is no obligation.")]
-b=hero(118,'Block-paving driveways','Block-Paving Driveways in <span>Ruislip and North West London</span>',f"Your driveway is the first thing people see when they arrive at your home. A well-laid block-paving driveway gives you a smart, practical place to park and adds kerb appeal that lasts for years. At Albi Driveways we have been designing and laying block-paving driveways for more than 27 years, for homes across Ruislip, Harrow, Watford and the surrounding areas.")
+b=hero('driveways','Block-paving driveways','Block-Paving Driveways in <span>Ruislip and North West London</span>',"Smart, hard-wearing block-paving driveways, laid by our team for over 27 years.")
 b+=sec(f'''<div class="two-col"><div><h2>Why choose block paving?</h2><p>Block paving is one of the most popular choices for driveways in North West London, and for good reason:</p>{ul(["<b>Hard-wearing:</b> a properly laid block-paved driveway copes with daily parking for years.","<b>Easy to repair:</b> if a block is ever damaged, it can be lifted and replaced without redoing the whole drive.","<b>Adds value:</b> a tidy, well-designed driveway improves how your home looks from the street."])}<p>We use quality materials, including Marshalls bricks, so your driveway looks good and lasts. We also offer drainage as part of our driveway work.</p></div><img class="rimg" loading="lazy" src="{U(78,900,675)}" alt="Charcoal block-paving driveway with red border"></div>''')
 b+=sec('<h2>What makes our driveways different</h2>'
         '<p><b>A solid base that lasts.</b> We dig out properly and lay a hardcore and concrete base under every driveway. It gives a strong foundation, so your drive won\'t sink or dip over time, and weeds can\'t push up from below.</p>'
@@ -249,11 +263,10 @@ page('driveways','Block Paving Driveways Ruislip & Harrow | Albi Driveways',"New
 # ---------- PATIOS
 b=hero(35,'Patios','Patio Installers in <span>Ruislip, Pinner and Harrow</span>',f"A new patio turns your garden into an extra room: somewhere to eat outside on summer evenings, relax at the weekend or have friends round. At Albi Driveways we have been designing and laying patios for more than 27 years, for homes across Ruislip, Pinner, Harrow and North West London.")
 b+=sec(f'''<div class="two-col"><div><h2>A patio designed around your garden</h2><p>No two gardens are the same. We start by finding out how you want to use the space:</p>{ul(["<b>Dining and entertaining:</b> room for a table, chairs and a barbecue.","<b>Relaxing:</b> a quiet spot in the sun, or in the shade.","<b>Linking the house and garden:</b> a smooth step out from the back door or patio doors.","<b>Making a small garden work harder:</b> a neat patio can make a compact garden feel bigger and easier to look after."])}<p>We then help you choose the size, shape, layout and finish to suit your home.</p></div><img class="rimg" loading="lazy" src="{U(3,900,675)}" alt="Garden patio with raised planter and timber bench"></div>''')
-b+=sec(f'<div class="two-col"><div><h2>Quality that lasts</h2><p>We take pride in using quality materials and careful workmanship, so your patio keeps looking good for years. All our patios are backed by our 10-year guarantee.</p></div><div><h2>Patios with turf or fencing</h2><p>Many customers combine a new patio with new turf or new fencing, so the whole garden is finished at once. Doing it together usually means less disruption. <a href="{{{{R}}}}turfing-garden/">Garden work</a> · <a href="{{{{R}}}}fencing/">Fencing</a></p></div></div>','alt')
+b+=sec('<h2>Quality that lasts</h2><p>We take pride in using quality materials and careful workmanship, so your patio keeps looking good for years. All our patios are backed by our 10-year guarantee.</p>','alt')
 b+=pgsec('patio','patio')
 b+=sec('<h2>What our customers say</h2>'+review_cards(RQ('Daniel Potgieter')),'alt')
-b+=sec(f'<h2>Areas we cover for patios</h2><p>{AREA_LINE} <a href="{{{{R}}}}areas-we-cover/">All areas</a></p>'+WCLROW)
-b+=sec(cta('Planning a new patio?'),'alt')
+b+=sec(cta('Planning a new patio?'))
 page('patios','Patios Ruislip, Pinner & Harrow | Albi Driveways',"Patios designed and laid across Ruislip, Ickenham, Northwood, Pinner, Harrow & Mill Hill. Neat finish, guaranteed work, 27+ years. Free quote today.",b,None,'patios/')
 
 # ---------- FENCING
@@ -282,9 +295,16 @@ b+=sec(f'''<div class="grid3"><div class="rev"><h3>Prefer to talk?</h3><p><b>Cal
 page('contact','Free Driveway & Patio Quote | Contact Albi Driveways',"Request a free, no-obligation quote for a driveway, patio, fencing or turfing in Ruislip, Harrow, Uxbridge, Watford & nearby. Call or email us today.",b,None,'contact/')
 
 # ---------- AREAS (kept simple at the owner's request: short intro, compact town list, 45-minute line, quote CTA)
-b=hero(212,'Areas we cover','Areas We <span>Cover</span>',f"Albi Driveways is based in Ruislip and has worked for homeowners across North West London and the Watford area for more than 27 years. Wherever you are, you get the same quality work and a free, no-obligation quote.")
-b+=sec(f'<h2>Main towns we cover</h2>{chips(TOWNLINKS)}<p class="lead" style="margin-top:18px">We also work across West &amp; Central London, including <a href="{{{{R}}}}ealing/">Ealing</a>, Southall, Sudbury, <a href="{{{{R}}}}chiswick/">Chiswick</a>, <a href="{{{{R}}}}kensington-notting-hill/">Kensington</a> and <a href="{{{{R}}}}kensington-notting-hill/">Notting Hill</a>.</p>'+cta('Not sure if we cover you? Just ask.'))
-page('areas-we-cover',*META['/areas-we-cover/'],b,None,'areas-we-cover/',band=False)
+b=hero(139,'Areas we cover','Areas We <span>Cover</span>',f"Albi Driveways is based in Ruislip and has worked for homeowners across North West London and the Watford area for more than 27 years. Wherever you are, you get the same quality work and a free, no-obligation quote.")
+b+=sec(f'<h2>Main towns we cover</h2>{chips(TOWNLINKS)}<p class="lead" style="margin-top:18px">We also work across West &amp; Central London, including <a href="{{{{R}}}}ealing/">Ealing</a>, Southall, Sudbury, <a href="{{{{R}}}}chiswick/">Chiswick</a>, <a href="{{{{R}}}}kensington-notting-hill/">Kensington</a> and <a href="{{{{R}}}}kensington-notting-hill/">Notting Hill</a>.</p>')
+b+=sec(
+    '<p class="lead">The shaded area shows where we work. Not sure if you\'re covered? Just ask.</p>'
+    '<div id="coverage-map" class="coverage-map" data-asset-base="{{R}}assets/vendor/leaflet/" role="region" aria-label="Map of the area Albi Driveways covers around Ruislip"></div>'
+    '<p class="map-attrib">Map data © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors.</p>'
+    '<noscript><p>The map needs JavaScript. Not sure if you\'re covered? Just ask.</p></noscript>'
+    +cta('Not sure if we cover you? Just ask.')
+)
+page('areas-we-cover',*META['/areas-we-cover/'],b,None,'areas-we-cover/',band=False,extra_js=['assets/areas-map.js'])
 
 # ---------- TOWN PAGES
 def town(slug,title,desc,h1,img,k,intro,blocks,local,town_,why,also,nearby,svc,svctype):
@@ -406,7 +426,7 @@ def wcl_page(slug,img,label):
     page(slug,*META[f'/{slug}/'],b,[J(slug+'.service'),fs],'areas-we-cover/')
 wcl_page('ealing',139,'Ealing')
 wcl_page('chiswick',117,'Chiswick')
-wcl_page('kensington-notting-hill',212,'Notting Hill · Holland Park · Kensington')
+wcl_page('kensington-notting-hill',16,'Notting Hill · Holland Park · Kensington')
 assert faqschema(hfaq)==J('home.faq') and faqschema(bfaq)==J('brickwork.faq'), 'home/brickwork FAQ schema differs from pack'
 assert BUILT==set(META),('pages vs meta.csv',set(META)^BUILT)
 
