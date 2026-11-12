@@ -211,7 +211,7 @@ LB=J('localbusiness')
 
 # ---------- HOME
 home=hero('home','','Driveways, Patios &amp; Fencing in <span>Ruislip and West London</span>',
- 'For more than 27 years we have been building block-paving driveways, patios and fencing, and laying turf, for homeowners across Ruislip and North West London. We use quality materials, including Marshalls bricks, and all our work comes with a 10-year guarantee.',form=True)
+ 'For more than 27 years we have been building block-paving driveways, patios and fencing, and laying turf, for homeowners across Ruislip and West London. We use quality materials, including Marshalls bricks, and all our work comes with a 10-year guarantee.',form=True)
 home+=f'''<div class="trustbar"><div class="wrap"><div><b>★★★★★ Rated five stars by 160 customers on Google</b></div><div>✓ Marshalls bricks</div><div>✓ 10-year guarantee</div><div>✓ Free, no-obligation quotes</div></div></div>'''
 svc=[('driveways/',9,'drive','Block-paving driveways','A new driveway makes a big difference to how your home looks and gives you somewhere safe and tidy to park. We design and lay block-paving driveways to suit your home, your space and your budget.','Driveways'),
  ('patios/',44,'patio','Patios','Get more out of your garden with a new patio for dining, relaxing or entertaining. We plan the layout with you and lay it to a neat, lasting finish.','Patios'),
