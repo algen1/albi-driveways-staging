@@ -1,7 +1,101 @@
 document.querySelectorAll('form[data-preview]').forEach(function(f){
   f.addEventListener('submit',function(e){e.preventDefault();var n=f.querySelector('.preview-note');if(n){n.hidden=false;n.scrollIntoView({block:'nearest',behavior:'smooth'});}});
 });
-document.querySelectorAll('nav.links a').forEach(function(a){a.addEventListener('click',function(){document.getElementById('menu').classList.remove('open');});});
+const menu = document.getElementById('menu');
+const toggle = document.querySelector('.burger');
+function setMenu(open) {
+  menu.classList.toggle('open', open);
+  toggle.setAttribute('aria-expanded', String(open));
+}
+toggle.addEventListener('click', () => setMenu(!menu.classList.contains('open')));
+menu.addEventListener('click', () => setMenu(false));
+document.addEventListener('keydown', event => {
+  if (event.key === 'Escape' && menu.classList.contains('open')) {
+    setMenu(false);
+    toggle.focus();
+  }
+});
+
+/* Driveway cutaway: the swatches and the illustration share one selection. */
+const cutaway = document.getElementById('driveway-layers');
+if (cutaway) {
+  const list = cutaway.querySelector('.materials');
+  const tabs = [...list.querySelectorAll('button')];
+  const art = cutaway.querySelector('.layer-art');
+  const panels = tabs.map(tab => document.getElementById(tab.getAttribute('aria-controls')));
+  const marker = document.createElement('span');
+  marker.className = 'layer-marker';
+  marker.setAttribute('aria-hidden', 'true');
+  const lens = document.createElement('span');
+  lens.className = 'layer-lens';
+  marker.append(lens);
+  const surfaces = [];
+
+  function select(index) {
+    if (art.dataset.layer === String(index + 1)) return;
+    tabs.forEach((tab, i) => {
+      const active = i === index;
+      tab.setAttribute('aria-selected', active);
+      tab.tabIndex = active ? 0 : -1;
+      panels[i].setAttribute('aria-hidden', !active);
+      panels[i].tabIndex = active ? 0 : -1;
+    });
+    art.dataset.layer = index + 1;
+  }
+
+  tabs.forEach((tab, i) => {
+    panels[i].setAttribute('role', 'tabpanel');
+    panels[i].setAttribute('aria-labelledby', tab.id);
+    tab.addEventListener('click', () => select(i));
+    tab.addEventListener('keydown', event => {
+      const next = {
+        ArrowLeft: (i + tabs.length - 1) % tabs.length,
+        ArrowRight: (i + 1) % tabs.length,
+        Home: 0, End: tabs.length - 1
+      }[event.key];
+      if (next === undefined) return;
+      event.preventDefault();
+      select(next);
+      tabs[next].focus();
+    });
+
+    // Enlarged hit regions on the render mirror the keyboard-accessible tabs.
+    const surface = document.createElement('span');
+    surface.className = 'surface';
+    surface.setAttribute('aria-hidden', 'true');
+    surface.addEventListener('click', () => select(i));
+    surfaces.push(surface);
+    art.append(surface);
+  });
+
+  // Scrub the lens along the cut face. Only the lens captures vertical gestures;
+  // the rest of the illustration still lets touch users scroll the page.
+  lens.addEventListener('pointerdown', event => {
+    if (!event.isPrimary || event.button !== 0) return;
+    const pin = marker.getBoundingClientRect();
+    const offset = event.clientY - pin.top;
+    lens.setPointerCapture(event.pointerId);
+    lens.onpointermove = move => {
+      if (move.pointerId !== event.pointerId) return;
+      const { top, height } = art.getBoundingClientRect();
+      const y = move.clientY - offset;
+      const index = surfaces.indexOf(document.elementFromPoint(pin.left, y));
+      if (index < 0) return;
+      marker.classList.add('dragging');
+      marker.style.setProperty('--y', (y - top) * 100 / height);
+      select(index);
+    };
+  });
+  lens.addEventListener('lostpointercapture', () => {
+    lens.onpointermove = null;
+    marker.classList.remove('dragging');
+    marker.style.removeProperty('--y');
+  });
+  art.append(marker);
+  select(0);
+  list.hidden = false;
+}
+
 /* Photo grid lightbox: prev/next, Esc, arrow keys, swipe */
 (function(){
   var grids=document.querySelectorAll('.pgrid');
