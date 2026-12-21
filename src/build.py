@@ -216,13 +216,13 @@ def RQ(*names):
         assert name in GREV, name
         items.append((GREV[name],cred(name)))
     return items
-def review_cards(items, more=True):
+def review_cards(items, more=True, google=True):
     cls='grid3'+(' rev-1' if len(items)==1 else '')
     cards=f'<div class="{cls}">'+''.join(f'<div class="rev"><div class="stars">★★★★★</div><p>{html.escape(q)}</p><small>{html.escape(who)}, Google review</small></div>' for q,who in items)+'</div>'
     btns='<p class="ctas" style="margin-top:18px">'
     if more: btns+='<a class="btn btn-dark" href="{{R}}reviews/">Read more reviews</a>'
-    btns+=f'<a class="btn btn-dark" href="{GBP}">Read our reviews on Google</a></p>'
-    return cards+btns
+    if google: btns+=f'<a class="btn btn-dark" href="{GBP}">Read our reviews on Google</a>'
+    return cards+btns+'</p>'
 
 LB=J('localbusiness')
 
@@ -255,7 +255,7 @@ home+=sec(f'''<div class="why"><img loading="lazy" src="{U(103,1000,750)}" alt="
     "<b>Free, no-obligation quotes</b>",
     "<b>Local and trusted</b>",
 ])}</div></div>''','alt')
-home+=sec(f'<div class="rev-head"><div><p class="eyebrow">Reviews</p><h2>What our customers say</h2></div><div class="score"><div class="n">5.0</div><div><div class="stars">★★★★★</div><div class="g">from 160 Google reviews</div></div></div></div>'+review_cards(RQ('Kat Freitas','Matt Crane','Altin Muzaka')))
+home+=sec(f'<div class="rev-head"><div><p class="eyebrow">Reviews</p><h2>What our customers say</h2></div><div class="score"><div class="n">5.0</div><div><div class="stars">★★★★★</div><div class="g">from 160 Google reviews</div></div></div></div>'+review_cards(RQ('Kat Freitas','Matt Crane','Altin Muzaka'), google=False))
 home+=sec(f'<div class="areas"><div><p class="eyebrow">Where we work</p><h2>Areas we cover</h2><p class="lead">{AREA_LINE}</p>{chips(TOWNLINKS)}{area_note()}<p style="margin-top:18px"><a class="btn btn-dark" href="{{{{R}}}}areas-we-cover/">See all areas →</a></p></div><img class="rimg" loading="lazy" src="{U(162,900,675)}" alt="{ALT["drive"]}"></div>','alt')
 hfaq=[("Do you give free quotes?","Yes, every quote is free and there is no obligation."),("Which areas do you cover?",AREA_LINE+" If you are not sure, just ask."),("What materials do you use?","We use quality materials, including Marshalls bricks."),("Is your work guaranteed?","Yes. All our work comes with a 10-year guarantee.")]
 home+=sec('<p class="eyebrow center">FAQ</p><h2 class="center">Common questions</h2>'+faq(hfaq))
