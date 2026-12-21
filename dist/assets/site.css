@@ -152,22 +152,19 @@ section:not(.hero) a:not(.btn):hover { text-decoration: underline }
 section:not(.hero) .wrap > :is(p,ul) { max-width: 82ch }
 section:not(.hero) .wrap > .lead, .lead { max-width: 65ch; font-size: 1.06rem }
 .note { font-size: .9rem }
-.two-col, .why, .areas, .work-cards, .grid4, .grid3, .steps, .pgrid {
+.two-col, .why, .areas, .work-cards, .grid3, .steps, .pgrid {
   display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(32px, 6vw, 96px); align-items: center;
 }
-.grid4, .grid3, .work-cards, .steps, .pgrid { align-items: stretch; gap: 24px; margin-top: 36px }
-.grid4, .pgrid { grid-template-columns: repeat(4, minmax(0, 1fr)) }
+.grid3, .work-cards, .steps, .pgrid { align-items: stretch; gap: 24px; margin-top: 36px }
+.pgrid { grid-template-columns: repeat(4, minmax(0, 1fr)) }
 .grid3 { grid-template-columns: repeat(3, minmax(0, 1fr)) }
 .grid3.rev-1 { grid-template-columns: minmax(0, 78ch) }
-.svc, .rev { display: flex; flex-direction: column }
-.svc > a, .work-card, .pgrid a, .rimg, .why img { overflow: hidden; border-radius: var(--radius); background: #dee1e1 }
-.svc img, .work-card img, .rimg, .why img, .pgrid img {
+.rev { display: flex; flex-direction: column }
+.work-card, .pgrid a, .rimg, .why img { overflow: hidden; border-radius: var(--radius); background: #dee1e1 }
+.work-card img, .rimg, .why img, .pgrid img {
   width: 100%; height: auto; aspect-ratio: 4/3; object-fit: cover; transition: transform .35s;
 }
-:is(.svc > a,.work-card,.pgrid a):is(:hover,:focus-visible) img { transform: scale(1.035) }
-.svc .b { flex: 1; display: flex; flex-direction: column; padding: 22px 0; border-bottom: 1px solid var(--line) }
-.svc p { flex: 1; font-size: .95rem }
-.svc .b a { margin-top: 18px; align-self: start; text-decoration: none }
+:is(.work-card,.pgrid a):is(:hover,:focus-visible) img { transform: scale(1.035) }
 .ticks, .steps { list-style: none }
 .ticks li { position: relative; padding: 10px 0 10px 30px }
 .ticks li::before { content: ""; position: absolute; left: 2px; top: 18px; width: 13px; height: 7px; border: solid var(--red); border-width: 0 0 2.5px 2.5px; transform: rotate(-45deg) }
@@ -182,7 +179,7 @@ main section.dark p:not(.eyebrow) { color: #d4d8db }
 .work-card img, .work-card::before { position: absolute; inset: 0; height: 100%; z-index: -2 }
 .work-card::before { content: ""; z-index: -1; background: linear-gradient(transparent 35%, #0c1015df) }
 .work-card-label { font: 700 2rem/1 var(--display) }
-.work-card-cue { font-size: .875rem; font-weight: 600 }
+.work-card-cue { font-size: 1.65rem; line-height: 1 }
 .pgrid { gap: 12px }
 .pgrid a { cursor: zoom-in }
 .count { font-size: .65em; color: var(--muted) }
@@ -246,14 +243,13 @@ body.lb-open { overflow: hidden }
   .hero-s .wrap:not(.two) { padding-right: 31% }
   .hero .btn, .band .btn { padding-inline: 14px }
   .trustbar .wrap { font-size: .79rem }
-  .grid4, .grid3 { gap: 16px }
+  .grid3 { gap: 16px }
   footer .cols { gap: 30px }
 }
 @media (max-width: 1100px) {
   .nav .brand { font-size: 1.48rem }
   .nav .brand img { width: 50px }
   .hero-s .two { gap: 5%; grid-template-columns: 1fr 1fr }
-  .grid4 { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 32px }
   .trustbar .wrap { display: grid; grid-template-columns: 1.4fr 1fr }
 }
 @media (max-width: 960px) {
@@ -304,7 +300,7 @@ body.lb-open { overflow: hidden }
   .btn, .hero .btn-red { min-height: 48px; font-size: .87rem }
   .ctas { gap: 10px }
   .quote-card input, .quote-card textarea { font-size: 1rem }
-  .trustbar .wrap, .grid4, .work-cards, .steps { grid-template-columns: 1fr }
+  .trustbar .wrap, .work-cards, .steps { grid-template-columns: 1fr }
   .work-cards { gap: 16px }
   .work-card { aspect-ratio: 1.5 }
   .work-card-label { font-size: 1.7rem }

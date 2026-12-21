@@ -230,19 +230,6 @@ LB=J('localbusiness')
 home=hero('home','','Driveways, Patios <br>&amp; Fencing in Ruislip <br>and West London',
  'For more than 27 years we have been building block-paving driveways, patios and fencing, and laying turf, for homeowners across Ruislip and West London. We use quality materials, including Marshalls bricks, and all our work comes with a 10-year guarantee.',form=True)
 home+=f'''<div class="trustbar"><div class="wrap"><div><span class="stars">★★★★★</span> Rated five stars by 160 customers on Google</div><div>{CHECK} Marshalls bricks</div><div>{CHECK} 10-year guarantee</div><div>{CHECK} Free, no-obligation quotes</div></div></div>'''
-svc=[('driveways/',9,'drive','Block-paving driveways','A new driveway makes a big difference to how your home looks and gives you somewhere safe and tidy to park. We design and lay block-paving driveways to suit your home, your space and your budget.','Driveways'),
- ('patios/',44,'patio','Patios','Get more out of your garden with a new patio for dining, relaxing or entertaining. We plan the layout with you and lay it to a neat, lasting finish.','Patios'),
- ('fencing/',29,'fence','Fencing','Good fencing gives you privacy and security and keeps your garden looking smart. We put up new fencing and replace old or storm-damaged fences.','Fencing'),
- ('turfing-garden/',14,'turf','Garden work','From a fresh new garden to getting a tired one back in shape, we can help with turfing and general garden work.','Garden')]
-cards=''.join(f'<article class="svc"><a href="{{{{R}}}}{s}"><img loading="lazy" src="{U(i,800,600)}" alt="{ALT[k]}"></a><div class="b"><h3>{t}</h3><p>{d}</p><a href="{{{{R}}}}{s}">{l} →</a></div></article>' for s,i,k,t,d,l in svc)
-home+=sec(f'<p class="eyebrow">What we do</p><h2>Our services</h2><p class="lead">Every job starts with a free, no-obligation quote, so you know exactly what you are getting before any work begins.</p><div class="grid4">{cards}</div><p class="note">We also offer drainage.</p>')
-home+=sec(f'''<div class="why"><img loading="lazy" src="{U(103,1000,750)}" alt="{ALT['drive']}"><div><p class="eyebrow">Why us</p><h2>Why homeowners choose Albi Driveways</h2>{ul([
-    "<b>More than 27 years' experience</b>",
-    "<b>Quality materials</b>",
-    "<b>10-year guarantee</b>",
-    "<b>Free, no-obligation quotes</b>",
-    "<b>Local and trusted</b>",
-])}</div></div>''','alt')
 def work_cards(items):
     cards=[]
     for href, cat, iid, label, alt in items:
@@ -251,16 +238,23 @@ def work_cards(items):
             f'<a class="work-card" href="{{{{R}}}}{href}">'
             f'<img loading="lazy" src="{U(it["full"],900,675)}" width="900" height="675" alt="{html.escape(alt)}">'
             f'<span class="work-card-label">{label}</span>'
-            f'<span class="work-card-cue">View page →</span>'
+            f'<span class="work-card-cue" aria-hidden="true">→</span>'
             f'</a>'
         )
     return '<div class="work-cards">'+''.join(cards)+'</div>'
-home+=sec('<h2>See our work</h2><p class="lead">Tap a photo to see more of our work.</p>'+work_cards([
+home+=sec('<h2>Our services</h2>'+work_cards([
     ('driveways/','drive','M123','Driveways','Finished charcoal block-paving driveway'),
     ('patios/','patio','M003','Patios','Garden patio with a raised planter and timber bench'),
     ('fencing/','fence','X11','Fencing','Finished closeboard garden fence with concrete posts'),
     ('turfing-garden/','turf','M014','Garden','Newly laid striped turf either side of a slab path'),
-]))
+])+'<p class="note">We also offer drainage.</p>')
+home+=sec(f'''<div class="why"><img loading="lazy" src="{U(103,1000,750)}" alt="{ALT['drive']}"><div><p class="eyebrow">Why us</p><h2>Why homeowners choose Albi Driveways</h2>{ul([
+    "<b>More than 27 years' experience</b>",
+    "<b>Quality materials</b>",
+    "<b>10-year guarantee</b>",
+    "<b>Free, no-obligation quotes</b>",
+    "<b>Local and trusted</b>",
+])}</div></div>''','alt')
 home+=sec(f'<div class="rev-head"><div><p class="eyebrow">Reviews</p><h2>What our customers say</h2></div><div class="score"><div class="n">5.0</div><div><div class="stars">★★★★★</div><div class="g">from 160 Google reviews</div></div></div></div>'+review_cards(RQ('Kat Freitas','Matt Crane','Altin Muzaka')))
 home+=sec(f'<div class="areas"><div><p class="eyebrow">Where we work</p><h2>Areas we cover</h2><p class="lead">{AREA_LINE}</p>{chips(TOWNLINKS)}{area_note()}<p style="margin-top:18px"><a class="btn btn-dark" href="{{{{R}}}}areas-we-cover/">See all areas →</a></p></div><img class="rimg" loading="lazy" src="{U(162,900,675)}" alt="{ALT["drive"]}"></div>','alt')
 hfaq=[("Do you give free quotes?","Yes, every quote is free and there is no obligation."),("Which areas do you cover?",AREA_LINE+" If you are not sure, just ask."),("What materials do you use?","We use quality materials, including Marshalls bricks."),("Is your work guaranteed?","Yes. All our work comes with a 10-year guarantee.")]
