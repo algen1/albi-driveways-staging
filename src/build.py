@@ -63,7 +63,7 @@ def page(slug,title,desc,body,schema=None,active='',band=True):
     band_html='' if not band else (
         '<div class="band"><div class="wrap">'
         '<div><h2>Ready for a free, no-obligation quote?</h2>'
-        '<p>Driveways, patios, fencing and turfing across Ruislip, North West London and Watford.</p></div>'
+        '<p>Driveways, patios, fencing and turfing across Ruislip, Watford, North West London, West London, North London and surrounding areas.</p></div>'
         f'<div class="ctas"><a class="btn btn-dark" href="{L("contact/")}">Get a free quote</a>'
         f'<a class="btn btn-ghost" href="{TEL}">{PHONE} 07909 600964</a>'
         f'<a class="btn btn-wa" href="{WA}">{CHAT} WhatsApp</a></div>'

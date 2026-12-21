@@ -144,7 +144,7 @@ mark.ph { padding: 2px 5px; font: 600 .82rem/1.5 Inter, sans-serif; letter-spaci
 main section:not(.hero) { padding-block: var(--section) }
 .alt, .wrap:has(> .rev-head) .rev { background: var(--concrete) }
 .dark, .band { background: var(--ink); color: white }
-.band p { color: #d4d8db }
+.band p { color: #d4d8db; max-width: 65ch; text-wrap: balance }
 section:not(.hero) p:not(.eyebrow), .ticks { color: var(--muted); margin-top: 14px }
 section:not(.hero) :is(p, li) b { color: var(--ink) }
 section:not(.hero) a:not(.btn,.work-card), .chips > span { color: #b70e19; font-weight: 600 }
