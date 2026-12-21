@@ -119,8 +119,8 @@ def hero(img,eyebrow,h1,sub,form=False):
              '</picture>')
         brand='<div class="eyebrow light">ALBI DRIVEWAYS</div>'
         return (f'<section class="{cls} hero-home"><div class="hero-scene">{pic}'
-                f'<div class="wrap">{brand}{brow}<h1>{h1}</h1><p class="sub">{sub}</p>{ctas}</div></div>'
-                f'<div class="wrap quote-wrap">{f}</div></section>')
+                f'{wrap}{brand}{brow}<h1>{h1}</h1><p class="sub">{sub}</p>{ctas}</div>'
+                f'{f}</div></div></section>')
     if img=='driveways':
         pic=('<picture>'
              '<source media="(max-width:900px)" srcset="{{R}}assets/driveways-hero-mobile.webp">'
@@ -135,7 +135,7 @@ def quoteform(k):
 <label>Name *<input name="name" autocomplete="name" required placeholder="Your name"></label>
 <label>Phone *<input name="phone" type="tel" autocomplete="tel" required placeholder="07…"></label>
 <label>Email *<input name="email" type="email" autocomplete="email" required placeholder="you@example.com"></label>
-<label>Tell us about your project<textarea name="message" rows="3" placeholder="Size, current surface, what you'd like…"></textarea></label>
+<label>Tell us about your project<textarea name="message" rows="3" placeholder="Your message"></textarea></label>
 <button class="btn btn-red" type="submit">Send my quote request</button>
 <div class="preview-note" hidden>Preview only: this staging form does not send anything. On the live site this would go to albidriveways@gmail.com and show: “Thanks. We have received your request. We'll get back to you within one day.”</div>
 <small>Prefer to talk? Call <a href="{TEL}">07909 600964</a> or <a href="{WA}">WhatsApp</a></small></form>'''

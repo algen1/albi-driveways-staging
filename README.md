@@ -39,7 +39,7 @@ docs/screenshots/       key screenshots of the staging site
 
 ## Screenshots
 
-`docs/screenshots/` contains historical examples from before the restyle. Use the local preview below to review the current layout. The homepage quote form runs across the bottom of the hero on desktop and stacks below the photo and introduction on mobile.
+`docs/screenshots/` contains historical examples from before the restyle. Use the local preview below to review the current layout. The homepage quote form stacks its fields vertically, beside the introduction on desktop and below it on mobile.
 
 ![Driveways photo grid](docs/screenshots/grid-driveways.jpg)
 
