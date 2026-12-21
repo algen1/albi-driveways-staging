@@ -140,10 +140,13 @@ mark.ph { padding: 2px 5px; font: 600 .82rem/1.5 Inter, sans-serif; letter-spaci
   .quote-wrap .quote-intro p { margin: 0; padding-left: 20px; border-left: 1px solid var(--line) }
   .quote-wrap form label, .quote-wrap button { grid-column: auto }
   .quote-wrap :is(input,textarea,button) { min-height: 50px; height: 50px }
-  .quote-wrap textarea:placeholder-shown { padding: 6px 12px; line-height: 18px; font-size: .875rem; align-content: center }
-  .quote-wrap textarea:not(:placeholder-shown) { field-sizing: content; height: auto; max-height: 150px }
+  .quote-wrap textarea { field-sizing: content; height: auto; max-height: 150px }
+  .quote-wrap textarea:placeholder-shown { height: 50px; padding: 6px 12px; line-height: 18px; font-size: .875rem }
   .quote-wrap button { padding-inline: 17px }
   .quote-wrap small { grid-row: 1; grid-column: 1/-1; justify-self: end; align-self: center }
+}
+@media (min-width: 1400px) {
+  .quote-wrap textarea:placeholder-shown { padding-block: 15px }
 }
 .trustbar .wrap { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding-block: 36px; font-weight: 600; font-size: .88rem }
 .trustbar { border-bottom: 1px solid var(--line) }
