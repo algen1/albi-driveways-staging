@@ -262,15 +262,48 @@ home+=sec('<p class="eyebrow center">FAQ</p><h2 class="center">Common questions<
 page('', 'Driveways, Patios & Fencing Ruislip | Albi Driveways',"Block paving driveways, patios & fencing in Ruislip, Pinner, Harrow, Uxbridge & Watford. 27+ years' experience, guaranteed work. Free, no-obligation quote.",home,[LB,faqschema(hfaq)],'')
 
 # ---------- DRIVEWAYS
+def driveway_cutaway():
+    layers = [
+        ('Pavers', 'Sealed to stay strong.',
+         'We fill the paver joints with kiln-dried sand, then seal the blocks to hold them firm and protect them from rain, frost and wear.'),
+        ('Sharp sand', 'An even bed for the blocks.',
+         'We spread sharp sand over the concrete base and level it so each paver sits evenly alongside the next.'),
+        ('Concrete base', 'Built to keep weeds out.',
+         'The concrete supports the paving under daily car use. Together with the sealed, tightly filled joints, it keeps weeds out.'),
+        ('Hardcore stone', 'A solid base that lasts.',
+         'We dig out the ground and lay hardcore stone beneath the concrete to help prevent sinking and dips over time.'),
+    ]
+    controls, panels = [], []
+    for n, (material, benefit, description) in enumerate(layers, 1):
+        controls.append(
+            f'<button type="button" role="tab" id="material-{n}" aria-controls="layer-{n}">'
+            f'<span aria-hidden="true"></span><span>{material}</span></button>'
+        )
+        panels.append(
+            f'<div class="layer-panel" id="layer-{n}"><h3>{material}</h3>'
+            f'<p><b>{benefit}</b> {description}</p></div>'
+        )
+    shield = icon('M12 2 3.5 5.5V11c0 5.4 4.5 9 8.5 11 4-2 8.5-5.6 8.5-11V5.5L12 2Z M8.5 11.5l2.4 2.4 4.8-5')
+    return sec(
+        '<div class="cutaway" id="driveway-layers">'
+        '<h2>What makes our driveways different</h2>'
+        '<div class="layer-art">'
+        '<img src="{{R}}assets/driveway-four-layers.webp" width="2016" height="1512" loading="lazy" decoding="async" '
+        'alt="Pavers with kiln-dried sand in the joints sit on a bed of sharp sand above a concrete base and hardcore stone.">'
+        '</div>'
+        '<div class="layer-copy">'
+        '<div class="layer-hint">Choose a material or drag the lens.</div>'
+        '<div class="materials" role="tablist" aria-label="Explore driveway layers" hidden>'
+        + ''.join(controls) + '</div>'
+        '<div class="layer-panels">' + ''.join(panels) + '</div>'
+        f'<div class="guarantee-line">{shield}<span>Our <b>10-year guarantee</b> covers every driveway.</span></div>'
+        '</div></div>', 'construction')
+
 dfaq=[("How much does a new block-paving driveway cost?","It depends on the size of the area, the current surface, access and the design you choose. The best way to get an accurate price is a free, no-obligation quote. We visit, measure up and give you a clear price."),
 ("Is your work guaranteed?","Yes. All our driveways come with a 10-year guarantee."),("Do you give free quotes?","Yes, every quote is free and there is no obligation.")]
 b=hero('driveways','Block-paving driveways','Block-Paving Driveways in <span>Ruislip and North West London</span>',"Smart, hard-wearing block-paving driveways, laid by our team for over 27 years.")
 b+=sec(f'''<div class="two-col"><div><h2>Why choose block paving?</h2><p>Block paving is one of the most popular choices for driveways in North West London, and for good reason:</p>{ul(["<b>Hard-wearing:</b> a properly laid block-paved driveway copes with daily parking for years.","<b>Easy to repair:</b> if a block is ever damaged, it can be lifted and replaced without redoing the whole drive.","<b>Adds value:</b> a tidy, well-designed driveway improves how your home looks from the street."])}<p>We use quality materials, including Marshalls bricks, so your driveway looks good and lasts. We also offer drainage as part of our driveway work.</p></div><img class="rimg" loading="lazy" src="{U(78,900,675)}" alt="Charcoal block-paving driveway with red border"></div>''')
-b+=sec('<h2>What makes our driveways different</h2>'
-        '<p><b>A solid base that lasts.</b> We dig out properly and lay a hardcore and concrete base under every driveway. It gives a strong foundation, so your drive won\'t sink or dip over time, and weeds can\'t push up from below.</p>'
-        '<p><b>Sealed to stay strong.</b> Once the blocks are laid and the joints filled with kiln-dried sand, we finish with a high-quality sealer. It binds the blocks together so they hold firm under daily car use, and it protects them from rain, frost and wear.</p>'
-        '<p><b>Built to keep weeds out.</b> Between the concrete base, tightly filled joints and the sealer, weeds have nowhere to grow, so your driveway stays clean and looks new for years.</p>'
-        '<p class="guarantee-line">Every driveway is backed by our 10-year guarantee.</p>','alt')
+b+=driveway_cutaway()
 b+=pgsec('drive','driveway')
 b+=sec('<h2>What our customers say</h2>'+review_cards(RQ('Jennifer S','Ness Bassoli','vipool trivedy')),'alt')
 b+=sec(f'<h2>Areas we cover for driveways</h2><p>{AREA_LINE}</p><p class="links-row">Local pages: <a href="{{{{R}}}}driveways-ruislip/">Driveways in Ruislip</a> · <a href="{{{{R}}}}driveways-eastcote/">Driveways in Eastcote</a> · <a href="{{{{R}}}}driveways-pinner/">Driveways in Pinner</a> · <a href="{{{{R}}}}areas-we-cover/">All areas</a></p>'+WCLROW)
