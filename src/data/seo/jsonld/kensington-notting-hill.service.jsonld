@@ -1,0 +1,28 @@
+{
+  "@context": "https://schema.org",
+  "@type": "Service",
+  "name": "Patios, garden paving and turfing in Kensington, Notting Hill and Holland Park",
+  "serviceType": "Patio and garden paving installation",
+  "url": "https://www.albidriveways.com/kensington-notting-hill/",
+  "provider": {
+    "@id": "https://www.albidriveways.com/#business"
+  },
+  "areaServed": [
+    {
+      "@type": "Place",
+      "name": "Notting Hill Gate"
+    },
+    {
+      "@type": "Place",
+      "name": "Holland Park"
+    },
+    {
+      "@type": "Place",
+      "name": "Kensington"
+    },
+    {
+      "@type": "Place",
+      "name": "Westminster"
+    }
+  ]
+}

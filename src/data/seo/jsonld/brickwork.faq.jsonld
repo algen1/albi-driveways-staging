@@ -1,0 +1,22 @@
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Can you build brick steps as part of a new patio?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. We can design and build brick steps at the same time as your patio, so everything matches."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Is your brickwork guaranteed?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. Our work comes with a 10-year guarantee."
+      }
+    }
+  ]
+}

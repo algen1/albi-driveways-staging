@@ -1,0 +1,220 @@
+{
+  "@context": "https://schema.org",
+  "@type": "HomeAndConstructionBusiness",
+  "@id": "https://www.albidriveways.com/#business",
+  "name": "Albi Driveways",
+  "url": "https://www.albidriveways.com/",
+  "logo": "https://static.wixstatic.com/media/cc9fca_2d8154d6e9ce49b5be7a1d594bad4ba4~mv2.png",
+  "image": "https://static.wixstatic.com/media/cc9fca_b865612d64cb49a3b48aecf5c012449f~mv2.jpeg/v1/fill/w_1600,h_1200,al_c,q_80,enc_auto/cc9fca_b865612d64cb49a3b48aecf5c012449f.jpg",
+  "description": "Block-paving driveways, patios, fencing, turfing and garden work from a Ruislip-based team, covering North West London, Watford and West & Central London. Over 27 years' experience, Marshalls bricks, 10-year guarantee and free quotes.",
+  "telephone": "+447909600964",
+  "email": "albidriveways@gmail.com",
+  "areaServed": [
+    {
+      "@type": "GeoCircle",
+      "geoMidpoint": {
+        "@type": "GeoCoordinates",
+        "latitude": 51.56,
+        "longitude": -0.411
+      },
+      "geoRadius": 25000
+    },
+    {
+      "@type": "City",
+      "name": "Ruislip"
+    },
+    {
+      "@type": "City",
+      "name": "Eastcote"
+    },
+    {
+      "@type": "City",
+      "name": "Ickenham"
+    },
+    {
+      "@type": "City",
+      "name": "Northwood"
+    },
+    {
+      "@type": "City",
+      "name": "Pinner"
+    },
+    {
+      "@type": "City",
+      "name": "Harrow"
+    },
+    {
+      "@type": "City",
+      "name": "Wembley"
+    },
+    {
+      "@type": "City",
+      "name": "Hillingdon"
+    },
+    {
+      "@type": "City",
+      "name": "Uxbridge"
+    },
+    {
+      "@type": "City",
+      "name": "Watford"
+    },
+    {
+      "@type": "City",
+      "name": "Mill Hill"
+    },
+    {
+      "@type": "Place",
+      "name": "Ealing"
+    },
+    {
+      "@type": "Place",
+      "name": "Southall"
+    },
+    {
+      "@type": "Place",
+      "name": "Sudbury"
+    },
+    {
+      "@type": "Place",
+      "name": "Chiswick"
+    },
+    {
+      "@type": "Place",
+      "name": "Notting Hill Gate"
+    },
+    {
+      "@type": "Place",
+      "name": "Holland Park"
+    },
+    {
+      "@type": "Place",
+      "name": "Kensington"
+    },
+    {
+      "@type": "Place",
+      "name": "Westminster"
+    },
+    {
+      "@type": "Place",
+      "name": "Bayswater"
+    },
+    {
+      "@type": "Place",
+      "name": "Maida Vale"
+    },
+    {
+      "@type": "Place",
+      "name": "Hanger Lane"
+    },
+    {
+      "@type": "Place",
+      "name": "West Drayton"
+    },
+    {
+      "@type": "Place",
+      "name": "South Ruislip"
+    },
+    {
+      "@type": "Place",
+      "name": "Ruislip Manor"
+    },
+    {
+      "@type": "Place",
+      "name": "Ruislip Gardens"
+    },
+    {
+      "@type": "Place",
+      "name": "Northolt"
+    },
+    {
+      "@type": "Place",
+      "name": "Greenford"
+    },
+    {
+      "@type": "Place",
+      "name": "Hayes"
+    },
+    {
+      "@type": "Place",
+      "name": "Yiewsley"
+    },
+    {
+      "@type": "Place",
+      "name": "Harefield"
+    },
+    {
+      "@type": "Place",
+      "name": "Perivale"
+    },
+    {
+      "@type": "Place",
+      "name": "Notting Hill"
+    }
+  ],
+  "hasOfferCatalog": {
+    "@type": "OfferCatalog",
+    "name": "Services",
+    "itemListElement": [
+      {
+        "@type": "Offer",
+        "itemOffered": {
+          "@type": "Service",
+          "name": "Block-paving driveways",
+          "url": "https://www.albidriveways.com/driveways"
+        }
+      },
+      {
+        "@type": "Offer",
+        "itemOffered": {
+          "@type": "Service",
+          "name": "Patios",
+          "url": "https://www.albidriveways.com/patios"
+        }
+      },
+      {
+        "@type": "Offer",
+        "itemOffered": {
+          "@type": "Service",
+          "name": "Fencing",
+          "url": "https://www.albidriveways.com/fencing"
+        }
+      },
+      {
+        "@type": "Offer",
+        "itemOffered": {
+          "@type": "Service",
+          "name": "Turfing and garden work",
+          "url": "https://www.albidriveways.com/turfing-garden"
+        }
+      },
+      {
+        "@type": "Offer",
+        "itemOffered": {
+          "@type": "Service",
+          "name": "Drainage"
+        }
+      }
+    ]
+  },
+  "openingHoursSpecification": [
+    {
+      "@type": "OpeningHoursSpecification",
+      "dayOfWeek": [
+        "Monday",
+        "Tuesday",
+        "Wednesday",
+        "Thursday",
+        "Friday",
+        "Saturday"
+      ],
+      "opens": "07:00",
+      "closes": "18:00"
+    }
+  ],
+  "sameAs": [
+    "https://www.google.com/maps/place/Albi+Driveways+-+Patio,+Fencing+%26+Turfing/data=!4m2!3m1!1s0x48766d16af9b7369:0x182d48ddaf469a42",
+    "https://www.instagram.com/albidriveways/",
+    "https://www.facebook.com/albidriveway"
+  ]
+}
