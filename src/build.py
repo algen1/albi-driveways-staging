@@ -81,7 +81,7 @@ def page(slug,title,desc,body,schema=None,active='',band=True):
 </head><body>
 <div class="topbar"><div class="wrap">
 <div class="ribbon" role="note">STAGING PREVIEW: <span>not the live site</span></div>
-<span class="rating"><span class="stars">★★★★★</span> <b>5.0 on Google</b> · 160 reviews</span><span class="hide-m">Family-run · 27+ years' experience · Free, no-obligation quotes</span></div></div>
+<a class="rating" href="{L('reviews/')}"><span class="stars" aria-hidden="true">★★★★★</span> <b>5.0 on Google</b> · 160 reviews</a><span class="hide-m">Family-run · 27+ years' experience · Free, no-obligation quotes</span></div></div>
 <header class="nav"><div class="wrap">
 <a class="brand" href="{L('')}"><img src="{LOGO}" alt="Albi Driveways logo"><span>ALBI <em>DRIVEWAYS</em></span></a>
 <nav class="links" id="menu">{nav}</nav>
