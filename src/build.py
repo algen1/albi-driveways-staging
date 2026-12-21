@@ -113,6 +113,7 @@ def hero(img,eyebrow,h1,sub,form=False):
     wrap=f'<div class="wrap{" two" if form else ""}"><div>'
     if img=='home':
         pic=('<picture>'
+             '<source media="(max-width:740px)" srcset="{{R}}assets/home-hero-mobile.webp">'
              '<img class="home-hero" src="{{R}}assets/home-hero.webp" width="1920" height="1497" '
              'alt="Herringbone block-paved driveway by Albi Driveways" fetchpriority="high">'
              '</picture>')

@@ -106,7 +106,7 @@ h3 { font-size: clamp(1.5rem, 2vw, 1.85rem) }
 .hero .eyebrow { margin-bottom: 20px; font-size: .84rem; letter-spacing: .21em }
 .hero .eyebrow::before { --red: #f3222c }
 .hero-home h1 { font-size: clamp(3.6rem, 5.5vw, 5.65rem); line-height: 1; letter-spacing: -.03em }
-.sub { max-width: 58ch; margin-top: 24px; color: #f1f3f5; line-height: 1.72; font-size: 1.05rem }
+.sub { max-width: 58ch; margin-top: 24px; color: #f1f3f5; line-height: 1.72; font-size: 1.05rem; text-wrap: pretty }
 .hero-home .sub { max-width: min(565px, 47vw) }
 .hero .ctas { margin-top: 32px }
 .hero .btn-red { min-height: 54px }
@@ -140,6 +140,8 @@ mark.ph { padding: 2px 5px; font: 600 .82rem/1.5 Inter, sans-serif; letter-spaci
   .quote-wrap .quote-intro p { margin: 0; padding-left: 20px; border-left: 1px solid var(--line) }
   .quote-wrap form label, .quote-wrap button { grid-column: auto }
   .quote-wrap :is(input,textarea,button) { min-height: 50px; height: 50px }
+  .quote-wrap textarea:placeholder-shown { white-space: nowrap; overflow: hidden; text-overflow: ellipsis }
+  .quote-wrap textarea:not(:placeholder-shown) { field-sizing: content; height: auto; max-height: 150px }
   .quote-wrap button { padding-inline: 17px }
   .quote-wrap small { grid-row: 1; grid-column: 1/-1; justify-self: end; align-self: center }
 }
@@ -280,7 +282,7 @@ body.lb-open { overflow: hidden }
   .topbar .wrap { min-height: 38px; font-size: .75rem; gap: 8px }
   .hide-m { display: none }
   .hero-scene picture { width: 100% }
-  .hero-scene::before { background: linear-gradient(90deg,#11161cf2,#11161ccc 40%,#11161c4d) }
+  .hero-scene::before { background: linear-gradient(90deg,#11161cf2,#11161ccc 40%,#11161cab 68%,#11161c4d) }
   .hero-home .sub { max-width: 525px }
   .hero-s .wrap:not(.two) { padding-right: 16% }
   .hero-s .two, .grid3, .why, .two-col, .areas { grid-template-columns: minmax(0, 1fr); gap: 30px }
@@ -332,7 +334,7 @@ body.lb-open { overflow: hidden }
   footer .cols { gap: 32px 12px }
   footer .cols > :first-child, footer .cols > :last-child { grid-column: 1/-1 }
 }
-@media (max-width: 540px) {
+@media (max-width: 620px) {
   .ribbon { font-size: .59rem; padding: 2px 6px }
   .ribbon span { display: block }
   .topbar .wrap { font-size: .71rem }
@@ -347,7 +349,7 @@ body.lb-open { overflow: hidden }
   .quote-card small { font-size: .75rem }
 }
 @media (max-width: 380px) {
-  .brand, .nav .brand { font-size: 1.1rem }
+  .brand, .nav .brand { font-size: 1.05rem; gap: 5px }
   .brand img, .nav .brand img { width: 32px; height: 34px }
   .topbar .stars { display: block; line-height: 1; font-size: .75rem }
   .burger { width: 32px }
