@@ -236,7 +236,13 @@ svc=[('driveways/',9,'drive','Block-paving driveways','A new driveway makes a bi
  ('turfing-garden/',14,'turf','Garden work','From a fresh new garden to getting a tired one back in shape, we can help with turfing and general garden work.','Garden')]
 cards=''.join(f'<article class="svc"><a href="{{{{R}}}}{s}"><img loading="lazy" src="{U(i,800,600)}" alt="{ALT[k]}"></a><div class="b"><h3>{t}</h3><p>{d}</p><a href="{{{{R}}}}{s}">{l} →</a></div></article>' for s,i,k,t,d,l in svc)
 home+=sec(f'<p class="eyebrow">What we do</p><h2>Our services</h2><p class="lead">Every job starts with a free, no-obligation quote, so you know exactly what you are getting before any work begins.</p><div class="grid4">{cards}</div><p class="note">We also offer drainage.</p>')
-home+=sec(f'''<div class="why"><img loading="lazy" src="{U(103,1000,750)}" alt="{ALT['drive']}"><div><p class="eyebrow">Why us</p><h2>Why homeowners choose Albi Driveways</h2>{ul([f"<b>More than 27 years' experience:</b> we have been doing this for a long time and it shows in the finish.","<b>Quality materials:</b> including Marshalls bricks, chosen to last.",f"<b>10-year guarantee:</b> every job is backed by our 10-year guarantee.","<b>Free, no-obligation quotes:</b> clear pricing with no pressure.",f"<b>Local and trusted:</b> based in Ruislip, with five-star reviews from neighbours across the area."])}</div></div>''','alt')
+home+=sec(f'''<div class="why"><img loading="lazy" src="{U(103,1000,750)}" alt="{ALT['drive']}"><div><p class="eyebrow">Why us</p><h2>Why homeowners choose Albi Driveways</h2>{ul([
+    "<b>More than 27 years' experience</b>",
+    "<b>Quality materials</b>",
+    "<b>10-year guarantee</b>",
+    "<b>Free, no-obligation quotes</b>",
+    "<b>Local and trusted</b>",
+])}</div></div>''','alt')
 def work_cards(items):
     cards=[]
     for href, cat, iid, label, alt in items:
