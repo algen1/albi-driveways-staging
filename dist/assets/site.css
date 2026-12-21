@@ -147,7 +147,7 @@ main section:not(.hero) { padding-block: var(--section) }
 .band p { color: #d4d8db }
 section:not(.hero) p:not(.eyebrow), .ticks { color: var(--muted); margin-top: 14px }
 section:not(.hero) :is(p, li) b { color: var(--ink) }
-section:not(.hero) a:not(.btn,.work-card) { color: #b70e19; font-weight: 600 }
+section:not(.hero) a:not(.btn,.work-card), .chips > span { color: #b70e19; font-weight: 600 }
 section:not(.hero) a:not(.btn):hover { text-decoration: underline }
 section:not(.hero) .wrap > :is(p,ul) { max-width: 82ch }
 section:not(.hero) .wrap > .lead, .lead { max-width: 65ch; font-size: 1.06rem }
