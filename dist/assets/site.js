@@ -1,7 +1,20 @@
 document.querySelectorAll('form[data-preview]').forEach(function(f){
   f.addEventListener('submit',function(e){e.preventDefault();var n=f.querySelector('.preview-note');if(n){n.hidden=false;n.scrollIntoView({block:'nearest',behavior:'smooth'});}});
 });
-document.querySelectorAll('nav.links a').forEach(function(a){a.addEventListener('click',function(){document.getElementById('menu').classList.remove('open');});});
+const menu = document.getElementById('menu');
+const toggle = document.querySelector('.burger');
+function setMenu(open) {
+  menu.classList.toggle('open', open);
+  toggle.setAttribute('aria-expanded', String(open));
+}
+toggle.addEventListener('click', () => setMenu(!menu.classList.contains('open')));
+menu.addEventListener('click', () => setMenu(false));
+document.addEventListener('keydown', event => {
+  if (event.key === 'Escape' && menu.classList.contains('open')) {
+    setMenu(false);
+    toggle.focus();
+  }
+});
 /* Photo grid lightbox: prev/next, Esc, arrow keys, swipe */
 (function(){
   var grids=document.querySelectorAll('.pgrid');
