@@ -61,11 +61,12 @@ h3 { font-size: clamp(1.5rem, 2vw, 1.85rem) }
   display: flex; align-items: center; justify-content: space-between; gap: 20px;
 }
 .topbar .wrap { min-height: 38px }
+.rating { order: -1 }
 .stars { letter-spacing: .1em; color: #f5af14; white-space: nowrap }
 .topbar .stars { margin-right: 7px; font-size: .9rem; color: #ffc244 }
 .nav { position: sticky; top: 0; z-index: 10; background: white; box-shadow: 0 1px 0 #171b2012 }
 .nav .wrap { height: 82px }
-.brand { display: inline-flex; align-items: center; gap: 10px; text-decoration: none; font-size: 1.72rem; font-weight: 800; letter-spacing: -.035em; white-space: nowrap }
+.brand { display: inline-flex; flex-shrink: 0; align-items: center; gap: 10px; text-decoration: none; font-size: 1.72rem; font-weight: 800; letter-spacing: -.02em; white-space: nowrap }
 .brand img { width: 58px; height: 58px; object-fit: contain }
 .brand em { font-style: normal; color: var(--red) }
 .links, .nav-cta { display: flex; align-items: center; gap: clamp(16px, 2.3vw, 38px) }
@@ -97,9 +98,9 @@ h3 { font-size: clamp(1.5rem, 2vw, 1.85rem) }
 .hero-scene { padding-block: clamp(56px, 5vw, 90px) clamp(102px, 8vw, 148px) }
 .hero-scene picture { width: 80%; left: auto }
 /* The source photograph includes a pale frame; crop it out of the scene. */
-.hero .home-hero { object-position: 52% 72%; transform: scale(1.1) }
+.hero .home-hero { object-position: 52% 92%; transform: scale(1.12) }
 .hero-scene::before {
-  background: linear-gradient(90deg, #11161c 1%, #11161cfa 17%, #11161cde 32%, #10161c80 51%, transparent 74%),
+  background: linear-gradient(90deg, #11161c 20%, #11161cde 34%, #10161c99 50%, transparent 74%),
               linear-gradient(0deg, #0f141968, transparent 45%);
 }
 .hero .eyebrow { margin-bottom: 20px; font-size: .84rem; letter-spacing: .21em }
@@ -118,7 +119,7 @@ h3 { font-size: clamp(1.5rem, 2vw, 1.85rem) }
   padding: clamp(22px, 2.5vw, 38px); border-radius: 10px; background: white; color: var(--ink);
   box-shadow: 0 8px 36px #16243114, 0 1px 5px #1624310d;
 }
-.quote-intro, .quote-card label:nth-of-type(n+3), .quote-card button, .preview-note, .quote-card small { grid-column: 1/-1 }
+.quote-intro, .quote-card label:where(:nth-of-type(n+3)), .quote-card button, .preview-note, .quote-card small { grid-column: 1/-1 }
 .quote-intro h3 { font-size: 2rem }
 .quote-intro p { font-size: .91rem; line-height: 1.5; color: var(--muted); margin-top: 7px }
 .quote-card label { min-width: 0; font-size: .8rem; font-weight: 600 }
@@ -134,13 +135,13 @@ mark.ph { padding: 2px 5px; font: 600 .82rem/1.5 Inter, sans-serif; letter-spaci
 .warnbar { text-align: center }
 @media (min-width: 1101px) {
   .quote-wrap form { grid-template-columns: 1fr .95fr 1.26fr 1.65fr auto; gap: 21px 14px; align-items: end; padding-block: 28px }
-  .quote-wrap .quote-intro { display: flex; align-items: center; gap: 20px }
+  .quote-wrap .quote-intro { display: flex; align-items: center; gap: 20px; grid-row: 1; margin-right: 290px }
+  .quote-wrap h3 { flex-shrink: 0 }
   .quote-wrap .quote-intro p { margin: 0; padding-left: 20px; border-left: 1px solid var(--line) }
   .quote-wrap form label, .quote-wrap button { grid-column: auto }
   .quote-wrap :is(input,textarea,button) { min-height: 50px; height: 50px }
   .quote-wrap button { padding-inline: 17px }
   .quote-wrap small { grid-row: 1; grid-column: 1/-1; justify-self: end; align-self: center }
-  .quote-wrap .quote-intro { grid-row: 1; margin-right: 290px }
 }
 .trustbar .wrap { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding-block: 36px; font-weight: 600; font-size: .88rem }
 .trustbar { border-bottom: 1px solid var(--line) }
@@ -151,7 +152,7 @@ mark.ph { padding: 2px 5px; font: 600 .82rem/1.5 Inter, sans-serif; letter-spaci
 main section:not(.hero) { padding-block: var(--section) }
 .alt, .wrap:has(> .rev-head) .rev { background: var(--concrete) }
 .dark, .band { background: var(--ink); color: white }
-.dark p, .band p { color: #d4d8db }
+.band p { color: #d4d8db }
 section:not(.hero) p:not(.eyebrow), .ticks { color: var(--muted); margin-top: 14px }
 section:not(.hero) :is(p, li) b { color: var(--ink) }
 section:not(.hero) a:not(.btn,.work-card) { color: #b70e19; font-weight: 600 }
@@ -231,11 +232,8 @@ footer .area-line { margin-top: 12px }
 footer a, footer .cols div > span { display: block; margin-block: 5px; text-decoration: none }
 footer a:hover { color: white; text-decoration: underline }
 footer .copy { margin-top: 42px; border-top: 1px solid #ffffff29; padding-top: 24px; font-size: .8rem }
-.ribbon {
-  position: fixed; left: 12px; bottom: 12px; z-index: 19; pointer-events: none;
-  font: 600 .65rem/1.2 Inter, sans-serif; color: white; background: #171b20ed;
-  border-left: 3px solid var(--red); padding: 7px 10px; border-radius: 2px; letter-spacing: .025em;
-}
+.ribbon { font: 600 .65rem/1.25 Inter, sans-serif; color: #f2f3f4; border-left: 3px solid #ed2732; padding: 3px 9px; background: #ffffff0e }
+.ribbon span { font-weight: 400; color: #d3d7dd }
 .mbar { display: none }
 
 /* Gallery viewer */
@@ -260,6 +258,8 @@ body.lb-open { overflow: hidden }
   footer .cols { gap: 30px }
 }
 @media (max-width: 1100px) {
+  .nav .brand { font-size: 1.48rem }
+  .nav .brand img { width: 50px }
   .quote-wrap form { grid-template-columns: repeat(3, minmax(0, 1fr)) }
   .quote-wrap form label:nth-of-type(3) { grid-column: auto }
   .quote-wrap form label:last-of-type { grid-column: span 2 }
@@ -277,7 +277,7 @@ body.lb-open { overflow: hidden }
   .links.open { display: block; position: absolute; inset: 100% 0 auto; height: auto; max-height: 70dvh; overflow: auto; background: white; box-shadow: 0 18px 25px #141b2426; padding: 8px var(--gutter) 18px }
   .links a { height: 48px; border-top: 1px solid var(--line); font-size: 1rem }
   .links a.on::after { display: none }
-  .topbar .wrap { justify-content: center; min-height: 33px; font-size: .75rem }
+  .topbar .wrap { min-height: 38px; font-size: .75rem; gap: 8px }
   .hide-m { display: none }
   .hero-scene picture { width: 100% }
   .hero-scene::before { background: linear-gradient(90deg,#11161cf2,#11161ccc 40%,#11161c4d) }
@@ -291,15 +291,14 @@ body.lb-open { overflow: hidden }
   .work-card-label { font-size: 1.55rem }
   footer { padding-bottom: 112px }
   footer .cols { grid-template-columns: 1fr 1fr }
-  .ribbon { bottom: calc(62px + env(safe-area-inset-bottom)); left: 8px }
   .mbar { position: fixed; inset: auto 0 0; z-index: 20; display: grid; grid-template-columns: 1fr 1.2fr 1fr; background: var(--ink); color: white; padding-bottom: env(safe-area-inset-bottom) }
   .mbar a { border-radius: 0; padding-inline: 0; font-size: .84rem; gap: 6px }
   .mbar a:nth-child(2) { border-left: 1px solid #ffffff40 }
   .mbar a:last-child { background: var(--red) }
 }
 @media (max-width: 740px) {
-  .brand { gap: 7px; font-size: 1.34rem }
-  .brand img { width: 43px; height: 43px }
+  .brand, .nav .brand { gap: 7px; font-size: 1.34rem }
+  .brand img, .nav .brand img { width: 43px; height: 43px }
   .nav-cta, .nav .wrap { gap: 6px }
   .nav-cta .btn { padding-inline: 13px; min-height: 40px; font-size: .825rem }
   .nav-cta .btn::after { display: none }
@@ -309,7 +308,7 @@ body.lb-open { overflow: hidden }
   .hero-home h1, h1 { font-size: clamp(2.35rem, 9.7vw, 3.75rem); line-height: 1.04 }
   .hero-scene { padding-block: 0 60px; display: block; background: #11161c }
   .hero-scene picture { position: relative; display: block; height: clamp(185px, 51vw, 290px); overflow: hidden }
-  .hero .home-hero { object-position: 50% 96%; transform: scale(1.24) }
+  .hero .home-hero { object-position: 50% 83%; transform: scale(1.08) }
   .hero-scene::before { height: clamp(185px, 51vw, 290px); background: linear-gradient(0deg,#11161c,transparent 56%) }
   .hero-scene .wrap { margin-top: -20px }
   .hero .eyebrow { font-size: .73rem; margin-bottom: 16px }
@@ -334,6 +333,10 @@ body.lb-open { overflow: hidden }
   footer .cols > :first-child, footer .cols > :last-child { grid-column: 1/-1 }
 }
 @media (max-width: 540px) {
+  .ribbon { font-size: .59rem; padding: 2px 6px }
+  .ribbon span { display: block }
+  .topbar .wrap { font-size: .71rem }
+  .topbar .stars { margin-right: 3px; letter-spacing: .04em }
   .hero .ctas, .band .ctas, .cta-box .ctas { display: grid; grid-template-columns: 1.2fr 1fr; width: 100% }
   .ctas .btn:first-child { grid-column: 1/-1 }
   .ctas .btn { padding-inline: 5px; gap: 6px; font-size: .8rem }
@@ -344,8 +347,9 @@ body.lb-open { overflow: hidden }
   .quote-card small { font-size: .75rem }
 }
 @media (max-width: 380px) {
-  .brand { font-size: 1.12rem }
-  .brand img { width: 34px; height: 34px }
+  .brand, .nav .brand { font-size: 1.1rem }
+  .brand img, .nav .brand img { width: 32px; height: 34px }
+  .topbar .stars { display: block; line-height: 1; font-size: .75rem }
   .burger { width: 32px }
   .nav-cta .btn { padding-inline: 9px }
   .ctas .btn { font-size: .75rem }

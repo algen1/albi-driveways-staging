@@ -79,8 +79,9 @@ def page(slug,title,desc,body,schema=None,active='',band=True):
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Semi+Condensed:wght@700;800&amp;family=Inter:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet">
 <link rel="stylesheet" href="{pre}assets/site.css">{sch}
 </head><body>
-<div class="ribbon" role="note">STAGING PREVIEW: not the live site</div>
-<div class="topbar"><div class="wrap"><span><span class="stars">★★★★★</span> <b>5.0 on Google</b> · 160 reviews</span><span class="hide-m">Family-run · 27+ years' experience · Free, no-obligation quotes</span></div></div>
+<div class="topbar"><div class="wrap">
+<div class="ribbon" role="note">STAGING PREVIEW: <span>not the live site</span></div>
+<span class="rating"><span class="stars">★★★★★</span> <b>5.0 on Google</b> · 160 reviews</span><span class="hide-m">Family-run · 27+ years' experience · Free, no-obligation quotes</span></div></div>
 <header class="nav"><div class="wrap">
 <a class="brand" href="{L('')}"><img src="{LOGO}" alt="Albi Driveways logo"><span>ALBI <em>DRIVEWAYS</em></span></a>
 <nav class="links" id="menu">{nav}</nav>
@@ -112,7 +113,6 @@ def hero(img,eyebrow,h1,sub,form=False):
     wrap=f'<div class="wrap{" two" if form else ""}"><div>'
     if img=='home':
         pic=('<picture>'
-             '<source media="(max-width:900px)" srcset="{{R}}assets/home-hero-mobile.webp">'
              '<img class="home-hero" src="{{R}}assets/home-hero.webp" width="1920" height="1497" '
              'alt="Herringbone block-paved driveway by Albi Driveways" fetchpriority="high">'
              '</picture>')
