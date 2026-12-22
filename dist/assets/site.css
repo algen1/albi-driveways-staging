@@ -137,7 +137,7 @@ h3 { font-size: clamp(1.5rem, 2vw, 1.85rem) }
   padding: clamp(22px, 2.5vw, 38px); border-radius: 10px; background: white; color: var(--ink);
   box-shadow: 0 8px 36px #16243114, 0 1px 5px #1624310d;
 }
-.quote-intro, .quote-card label:where(:nth-of-type(n+3)), .quote-card button, .preview-note, .quote-card small { grid-column: 1/-1 }
+.quote-intro, .quote-card label:where(:nth-of-type(n+3)), .quote-card button, .form-note, .quote-card small { grid-column: 1/-1 }
 .hero-home .quote-card { grid-template-columns: minmax(0, 1fr); gap: 14px; padding: clamp(24px, 2vw, 32px) }
 .hero-home textarea { min-height: 112px }
 .quote-intro h3 { font-size: 2rem }
@@ -148,9 +148,11 @@ h3 { font-size: clamp(1.5rem, 2vw, 1.85rem) }
   border-radius: 5px; background: #fafbfb; font: 400 .94rem/1.5 Inter, Arial, sans-serif; resize: vertical;
 }
 .quote-card :is(input,textarea):focus { outline: 2px solid var(--ink); outline-offset: -1px; background: white }
+.form-note.ok { color: #14532d; background: #dcfce7 }
+.quote-card button:disabled { opacity: .7; cursor: wait }
 .quote-card small { text-align: center; color: var(--muted); font-size: .8rem }
 .quote-card small a { color: var(--ink); font-weight: 600 }
-.preview-note, .warnbar, mark.ph { color: #574411; background: #fff1b9; padding: 12px; font-size: .88rem; line-height: 1.55 }
+.form-note, .warnbar, mark.ph { color: #574411; background: #fff1b9; padding: 12px; font-size: .88rem; line-height: 1.55 }
 mark.ph { padding: 2px 5px; font: 600 .82rem/1.5 Inter, sans-serif; letter-spacing: 0 }
 .warnbar { text-align: center }
 .trustbar .wrap { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding-block: 36px; font-weight: 600; font-size: .88rem }
@@ -497,3 +499,7 @@ body.lb-open { overflow: hidden }
 }
 .hero h1 a { color: inherit; text-decoration: underline; text-decoration-color: var(--red); text-decoration-thickness: .07em; text-underline-offset: .12em }
 .hero h1 a:is(:hover, :focus-visible) { text-decoration-color: currentColor }
+
+.copy a { color: inherit; display: inline; text-decoration: underline }
+.privacy-text h2:not(:first-child) { margin-top: 40px }
+.hero.privacy-top, .hero.privacy-top .wrap { min-height: 0 }
