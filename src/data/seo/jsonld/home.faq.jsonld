@@ -20,14 +20,6 @@
     },
     {
       "@type": "Question",
-      "name": "What materials do you use?",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "We use quality materials, including Marshalls bricks."
-      }
-    },
-    {
-      "@type": "Question",
       "name": "Is your work guaranteed?",
       "acceptedAnswer": {
         "@type": "Answer",
