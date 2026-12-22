@@ -1,5 +1,5 @@
 # Usage: python3 src/linkcheck.py http://localhost:8080/   (or the staging URL)
-# Crawls internal pages, checks every internal/external link and image, and flags pages missing noindex or the STAGING ribbon.
+# Crawls internal pages, checks every internal/external link and image, and flags pages missing noindex or still showing STAGING wording.
 # Note: the fonts.googleapis.com / fonts.gstatic.com preconnect URLs return 404 when fetched bare; that is expected and harmless.
 import re,sys,urllib.request,urllib.parse,concurrent.futures as cf
 base=sys.argv[1].rstrip('/')+'/'
@@ -16,7 +16,7 @@ while todo:
     if 'html' not in ct: continue
     pages+=1;h=body.decode()
     if '<meta name="robots" content="noindex, nofollow">' not in h: problems.append('no noindex '+u)
-    if 'STAGING PREVIEW' not in h: problems.append('no ribbon '+u)
+    if 'STAGING' in h: problems.append('staging wording '+u)
     for a in re.findall(r'(?:href|src)="([^"]+)"',h):
         if a.startswith(('tel:','mailto:','#')): continue
         full=urllib.parse.urljoin(u,a).split('#')[0]

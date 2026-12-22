@@ -290,23 +290,19 @@ Services mentioned are only the confirmed ones: block-paving driveways, patios, 
 
 # Driveways and Patios in Ealing
 
-Ealing is only about 20 minutes' drive from our base in Ruislip Gardens [CONFIRM], and it is one of the areas we are happy to travel to for driveways, patios, fencing and turf. Whether you live near Ealing Broadway, around Pitshanger, Northfields or West Ealing, or over in Southall, we bring the same care and the same workmanship, backed by our 10-year guarantee, that our customers in Ruislip and Harrow know us for. We have more than 27 years' experience and use quality materials, including Marshalls bricks.
+Ealing is only about 20 minutes' drive from our base in Ruislip Gardens, and it is one of the areas we are happy to travel to for driveways, patios, fencing and turf. Whether you live near Ealing Broadway, around Pitshanger, Northfields or West Ealing, or over in Southall, we bring the same care and the same workmanship, backed by our 10-year guarantee, that our customers in Ruislip and Harrow know us for. We have more than 27 years' experience and use high-quality materials.
 
 #### Driveways and patios that suit Ealing homes
 
-Ealing has a real mix of houses. Close to the Broadway and around Ealing Common you will find Victorian and Edwardian terraces and large semi-detached homes. Further out, in areas like Hanger Hill, Pitshanger and much of Southall, there are 1930s semis with front gardens that are often just big enough for one or two cars.
+Every home is different, so we plan each job around your space. That might be a patio near the Broadway or Ealing Common, or a front garden in Hanger Hill, Pitshanger or Southall that needs room for one or two cars.
 
 - **Block-paving driveways** suit the wider frontages of semis and detached homes, giving off-street parking with a smart, hard-wearing finish.
-- **Patios** turn long, narrow Victorian and Edwardian back gardens into usable outdoor space for dining and relaxing.
+- **Patios** turn long, narrow back gardens into usable outdoor space for dining and relaxing.
 - **Fencing and turf** finish the garden off, whether you are replacing tired boundary fences or starting again with fresh turf.
-
-#### Local things to think about in Ealing
-
-- **Parking and access:** many Ealing roads are in controlled parking zones. We will agree with you where our van and any skip can go, and whether a parking suspension or skip licence is needed [CONFIRM how you handle this].
 
 #### Why choose Albi Driveways in Ealing?
 
-- A family-run team based in Ruislip, about 20 minutes away [CONFIRM].
+- A family-run team based in Ruislip, about 20 minutes away.
 - More than 27 years' experience.
 - 10-year guarantee and free, no-obligation quotes.
 - Rated five stars by 160 customers on Google.
@@ -316,14 +312,14 @@ See our main [Driveways](/driveways/index.html), [Patios](/patios/index.html), [
 #### Ealing FAQs
 
 **Do you really cover Ealing from Ruislip?**
-Yes. Ealing is roughly 20 minutes' drive from our base outside rush hour [CONFIRM], and it is well within the area we cover. Southall is even closer.
+Yes. Ealing is roughly 20 minutes' drive from our base outside rush hour, and it is well within the area we cover. Southall is even closer.
 
 **Do you give free quotes in Ealing?**
 Yes. Every quote is free and there is no obligation.
 
 #### Get a free quote in Ealing
 
-Call **07909 600964 [CONFIRM]**, email **albidriveways@gmail.com**, or use our [quote form](/contact/index.html). Sending a few photos of your driveway or garden helps us give you an idea before we visit.
+Call **07909 600964**, email **albidriveways@gmail.com**, or use our [quote form](/contact/index.html). Sending a few photos of your driveway or garden helps us give you an idea before we visit.
 
 Nearby: [Areas we cover](/areas-we-cover/index.html) · Southall · Sudbury · [Chiswick](/chiswick/index.html)
 
@@ -391,7 +387,7 @@ Nearby: [Areas we cover](/areas-we-cover/index.html) · Southall · Sudbury · [
 
 # Patios and Front Gardens in Chiswick
 
-Chiswick is full of character, from the riverside at Strand on the Green to the leafy streets around Turnham Green, Grove Park and Bedford Park. Most homes here are Victorian and Edwardian terraces and semis with compact front gardens and long, narrow back gardens, so the work we do in Chiswick is mostly patios, front-garden paving, fencing and turf rather than large new driveways. Albi Driveways is based in Ruislip, around 25 minutes' drive away outside rush hour [CONFIRM], and has more than 27 years' experience.
+We work across Chiswick, from the riverside at Strand on the Green to the leafy streets around Turnham Green, Grove Park and Bedford Park. Many homes here have compact front gardens and long, narrow back gardens, so the work we do in Chiswick is mostly patios, front-garden paving, fencing and turf rather than large new driveways. Albi Driveways is based in Ruislip, around 25 minutes' drive away outside rush hour, and has more than 27 years' experience.
 
 #### Patios for Chiswick gardens
 
@@ -405,16 +401,16 @@ We help you choose the layout and finish to suit your home.
 
 #### Front gardens and paths
 
-Many Chiswick front gardens are small, with a path to the front door, a low wall and a bin store. We can lay a new front path or a neat front-garden surface, and where there is room and permission, a block-paving parking space [CONFIRM]. Getting the look right matters here, because front gardens shape the character of the street.
+Many Chiswick front gardens are small, with a path to the front door, a low wall and a bin store. We can lay a new front path or a neat front-garden surface, and where there is room and permission, a block-paving parking space. Getting the look right matters here, because your front garden is the first thing people see.
 
 #### Local things to think about in Chiswick
 
-- **Access through the house:** with terraced homes, materials often have to come through the house or a side passage. We protect floors and walkways and keep the site tidy [CONFIRM].
-- **Parking:** most Chiswick streets are in controlled parking zones, so we will agree van and skip arrangements with you in advance [CONFIRM].
+- **Access through the house:** with terraced homes, materials often have to come through the house or a side passage. We protect floors and walkways and keep the site tidy.
+- **Parking:** most Chiswick streets are in controlled parking zones, so we will agree van and skip arrangements with you in advance.
 
 #### Why choose Albi Driveways in Chiswick?
 
-- More than 27 years' experience and quality materials, including Marshalls bricks.
+- More than 27 years' experience and high-quality materials.
 - 10-year guarantee and free, no-obligation quotes.
 - Rated five stars by 160 customers on Google.
 
@@ -423,14 +419,14 @@ More on our [Patios](/patios/index.html), [Fencing](/fencing/index.html) and [Ga
 #### Chiswick FAQs
 
 **Can you lay a patio if the only access is through the house?**
-Yes. Many Chiswick jobs are like this. We protect your floors and walkways, carry materials through carefully and leave everything clean [CONFIRM].
+Yes. Many Chiswick jobs are like this. We protect your floors and walkways, carry materials through carefully and leave everything clean.
 
 **Do you give free quotes in Chiswick?**
 Yes. Every quote is free and there is no obligation.
 
 #### Get a free quote in Chiswick
 
-Call **07909 600964 [CONFIRM]**, email **albidriveways@gmail.com**, or use our [quote form](/contact/index.html).
+Call **07909 600964**, email **albidriveways@gmail.com**, or use our [quote form](/contact/index.html).
 
 Nearby: [Ealing](/ealing/index.html) · [Kensington & Notting Hill](/kensington-notting-hill/index.html) · [Areas we cover](/areas-we-cover/index.html)
 
@@ -494,23 +490,22 @@ Nearby: [Ealing](/ealing/index.html) · [Kensington & Notting Hill](/kensington-
 
 # Patios and Gardens in Notting Hill, Holland Park and Kensington
 
-From the pastel terraces around Notting Hill Gate to the grand villas of Holland Park and the garden squares of Kensington, gardens in this part of London are often small, special and hard to get to. Albi Driveways is based in Ruislip, about 25 minutes' drive away outside rush hour [CONFIRM], and we travel in for patios, garden paving, turf and fencing. We have more than 27 years' experience and our work comes with a 10-year guarantee.
+Around Notting Hill Gate, Holland Park and Kensington, gardens are often small, special and hard to get to. Albi Driveways is based in Ruislip, about 25 minutes' drive away outside rush hour, and we travel in for patios, garden paving, turf and fencing. We have more than 27 years' experience and our work comes with a 10-year guarantee.
 
 #### Patios and garden paving
 
-Most homes here are Victorian stucco and brick terraces, mews houses and garden flats, many with a rear garden or courtyard rather than a driveway. We focus on:
+Many homes here have a rear garden or courtyard rather than a driveway. We focus on:
 
 - **Patios and courtyards** that make the most of a compact space, with room for a table and planting.
-- **Front-garden and path paving** for the steps up to the front door, the path and the area around the railings [CONFIRM].
+- **Front-garden and path paving** for the steps up to the front door, the path and the area around the railings.
 - **Turf and gardens** to bring a tired garden back to life.
 - **Fencing:** new fences and gates for rear boundaries between neighbouring gardens.
 
-We help you choose a layout and finish that suits a period home.
+We help you choose a layout and finish that suits your home.
 
 #### Local things to think about
 
-- **Access through the house:** many jobs mean carrying materials through a hallway or down to a garden flat. We protect floors and walls and keep the work tidy [CONFIRM].
-- **Parking and permits:** parking is tight and almost every street is controlled, so we will agree van and skip arrangements in advance, including any parking suspension or skip licence [CONFIRM]. The Congestion Charge applies to parts of Westminster but not to most of Notting Hill or Kensington [CONFIRM].
+- **Access through the house:** many jobs mean carrying materials through a hallway or down to a garden flat. We protect floors and walls and keep the work tidy.
 
 #### Westminster
 
@@ -521,14 +516,14 @@ More on our [Patios](/patios/index.html), [Garden](/turfing-garden/index.html) a
 #### FAQs
 
 **Do you work in Notting Hill and Kensington even though you are based in Ruislip?**
-Yes. We regularly travel up to about 45 minutes from Ruislip [CONFIRM], and this area is around 25 minutes away outside rush hour. Just tell us your postcode when you ask for a quote.
+Yes. We regularly travel up to about 45 minutes from Ruislip, and this area is around 25 minutes away outside rush hour. Just tell us your postcode when you ask for a quote.
 
 **Can you work on a garden that can only be reached through the house?**
-Yes. We protect your floors and walls, carry materials through carefully and leave everything clean [CONFIRM].
+Yes. We protect your floors and walls, carry materials through carefully and leave everything clean.
 
 #### Get a free quote
 
-Call **07909 600964 [CONFIRM]**, email **albidriveways@gmail.com**, or use our [quote form](/contact/index.html).
+Call **07909 600964**, email **albidriveways@gmail.com**, or use our [quote form](/contact/index.html).
 
 Nearby: [Chiswick](/chiswick/index.html) · [Ealing](/ealing/index.html) · [Areas we cover](/areas-we-cover/index.html)
 

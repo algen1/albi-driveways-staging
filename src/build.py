@@ -62,13 +62,13 @@ def page(slug,title,desc,body,schema=None,active='',band=True):
     nav=''.join(f'<a href="{L(p)}"{" class=on aria-current=page" if p==active else ""}>{html.escape(n)}</a>' for n,p in NAV)
     sch=''.join(f'<script type="application/ld+json">{json.dumps(s,ensure_ascii=False)}</script>' for s in (schema or []))
     b=body.replace('{{R}}',pre if pre else '')
-    insta=f'<a class="insta" href="{INSTA_URL}" aria-label="Albi Driveways on Instagram">{INSTA}</a>' if slug=='' else ''
+    insta=f'<a class="insta" href="{INSTA_URL}" aria-label="Albi Driveways on Instagram">{INSTA}</a>'
     band_html='' if not band else (
         '<div class="band"><div class="wrap">'
         '<div><h2>Ready for a free, no-obligation quote?</h2>'
         '<p>Driveways, patios, fencing and turfing across Ruislip, Watford, North West London, West London, North London and surrounding areas.</p></div>'
         f'<div class="ctas"><a class="btn btn-dark" href="{L("contact/")}">Get a free quote</a>'
-        f'<a class="btn btn-ghost" href="{TEL}">{PHONE} 07909 600964</a>'
+        f'<a class="btn btn-ghost" href="{TEL}" aria-label="Call 07909 600964">{PHONE} Call</a>'
         f'<a class="btn btn-wa" href="{WA}">{CHAT} WhatsApp</a></div>'
         '</div></div>'
     )
@@ -77,13 +77,21 @@ def page(slug,title,desc,body,schema=None,active='',band=True):
 <meta name="robots" content="noindex, nofollow">
 <title>{html.escape(title)}</title>
 <meta name="description" content="{html.escape(desc)}">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Albi Driveways">
+<meta property="og:locale" content="en_GB">
+<meta property="og:title" content="{html.escape(title)}">
+<meta property="og:description" content="{html.escape(desc)}">
+<meta property="og:image" content="{U(103,1200,630)}">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Block-paving driveway laid by Albi Driveways">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="{LOGO}">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Semi+Condensed:wght@700;800&amp;family=Inter:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet">
 <link rel="stylesheet" href="{pre}assets/site.css">{sch}
 </head><body>
 <div class="topbar"><div class="wrap">
-<div class="ribbon" role="note">STAGING PREVIEW: <span>not the live site</span></div>
 <a class="rating" href="{L('reviews/')}"><span class="stars" aria-hidden="true">★★★★★</span> <b>5.0 on Google</b> · 160 reviews</a>{insta}<span class="hide-m">Family-run · 27+ years' experience · Free, no-obligation quotes</span></div></div>
 <header class="nav"><div class="wrap">
 <a class="brand" href="{L('')}"><img src="{LOGO}" alt="Albi Driveways logo"><span>ALBI <em>DRIVEWAYS</em></span></a>
@@ -96,8 +104,8 @@ def page(slug,title,desc,body,schema=None,active='',band=True):
 <div><div class="brand"><img src="{pre}assets/logo-on-dark.png" alt=""><span>ALBI <em>DRIVEWAYS</em></span></div><p>Family-run block-paving driveways, patios, fencing and turfing, based in Ruislip (HA4).</p><p class="area-line">{AREA_LINE}</p></div>
 <div><h4>Services</h4><a href="{L('driveways/')}">Driveways</a><a href="{L('patios/')}">Patios</a><a href="{L('fencing/')}">Fencing</a><a href="{L('turfing-garden/')}">Garden work</a><span>Drainage</span></div>
 <div><h4>Local pages</h4><a href="{L('driveways-ruislip/')}">Driveways Ruislip</a><a href="{L('driveways-eastcote/')}">Driveways Eastcote</a><a href="{L('driveways-pinner/')}">Driveways Pinner</a><a href="{L('fencing-ruislip/')}">Fencing Ruislip</a><a href="{L('fencing-northwood/')}">Fencing Northwood</a><a href="{L('areas-we-cover/')}">All areas</a></div>
-<div><h4>Contact</h4><a href="{TEL}">07909 600964</a><a href="{WA}">WhatsApp</a><a href="{MAIL}">albidriveways@gmail.com</a><a href="{L('contact/')}">Free quote form</a><a href="{INSTA_URL}">Instagram</a><a href="{GBP}">Google reviews</a></div>
-</div><div class="copy">© 2026 Albi Driveways · STAGING PREVIEW for owner review: not the live site, not indexed. Yellow [PLACEHOLDER] tags mark details still to be confirmed.</div></div></footer>
+<div><h4>Contact</h4><a href="{TEL}" aria-label="Call 07909 600964">Call</a><a href="{WA}">WhatsApp</a><a href="{MAIL}">albidriveways@gmail.com</a><a href="{L('contact/')}">Free quote form</a><a href="{INSTA_URL}">Instagram</a><a href="{GBP}">Google reviews</a></div>
+</div><div class="copy">© 2026 Albi Driveways</div></div></footer>
 <div class="mbar"><a href="{TEL}">{PHONE} Call</a><a href="{WA}">{CHAT} WhatsApp</a><a href="{L('contact/')}">Free quote</a></div>
 <script src="{pre}assets/site.js"></script>
 </body></html>'''
@@ -111,7 +119,7 @@ def hero(img,eyebrow,h1,sub,form=False):
     cls='hero' if form else 'hero hero-s'
     brow=f'<p class="eyebrow light">{eyebrow}</p>' if eyebrow else ''
     ctas=(f'<div class="ctas"><a class="btn btn-red" href="{{{{R}}}}contact/">Get a free quote</a>'
-          f'<a class="btn btn-ghost" href="{TEL}">{PHONE} Call 07909 600964</a>'
+          f'<a class="btn btn-ghost" href="{TEL}" aria-label="Call 07909 600964">{PHONE} Call</a>'
           f'<a class="btn btn-wa" href="{WA}">{CHAT} WhatsApp us</a></div>')
     wrap=f'<div class="wrap{" two" if form else ""}"><div>'
     if img=='home':
@@ -140,8 +148,8 @@ def quoteform(k):
 <label>Email *<input name="email" type="email" autocomplete="email" required placeholder="you@example.com"></label>
 <label>Tell us about your project<textarea name="message" rows="3" placeholder="Your message"></textarea></label>
 <button class="btn btn-red" type="submit">Send my quote request</button>
-<div class="preview-note" hidden>Preview only: this staging form does not send anything. On the live site this would go to albidriveways@gmail.com and show: “Thanks. We have received your request. We'll get back to you within one day.”</div>
-<small>Prefer to talk? Call <a href="{TEL}">07909 600964</a> or <a href="{WA}">WhatsApp</a></small></form>'''
+<div class="preview-note" hidden>Sorry, this form is not connected yet, so your request has not been sent. Please <a href="{TEL}" aria-label="Call 07909 600964">call us</a>, message us on <a href="{WA}">WhatsApp</a> or email <a href="{MAIL}">albidriveways@gmail.com</a>.</div>
+<small>Prefer to talk? <a href="{TEL}" aria-label="Call 07909 600964">Call</a> or <a href="{WA}">WhatsApp</a></small></form>'''
 
 def faq(items):
     return '<div class="faq">'+''.join(f'<details><summary>{q}</summary><p>{a}</p></details>' for q,a in items)+'</div>'
@@ -165,7 +173,7 @@ def area_note():
         '<p><a href="{{R}}contact/">Get a free quote →</a></p>'
         '</div>'
     )
-def cta(h,extra=''): return f'<div class="cta-box"><h3>{h}</h3><p>Get your free, no-obligation quote today. Call <a href="{TEL}"><b>07909 600964</b></a>, email <a href="{MAIL}"><b>albidriveways@gmail.com</b></a>, or use our <a href="{{{{R}}}}contact/">quote form</a>.{extra}</p><div class="ctas"><a class="btn btn-red" href="{{{{R}}}}contact/">Get a Free Quote</a><a class="btn btn-dark" href="{TEL}">{PHONE} Call</a><a class="btn btn-wa" href="{WA}">{CHAT} WhatsApp</a></div></div>'
+def cta(h,extra=''): return f'<div class="cta-box"><h3>{h}</h3><p>Get your free, no-obligation quote today. <a href="{TEL}" aria-label="Call 07909 600964"><b>Call us</b></a>, email <a href="{MAIL}"><b>albidriveways@gmail.com</b></a>, or use our <a href="{{{{R}}}}contact/">quote form</a>.{extra}</p><div class="ctas"><a class="btn btn-red" href="{{{{R}}}}contact/">Get a Free Quote</a><a class="btn btn-dark" href="{TEL}">{PHONE} Call</a><a class="btn btn-wa" href="{WA}">{CHAT} WhatsApp</a></div></div>'
 def chips(links=None):
     links=links or {}
     return '<div class="chips">'+''.join(f'<a href="{{{{R}}}}{links[a]}">{a}</a>' if a in links else f'<span>{a}</span>' for a in AREAS)+'</div>'
@@ -185,7 +193,6 @@ def pgrid(k):
 def pgsec(k,label,cls=''):
     return sec(f'<h2>All our {label} photos <span class="count">({len(PG[k])})</span></h2><p class="lead">Every {label} photo from our own job library. Tap or click any photo to see it full size.</p>'+pgrid(k),cls)
 
-STEPSC=ph('confirm these steps match how Albi Driveways works')
 def load_google_reviews():
     raw=open(os.path.join(ROOT,'docs','google-reviews.md'),encoding='utf-8').read()
     out={}
@@ -230,8 +237,8 @@ def review_cards(items, more=True, google=True):
 LB=J('localbusiness')
 
 # ---------- HOME
-home=hero('home','','Driveways, Patios <br>&amp; Fencing in Ruislip <br>and West London',
- 'For more than 27 years we have been building block-paving driveways, patios and fencing, and laying turf, for homeowners across Ruislip and West London. We use quality materials, including Marshalls bricks, and all our work comes with a 10-year guarantee.',form=True)
+home=hero('home','','Driveways, Patios <br>&amp; Fencing in Ruislip, <br>West London <br>and <a href="{{R}}areas-we-cover/">beyond</a>',
+ 'For more than 27 years we have been building block-paving driveways, patios and fencing, and laying turf, for homeowners across Ruislip, West London and beyond. We use high-quality materials, and all our work comes with a 10-year guarantee.',form=True)
 home+=f'''<div class="trustbar"><div class="wrap"><div><span class="stars">★★★★★</span> Rated five stars by 160 customers on Google</div><div>{CHECK} 10-year guarantee</div><div>{CHECK} Free, no-obligation quotes</div></div></div>'''
 def work_cards(items):
     cards=[]
@@ -304,17 +311,18 @@ def driveway_cutaway():
 
 dfaq=[("How much does a new block-paving driveway cost?","It depends on the size of the area, the current surface, access and the design you choose. The best way to get an accurate price is a free, no-obligation quote. We visit, measure up and give you a clear price."),
 ("Is your work guaranteed?","Yes. All our driveways come with a 10-year guarantee."),("Do you give free quotes?","Yes, every quote is free and there is no obligation.")]
-b=hero('driveways','Block-paving driveways','Block-Paving Driveways in <span>Ruislip and North West London</span>',"Smart, hard-wearing block-paving driveways, laid by our team for over 27 years.")
+b=hero('driveways','','<span class="marked">Driveways</span>',"Smart, hard-wearing block-paving driveways, laid by our team for over 27 years.")
 b+=sec(f'''<div class="two-col"><div><h2>Why choose block paving?</h2><p>Block paving is one of the most popular choices for driveways in the UK, and for good reason:</p>{ul(["<b>Hard-wearing:</b> a properly laid block-paved driveway copes with daily parking for years.","<b>Easy to repair:</b> if a block is ever damaged, it can be lifted and replaced without redoing the whole drive.","<b>Adds value:</b> a tidy, well-designed driveway improves how your home looks from the street."])}<p>We use high-quality materials, so your driveway looks good and lasts. We also offer drainage as part of our driveway work.</p></div><img class="rimg" loading="lazy" src="{U(78,900,675)}" alt="Charcoal block-paving driveway with red border"></div>''')
 b+=driveway_cutaway()
 b+=pgsec('drive','driveway')
+b+=pgsec('brick','brickwork')
 b+=sec('<h2>What our customers say</h2>'+review_cards(RQ('Jennifer S','Ness Bassoli','vipool trivedy')),'alt')
 b+=sec(f'<h2>Areas we cover for driveways</h2><p>{AREA_LINE}</p><p class="links-row">Local pages: <a href="{{{{R}}}}driveways-ruislip/">Driveways in Ruislip</a> · <a href="{{{{R}}}}driveways-eastcote/">Driveways in Eastcote</a> · <a href="{{{{R}}}}driveways-pinner/">Driveways in Pinner</a> · <a href="{{{{R}}}}areas-we-cover/">All areas</a></p>'+WCLROW)
 b+=sec('<h2>Driveway FAQs</h2>'+faq(dfaq)+cta('Ready for a new driveway?'),'alt')
-page('driveways','Block Paving Driveways Ruislip & Harrow | Albi Driveways',"New block-paving driveways in Ruislip, Eastcote, Northwood, Pinner, Harrow & Watford. Marshalls bricks, guaranteed work, 27+ years. Get your free quote.",b,[faqschema(dfaq)],'driveways/')
+page('driveways','Block Paving Driveways Ruislip & Harrow | Albi Driveways',"New block-paving driveways in Ruislip, Eastcote, Northwood, Pinner, Harrow & Watford. High-quality materials, 10-year guarantee. Get your free quote.",b,[faqschema(dfaq)],'driveways/')
 
 # ---------- PATIOS
-b=hero(35,'Patios','Patio Installers in <span>Ruislip, Pinner and Harrow</span>',f"A new patio turns your garden into an extra room: somewhere to eat outside on summer evenings, relax at the weekend or have friends round. At Albi Driveways we have been designing and laying patios for more than 27 years, for homes across Ruislip, Pinner, Harrow and North West London.")
+b=hero(35,'','<span class="marked">Patios</span>',f"A new patio turns your garden into an extra room: somewhere to eat outside on summer evenings, relax at the weekend or have friends round. At Albi Driveways we have been designing and laying patios for more than 27 years, for homes across Ruislip, Pinner, Harrow and North West London.")
 b+=sec(f'''<div class="two-col"><div><h2>A patio designed around your garden</h2><p>No two gardens are the same. We start by finding out how you want to use the space:</p>{ul(["<b>Dining and entertaining:</b> room for a table, chairs and a barbecue.","<b>Relaxing:</b> a quiet spot in the sun, or in the shade.","<b>Linking the house and garden:</b> a smooth step out from the back door or patio doors.","<b>Making a small garden work harder:</b> a neat patio can make a compact garden feel bigger and easier to look after."])}</div><img class="rimg" loading="lazy" src="{U(3,900,675)}" alt="Garden patio with raised planter and timber bench"></div>''')
 b+=sec('<h2>Quality that lasts</h2><p>We take pride in using high-quality materials and careful workmanship, so your patio keeps looking good for years. All our patios are backed by our 10-year guarantee.</p>','alt')
 b+=pgsec('patio','patio')
@@ -323,7 +331,7 @@ b+=sec(cta('Planning a new patio?'))
 page('patios','Patios Ruislip, Pinner & Harrow | Albi Driveways',"Patios designed and laid across Ruislip, Ickenham, Northwood, Pinner, Harrow & Mill Hill. Neat finish, guaranteed work, 27+ years. Free quote today.",b,None,'patios/')
 
 # ---------- FENCING
-b=hero(27,'Fencing','Garden Fencing in <span>Ruislip, Northwood and Uxbridge</span>',f"Good fencing does a lot of work: it gives you privacy, keeps children and pets safe, marks your boundary and frames your garden. When a fence starts to lean, rot or blow down in a storm, it is worth getting it sorted properly. At Albi Driveways we have been putting up garden fencing for homes across Ruislip, Northwood, Uxbridge and North West London for more than 27 years.")
+b=hero(27,'','<span class="marked">Fencing</span>',f"Good fencing does a lot of work: it gives you privacy, keeps children and pets safe, marks your boundary and frames your garden. When a fence starts to lean, rot or blow down in a storm, it is worth getting it sorted properly. At Albi Driveways we have been putting up garden fencing for homes across Ruislip, Northwood, Uxbridge and North West London for more than 27 years.")
 b+=sec(f'''<div class="two-col"><div><h2>Our fencing services</h2>{ul(["<b>New fencing:</b> for new boundaries, garden makeovers or extra privacy.","<b>Fence replacement:</b> taking down old, rotten or leaning fencing and putting up new.","<b>New gates:</b> we put up new gates."])}</div><img class="rimg" loading="lazy" src="{U(24,900,675)}" alt="New closeboard fence with concrete posts"></div>''')
 b+=pgsec('fence','fencing')
 b+=sec('<h2>What our customers say</h2>'+review_cards(RQ('Balazs Timar')),'alt')
@@ -331,9 +339,8 @@ b+=sec(cta('Need a new fence?'),'alt')
 page('fencing','Fencing Ruislip, Northwood & Uxbridge | Albi Driveways',"Garden fencing installed and replaced in Ruislip, Eastcote, Ickenham, Northwood, Hillingdon & Uxbridge. 27+ years, guaranteed work. Free quote.",b,None,'fencing/')
 
 # ---------- TURFING
-b=hero(15,'Garden work','Gardening in <span>Ruislip and North West London</span>',f"A fresh, well-kept garden looks better, and gives children, pets and the rest of the family somewhere to enjoy outside. If your garden is patchy, uneven or worn out, or it has just got away from you, Albi Driveways can help. We have been transforming outdoor spaces across Ruislip, Harrow and North West London for more than 27 years.")
+b=hero(15,'','<span class="marked">Garden</span>',f"A fresh, well-kept garden looks better, and gives children, pets and the rest of the family somewhere to enjoy outside. If your garden is patchy, uneven or worn out, or it has just got away from you, Albi Driveways can help. We have been transforming outdoor spaces across Ruislip, Harrow and North West London for more than 27 years.")
 b+=sec(f'''<div class="two-col"><div><h2>Our garden services</h2>{ul(["<b>New turf:</b> fresh turf laid on properly prepared ground.","<b>Refreshing a tired garden:</b> lifting old, patchy or weedy grass and laying fresh turf.","<b>Complete garden makeovers:</b> combining turf with a new patio or fencing for a finished look."])}</div><img class="rimg" loading="lazy" src="{U(50,900,675)}" alt="Freshly laid turf in a long back garden"></div>''')
-b+=sec('<h2>Looking after your new garden</h2><p>New turf needs regular watering for the first few weeks, especially in warm or dry weather. Try to keep off it while the roots establish, and leave the first cut until the grass has taken hold. We will give you simple aftercare tips when we finish.</p>','alt')
 b+=pgsec('turf','garden')
 b+=sec('<h2>What our customers say</h2>'+review_cards(RQ('JULIE Alexander')),'alt')
 b+=sec(cta('Want a garden you will love?'),'alt')
@@ -341,13 +348,13 @@ page('turfing-garden','Gardening Ruislip, Pinner & Harrow | Albi Driveways',"New
 
 # ---------- CONTACT
 b=f'''<section class="hero hero-s"><img src="{U(128,1920,900)}" alt="Charcoal block-paving driveway"><div class="wrap two"><div><p class="eyebrow light">Free quote</p><h1>Get Your Free, <span>No-Obligation Quote</span></h1><p class="sub">Thinking about a new driveway, patio, fence or garden? Tell us a little about your project. We'll get back to you within one day.</p><p class="sub">There is no pressure and no obligation, just honest advice and a clear price.</p></div>{quoteform('contact')}</div></section>'''
-b+=sec(f'''<div class="grid3"><div class="rev"><h3>Prefer to talk?</h3><p><b>Call or WhatsApp:</b> <a href="{TEL}">07909 600964</a> or <a href="{WA}">WhatsApp</a><br><b>Email:</b> <a href="{MAIL}">albidriveways@gmail.com</a><br><b>Hours:</b> Monday to Saturday, 7am to 6pm. Closed Sunday.</p><div class="ctas"><a class="btn btn-dark" href="{TEL}">{PHONE} Call</a><a class="btn btn-wa" href="{WA}">{CHAT} WhatsApp</a></div></div>
-<div class="rev"><h3>What happens next?</h3><ol class="plain"><li><b>We get in touch</b> to talk through your project and book a convenient time to visit.</li><li><b>We visit and measure up</b>, and talk through options with you.</li><li><b>You get a clear, written quote</b> {ph('confirm quotes are written')} with no obligation.</li></ol></div>
-<div class="rev"><h3>Areas we cover</h3><p>{AREA_LINE} <a href="{{{{R}}}}areas-we-cover/">See all areas</a></p><h3 style="margin-top:14px">Why choose us</h3><p>More than 27 years' experience · Marshalls bricks · 10-year guarantee · Rated five stars by 160 customers on Google</p></div></div>''')
+b+=sec(f'''<div class="grid3"><div class="rev"><h3>Prefer to talk?</h3><p><b>Phone:</b> <a href="{TEL}">07909 600964</a><br><b>Email:</b> <a href="{MAIL}">albidriveways@gmail.com</a><br><b>Hours:</b> Monday to Saturday, 7am to 6pm. Closed Sunday.</p><div class="ctas"><a class="btn btn-dark" href="{TEL}">{PHONE} Call</a><a class="btn btn-wa" href="{WA}">{CHAT} WhatsApp</a></div></div>
+<div class="rev"><h3>What happens next?</h3><ol class="plain"><li><b>We get in touch</b> to talk through your project and book a convenient time to visit.</li><li><b>We visit and measure up</b>, and talk through options with you.</li><li><b>You get a clear, written quote</b> with no obligation.</li></ol></div>
+<div class="rev"><h3>Areas we cover</h3><p>{AREA_LINE} <a href="{{{{R}}}}areas-we-cover/">See all areas</a></p><h3 style="margin-top:14px">Why choose us</h3><p>More than 27 years' experience · High-quality materials · 10-year guarantee · Rated five stars by 160 customers on Google</p></div></div>''')
 page('contact','Free Driveway & Patio Quote | Contact Albi Driveways',"Request a free, no-obligation quote for a driveway, patio, fencing or turfing in Ruislip, Harrow, Uxbridge, Watford & nearby. Call or email us today.",b,None,'contact/')
 
 # ---------- AREAS (kept simple at the owner's request: short intro, compact town list, 45-minute line, quote CTA)
-b=hero(139,'Areas we cover','Areas We <span>Cover</span>',f"Albi Driveways is based in Ruislip and has worked for homeowners across North West London and the Watford area for more than 27 years. Wherever you are, you get the same quality work and a free, no-obligation quote.")
+b=hero(139,'','<span class="marked">Areas</span>',f"Based in Ruislip, we have been working for homeowners for more than 27 years. We cover North West and West London, from Watford and Uxbridge to Harrow, Ealing and Chiswick, and beyond. Wherever you are, you get the same high-quality work and a free, no-obligation quote.")
 b+=sec(f'<h2>Main towns we cover</h2>{chips(TOWNLINKS)}<p class="lead" style="margin-top:18px">We also work across West &amp; Central London, including <a href="{{{{R}}}}ealing/">Ealing</a>, Southall, Sudbury, <a href="{{{{R}}}}chiswick/">Chiswick</a>, <a href="{{{{R}}}}kensington-notting-hill/">Kensington</a> and <a href="{{{{R}}}}kensington-notting-hill/">Notting Hill</a>.</p>'+area_note())
 page('areas-we-cover',*META['/areas-we-cover/'],b,None,'areas-we-cover/',band=False)
 
@@ -357,24 +364,24 @@ def town(slug,title,desc,h1,img,k,intro,blocks,local,town_,why,also,nearby,svc,s
     for h,c in blocks: b+=sec(f'<h2>{h}</h2>{c}')
     if local: b+=sec(f'<h2>Local things to think about</h2>{ul(local)}','alt')
     b+=sec(f'<h2>{why}</h2>{ul([f"Local team, based in Ruislip {ph(chr(39)+"confirm Ruislip (HA4) base can be shown publicly"+chr(39)) if False else ""}".strip(), "More than 27 years' experience.", "10-year guarantee and free, no-obligation quotes.", "Rated five stars by 160 customers on Google."])}<p>{also}</p>')
-    b+=sec(cta(f'Get a free {"driveway" if k=="drive" else "fencing"} quote in {town_}.')+f'<h3 style="margin-top:30px">Nearby areas</h3><p class="links-row">{nearby}</p>','alt')
+    b+=sec(cta(f'Get a free {({"drive":"driveway ","fence":"fencing "}).get(k,"")}quote in {town_}.')+f'<h3 style="margin-top:30px">Nearby areas</h3><p class="links-row">{nearby}</p>','alt')
     sch={"@context":"https://schema.org","@type":"Service","name":svc,"serviceType":svctype,"url":"https://www.albidriveways.com/"+slug,"provider":{"@id":"https://www.albidriveways.com/#business"},"areaServed":{"@type":"City","name":town_}}
     page(slug,title,desc,b,[sch],'areas-we-cover/')
-town('driveways-ruislip','Driveways Ruislip | Block Paving HA4 | Albi Driveways',"Block-paving driveways in Ruislip HA4 from a local Ruislip team with 27+ years' experience. Marshalls bricks, guaranteed work. Get your free quote today.",'Block-Paving Driveways in <span>Ruislip</span>',139,'drive',
+town('driveways-ruislip','Driveways Ruislip | Block Paving HA4 | Albi Driveways',"Block-paving driveways in Ruislip HA4 from a local team with 27+ years' experience. High-quality materials, 10-year guarantee. Get your free quote today.",'Block-Paving Driveways in <span>Ruislip</span>',139,'drive',
  f"Ruislip is home for Albi Driveways. We are based here in HA4 and have spent more than 27 years laying block-paving driveways for neighbours across Ruislip, Ruislip Manor and South Ruislip. If you are looking for a local driveway company that knows the area and takes pride in the finish, we would love to help.",
- [("Driveways that suit Ruislip homes","<p>Much of Ruislip was built in the 1920s and 1930s, when the Metropolitan line arrived and “Metro-land” estates spread out from the High Street and Ruislip Manor. Many of those semi-detached and terraced houses were built before most families owned cars. Today their front gardens are often turned into driveways, or older drives are extended to fit a second car.</p><p>A block-paving driveway is a great fit for these homes. You can choose a colour and pattern that suits the brickwork of a 1930s semi, and keep a planted border to soften the front of the house. We use quality materials, including Marshalls bricks, so it looks good for years.</p>")],
- ["<b>Trees and verges:</b> Many Ruislip roads are tree-lined with grass verges. We will plan your driveway around existing trees and the access to the road."],
+ [("Driveways that suit Ruislip homes","<p>As a Ruislip company, we are close by when you want to talk through your plans. We can help whether you are:</p>"+ul(["<b>Making room to park:</b> turning a front garden into a driveway.","<b>Adding space:</b> extending the drive you have to fit another car.","<b>Starting again:</b> replacing a tired old drive with new block paving."])+"<p>You choose the colour and pattern, and we can keep a planted border to soften the front of the house. We use high-quality materials, so it looks good for years.</p>")],
+ [],
  'Ruislip','Why choose a local Ruislip driveway company?','We also lay patios, put up fencing and lay turf in Ruislip. See our <a href="{{R}}fencing-ruislip/">Fencing in Ruislip</a> page, or our <a href="{{R}}patios/">Patios</a> and <a href="{{R}}turfing-garden/">Garden</a> services.',
  '<a href="{{R}}driveways-eastcote/">Driveways in Eastcote</a> · <a href="{{R}}driveways-pinner/">Driveways in Pinner</a> · Ickenham · Northwood · <a href="{{R}}areas-we-cover/">All areas</a>','Block-paving driveways in Ruislip','Block-paving driveway installation')
-town('driveways-eastcote','Driveways Eastcote | Block Paving HA5 | Albi Driveways',"Block-paving driveways in Eastcote HA5, just next door to our Ruislip base. 27+ years' experience, Marshalls bricks, guaranteed work. Free quote today.",'Block-Paving Driveways in <span>Eastcote</span>',82,'drive',
+town('driveways-eastcote','Driveways Eastcote | Block Paving HA5 | Albi Driveways',"Block-paving driveways in Eastcote HA5, just next door to our Ruislip base. 27+ years' experience, high-quality materials, guaranteed work. Free quote.",'Block-Paving Driveways in <span>Eastcote</span>',82,'drive',
  f"Eastcote sits right next door to our Ruislip base, so we are often working on driveways around Field End Road, Eastcote village and the roads between Eastcote and Northwood Hills. If you want a smart, hard-wearing block-paving driveway from a local team with more than 27 years' experience, Albi Driveways is here to help.",
- [("Driveways for Eastcote's 1930s homes","<p>Like much of this part of Hillingdon, Eastcote grew quickly in the 1930s after the Metropolitan and Piccadilly line station opened. Many roads are lined with semi-detached houses with bay windows, often with a front garden that is just big enough for a car or two.</p><p>That makes Eastcote a perfect place for a well-designed block-paving driveway. A good design can:</p>"+ul(["give you <b>off-street parking for one or two cars</b>,","<b>keep some planting</b> at the front so the house still looks welcoming,","<b>match the style of the house</b>, with colours that suit 1930s brickwork."])+"<p>We use quality materials, including Marshalls bricks.</p>")],
+ [("Block-paving driveways for Eastcote homes","<p>Whether you want space for another car or an old drive replaced, we will help you choose a layout that works for your home. A well-designed block-paving driveway can:</p>"+ul(["give you <b>off-street parking for one or two cars</b>","<b>keep some planting</b> at the front so the house still looks welcoming","<b>match the style of your house</b>, with colours that suit the brickwork"])+"<p>We use high-quality materials, and all our work comes with a 10-year guarantee.</p>")],
  ["<b>Shared and narrow frontages:</b> Many semis have narrow frontages next to a neighbour's drive. We plan the edges and levels carefully so your new driveway sits neatly alongside next door."],
  'Eastcote','Why Eastcote homeowners choose us','We also lay patios, put up fencing and lay turf in Eastcote: see <a href="{{R}}patios/">Patios</a>, <a href="{{R}}fencing/">Fencing</a> and <a href="{{R}}turfing-garden/">Garden</a>.',
  '<a href="{{R}}driveways-ruislip/">Driveways in Ruislip</a> · <a href="{{R}}driveways-pinner/">Driveways in Pinner</a> · Northwood · <a href="{{R}}areas-we-cover/">All areas</a>','Block-paving driveways in Eastcote','Block-paving driveway installation')
-town('driveways-pinner','Driveways Pinner | Block Paving HA5 | Albi Driveways',"Block-paving driveways in Pinner HA5, from period homes to 1930s semis. 27+ years' experience, Marshalls bricks, guaranteed work. Get your free quote.",'Block-Paving Driveways in <span>Pinner</span>',103,'drive',
- f"Pinner has a character all of its own, from the historic High Street with its timber-framed buildings to the leafy roads around Pinner Memorial Park and Pinner Hill. Albi Driveways has been laying block-paving driveways across this part of North West London for more than 27 years, and we enjoy creating driveways that fit Pinner's mix of homes.",
- [("A driveway that suits your Pinner home","<p>Pinner has a wide range of houses:</p>"+ul(["<b>1930s semi-detached houses</b> around Rayners Lane, Pinner Green and North Harrow, where the front garden is often converted to parking.","<b>Larger detached homes</b> towards Pinner Hill and Hatch End, where a wider driveway may need to fit several cars and a turning space.","<b>Older period properties</b> near the village centre, where a more traditional look often suits best."])+"<p>We use quality materials, including Marshalls bricks.</p>")],
+town('driveways-pinner','Driveways Pinner | Block Paving HA5 | Albi Driveways',"Block-paving driveways in Pinner HA5, planned around your home. 27+ years' experience, high-quality materials, 10-year guarantee. Get your free quote.",'Block-Paving Driveways in <span>Pinner</span>',103,'drive',
+ f"From the High Street to the leafy roads around Pinner Memorial Park and Pinner Hill, we know Pinner well. Albi Driveways has been laying block-paving driveways across this part of North West London for more than 27 years, and we enjoy creating driveways that fit Pinner's mix of homes.",
+ [("A block-paving driveway to suit your Pinner home","<p>Every home is different, so we plan each driveway around the space you have and how you use it:</p>"+ul(["<b>Smaller front gardens</b> around Rayners Lane, Pinner Green and North Harrow: a neat layout that makes room for parking.","<b>Larger driveways</b> towards Pinner Hill and Hatch End: space for several cars, with room to turn.","<b>Homes near the village centre:</b> colours and patterns with a more traditional look."])+"<p>We use high-quality materials, and your new driveway is backed by our 10-year guarantee.</p>")],
  ["<b>Larger and sloping plots:</b> Some Pinner driveways are long or sit on a slope. We plan levels and edges carefully so the finished drive looks neat and works well day to day."],
  'Pinner','Why choose Albi Driveways in Pinner?','We also lay patios and put up fencing in Pinner: see <a href="{{R}}patios/">Patios</a> and <a href="{{R}}fencing/">Fencing</a>.',
  '<a href="{{R}}driveways-eastcote/">Driveways in Eastcote</a> · <a href="{{R}}driveways-ruislip/">Driveways in Ruislip</a> · Northwood · Harrow · <a href="{{R}}areas-we-cover/">All areas</a>','Block-paving driveways in Pinner','Block-paving driveway installation')
@@ -384,28 +391,19 @@ town('fencing-ruislip','Fencing Ruislip | Garden Fences HA4 | Albi Driveways',"N
  ["<b>Talk to your neighbours:</b> With so many shared boundaries in Ruislip's semis and terraces, it is worth agreeing the plan with your neighbour before work starts, and checking your deeds for who owns which fence.","<b>Gardens backing onto woods and open space:</b> Gardens near Ruislip Woods, Park Wood or the Lido can face more wind and wildlife, so a solidly built fence matters even more."],
  'Ruislip','Why choose us for fencing in Ruislip?','Planning more garden work? We also lay <a href="{{R}}patios/">patios</a> and <a href="{{R}}turfing-garden/">garden work</a>, and build <a href="{{R}}driveways-ruislip/">driveways in Ruislip</a>.',
  '<a href="{{R}}fencing-northwood/">Fencing in Northwood</a> · Eastcote · Ickenham · <a href="{{R}}areas-we-cover/">All areas</a>','Garden fencing in Ruislip','Fencing installation')
-town('fencing-northwood','Fencing Northwood | Garden Fences HA6 | Albi Driveways',"Garden fencing installed and replaced in Northwood and Northwood Hills HA6. Local team, 27+ years' experience, guaranteed work. Free, no-obligation quote.",'Garden Fencing in <span>Northwood</span>',28,'fence',
- f"Northwood is one of the greenest corners of North West London, surrounded by Copse Wood, Ruislip Woods and open countryside towards Moor Park. Many homes here have generous gardens and long boundaries, so good, solid fencing really matters. Albi Driveways is based just down the road in Ruislip and has more than 27 years' experience working on gardens across Northwood and Northwood Hills.",
- [("Fencing for Northwood's larger gardens","<p>Northwood has many large detached and semi-detached homes, often from the early and mid-twentieth century, with big back gardens. That usually means:</p>"+ul(["<b>Longer runs of fencing</b>, sometimes on more than one side of the garden.","<b>More exposure to wind</b>, especially for gardens backing onto woodland or open ground.","<b>Privacy</b> between neighbouring gardens and from nearby paths."])+"<p>We put up new fencing, replace old or leaning fences.</p>")],
- ["<b>Woodland edges:</b> If your garden backs onto Copse Wood, Ruislip Woods or other green space, a well-built fence helps keep your garden secure and private. Posts need to be set firmly to cope with exposed spots."],
- 'Northwood','Why choose Albi Driveways in Northwood?','We also lay <a href="{{R}}patios/">patios</a>, <a href="{{R}}turfing-garden/">turf</a> and <a href="{{R}}driveways/">block-paving driveways</a> in Northwood.',
- '<a href="{{R}}fencing-ruislip/">Fencing in Ruislip</a> · Eastcote · Pinner · <a href="{{R}}areas-we-cover/">All areas</a>','Garden fencing in Northwood','Fencing installation')
+town('fencing-northwood','Driveways, Patios & Fencing Northwood | Albi Driveways',"Block-paving driveways, patios and garden fencing in Northwood and Northwood Hills HA6. Local team, 27+ years' experience, 10-year guarantee. Free quote.",'Driveways, Patios &amp; Fencing in <span>Northwood</span>',72,'all',
+ f"Northwood is one of the greenest corners of North West London, surrounded by Copse Wood, Ruislip Woods and open countryside towards Moor Park. Many homes here have generous gardens and long boundaries. We lay block-paving driveways and patios and put up solid garden fencing to suit them. Albi Driveways is based just down the road in Ruislip and has more than 27 years' experience working across Northwood and Northwood Hills.",
+ [("Block-paving driveways in Northwood","<p>We plan your driveway around the space you have and how you use it:</p>"+ul(["<b>New driveways</b>, laid on a properly prepared base.","<b>Replacement driveways</b>, when the old surface is worn, cracked or sinking.","<b>Extra parking</b>, by extending the drive you already have."])+'<p>See photos of our work on the <a href="{{R}}driveways/">Driveways</a> page.</p>'),
+  ("Patios for Northwood gardens","<p>A patio gives you somewhere to enjoy the garden. We help you choose a design that suits your space:</p>"+ul(["<b>Dining and entertaining</b>, with room for a table, chairs and a barbecue.","<b>A quiet seating area</b>, in the sun or in the shade.","<b>A smooth step out</b> from the house to the garden."])+'<p>See photos of our work on the <a href="{{R}}patios/">Patios</a> page.</p>'),
+  ("Fencing for Northwood's larger gardens","<p>Many Northwood homes have big back gardens. That usually means:</p>"+ul(["<b>Longer runs of fencing</b>, sometimes on more than one side of the garden.","<b>More exposure to wind</b>, especially for gardens backing onto woodland or open ground.","<b>Privacy</b> between neighbouring gardens and from nearby paths."])+"<p>We put up new fencing and replace old or leaning fences.</p>")],
+ [],
+ 'Northwood','Why choose Albi Driveways in Northwood?','We also lay <a href="{{R}}turfing-garden/">turf</a> in Northwood.',
+ '<a href="{{R}}fencing-ruislip/">Fencing in Ruislip</a> · Eastcote · Pinner · <a href="{{R}}areas-we-cover/">All areas</a>','Driveways, patios and fencing in Northwood','Block-paving driveway, patio and fencing installation')
 
 # ---------- REVIEWS
-b=hero(9,'Reviews','What Our <span>Customers Say</span>',f'Albi Driveways is rated 5.0 on Google, from 160 reviews.')
+b=hero(9,'','<span class="marked">What Our Customers Say</span>','<span class="brand brand-inline"><img src="{{R}}assets/logo-on-dark.png" alt=""><span>ALBI <em>DRIVEWAYS</em></span></span> is rated 5.0 on Google, from 160 reviews.')
 b+=sec(f'<div class="rev-head"><h2>Google reviews</h2><div class="score"><div class="n">5.0</div><div><div class="stars">★★★★★</div><div class="g">from 160 Google reviews</div></div></div></div>'+review_cards(RQ('Parina P','Greg Dunn','Uma Venkataraman','Josh Smith','S Patel','Debbie Williams'), more=False))
 page('reviews',*META['/reviews/'],b,None,'reviews/')
-
-# ---------- BRICKWORK (optional, unconfirmed)
-bfaq=[("Can you build brick steps as part of a new patio?","Yes. We can design and build brick steps at the same time as your patio, so everything matches "+ph("confirm")+"."),("Is your brickwork guaranteed?","Yes. Our work comes with a 10-year guarantee.")]
-b=f'<div class="warnbar">{ph("OPTIONAL PAGE: brickwork is NOT confirmed by the owner. Publish only if Algen confirms brickwork is offered.")}</div>'
-b+=hero(47,'Brickwork','Brickwork in <span>Ruislip and North West London</span>',f"Good brickwork adds structure and character to any outdoor space. Whether you need steps between garden levels, a low wall around a patio or a neat brick border, Albi Driveways can build it to a high standard. Based in Ruislip, we have more than 27 years' experience transforming outdoor spaces across North West London, and brickwork is often the finishing touch that pulls a project together {ph('confirm')}.")
-b+=sec(f'<div class="two-col"><div><h2>Our brickwork services {ph("confirm full list")}</h2>{ul(["<b>Brick steps:</b> solid, safe steps from the house to the garden or between levels, built to suit your patio and home.",f"<b>Garden walls:</b> low walls to frame a patio or garden, divide the garden or create raised beds {ph('confirm wall types and heights')}.","<b>Brick edging:</b> crisp borders for patios, paths and gardens.",f"<b>Driveway brickwork:</b> brick piers, entrance walls or edging to finish a new driveway {ph('confirm')}."])}</div><div><h2>Built to match your home</h2><p>Many homes around Ruislip, Eastcote and Pinner are 1920s and 1930s houses with distinctive brickwork. We aim to choose bricks and finishes that sit comfortably alongside your house, so new work looks like it belongs {ph("confirm how bricks are chosen/matched")}. Where it suits, we use quality materials, including Marshalls bricks.</p></div></div>')
-b+=sec('<h2>How we work</h2>'+ol([("Free visit and quote","We look at the space, talk through what you want and give you a clear, no-obligation quote."),("Agreeing the design","Size, shape, brick and finish are confirmed with you before work starts."),("Groundwork","The area is prepared so the brickwork has a solid base "+ph("confirm")+"."),("Building","Laid in neat, level courses with tidy pointing."),("Tidy-up","We clear away and leave everything clean.")])+f'<p class="note">{STEPSC}</p>','dark')
-b+=sec(f'<p>Brickwork works best planned together with a new patio or driveway, so steps, walls and edging all match. See our <a href="{{{{R}}}}patios/">Patios</a> and <a href="{{{{R}}}}driveways/">Driveways</a> pages.</p>')
-b+=pgsec('brick','brickwork')
-b+=sec('<h2>Brickwork FAQs</h2>'+faq(bfaq)+cta('Planning steps, a wall or other brickwork?'),'alt')
-page('brickwork','Brickwork Ruislip | Brick Steps & Walls | Albi Driveways',"Brick steps, garden walls and brick edging in Ruislip, Pinner, Harrow & North West London. 27+ years' experience, guaranteed work. Free quote.",b,[faqschema(bfaq)],'')
 
 # ---------- WEST & CENTRAL LONDON LOCATION PAGES (copy from the SEO pack, section 2c; same layout as the town pages)
 DOC=open(os.path.join(SEO,'doc-copy-west-central-london.md'),encoding='utf-8').read()
@@ -415,7 +413,7 @@ def md(t,pg):
     t=re.sub(r'\[((?:CONFIRM|ADD REAL)[^\]]*)\]',lambda m:C(m.group(1),pg),t)
     t=re.sub(r'\*\*(.+?)\*\*',r'<b>\1</b>',t)
     t=t.replace('<b>albidriveways@gmail.com</b>',f'<a href="{MAIL}"><b>albidriveways@gmail.com</b></a>')
-    t=re.sub(r'<b>07909 600964 (<mark.*?</mark>)</b>',lambda m:f'<a href="{TEL}"><b>07909 600964</b></a> '+m.group(1),t)
+    t=re.sub(r'Call <b>07909 600964(?: <mark.*?</mark>)?</b>',f'<a href="{TEL}" aria-label="Call 07909 600964"><b>Call us</b></a>',t)
     return t
 def blocks(lines,pg):
     out=[];bul=[];para=[]
@@ -472,7 +470,7 @@ def wcl_page(slug,img,label):
 wcl_page('ealing',139,'Ealing')
 wcl_page('chiswick',117,'Chiswick')
 wcl_page('kensington-notting-hill',16,'Notting Hill · Holland Park · Kensington')
-assert faqschema(hfaq)==J('home.faq') and faqschema(bfaq)==J('brickwork.faq'), 'home/brickwork FAQ schema differs from pack'
+assert faqschema(hfaq)==J('home.faq'), 'home FAQ schema differs from pack'
 assert BUILT==set(META),('pages vs meta.csv',set(META)^BUILT)
 
 open(os.path.join(OUT,'robots.txt'),'w').write("User-agent: *\nDisallow: /\n")
