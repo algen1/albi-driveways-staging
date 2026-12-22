@@ -74,7 +74,7 @@ def page(slug,title,desc,body,schema=None,active='',band=True):
     )
     doc=f'''<!doctype html><html lang="en-GB"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="robots" content="noindex, nofollow">
+<meta name="google-site-verification" content="iUCwmIjI4PUmZpUyyOYjjDVDDZ0ITuk0__mTYskekpc">
 <title>{html.escape(title)}</title>
 <meta name="description" content="{html.escape(desc)}">
 <meta property="og:type" content="website">
@@ -86,6 +86,7 @@ def page(slug,title,desc,body,schema=None,active='',band=True):
 <meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Block-paving driveway laid by Albi Driveways">
 <meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="{html.escape(title)}">
 <link rel="icon" href="{LOGO}">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Semi+Condensed:wght@700;800&amp;family=Inter:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet">
@@ -105,7 +106,7 @@ def page(slug,title,desc,body,schema=None,active='',band=True):
 <div><h4>Services</h4><a href="{L('driveways/')}">Driveways</a><a href="{L('patios/')}">Patios</a><a href="{L('fencing/')}">Fencing</a><a href="{L('turfing-garden/')}">Garden work</a><span>Drainage</span></div>
 <div><h4>Local pages</h4><a href="{L('driveways-ruislip/')}">Driveways Ruislip</a><a href="{L('driveways-eastcote/')}">Driveways Eastcote</a><a href="{L('driveways-pinner/')}">Driveways Pinner</a><a href="{L('fencing-ruislip/')}">Fencing Ruislip</a><a href="{L('fencing-northwood/')}">Fencing Northwood</a><a href="{L('areas-we-cover/')}">All areas</a></div>
 <div><h4>Contact</h4><a href="{TEL}" aria-label="Call 07909 600964">Call</a><a href="{WA}">WhatsApp</a><a href="{MAIL}">albidriveways@gmail.com</a><a href="{L('contact/')}">Free quote form</a><a href="{INSTA_URL}">Instagram</a><a href="{GBP}">Google reviews</a></div>
-</div><div class="copy">© 2026 Albi Driveways</div></div></footer>
+</div><div class="copy">© 2026 Albi Driveways · <a href="{L('privacy/')}">Privacy policy</a></div></div></footer>
 <div class="mbar"><a href="{TEL}">{PHONE} Call</a><a href="{WA}">{CHAT} WhatsApp</a><a href="{L('contact/')}">Free quote</a></div>
 <script src="{pre}assets/site.js"></script>
 </body></html>'''
@@ -142,14 +143,15 @@ def hero(img,eyebrow,h1,sub,form=False):
     return f'<section class="{cls}"><img src="{U(img,1920,1100)}" alt="{ALT.get("drive")}" fetchpriority="high">{wrap}{brow}<h1>{h1}</h1><p class="sub">{sub}</p>{ctas}</div>{f}</div></section>'
 
 def quoteform(k):
-    return f'''<form class="quote-card" data-preview novalidate id="quote-{k}"><div class="quote-intro"><h3>Get your free quote</h3><p>Tell us about your project. We'll get back to you within one day.</p></div>
+    return f'''<form class="quote-card" data-quote method="post" id="quote-{k}"><div class="quote-intro"><h3>Get your free quote</h3><p>Tell us about your project. We'll get back to you within one day.</p></div>
 <label>Name *<input name="name" autocomplete="name" required placeholder="Your name"></label>
 <label>Phone *<input name="phone" type="tel" autocomplete="tel" required placeholder="07…"></label>
 <label>Email *<input name="email" type="email" autocomplete="email" required placeholder="you@example.com"></label>
 <label>Tell us about your project<textarea name="message" rows="3" placeholder="Your message"></textarea></label>
 <button class="btn btn-red" type="submit">Send my quote request</button>
-<div class="preview-note" hidden>Sorry, this form is not connected yet, so your request has not been sent. Please <a href="{TEL}" aria-label="Call 07909 600964">call us</a>, message us on <a href="{WA}">WhatsApp</a> or email <a href="{MAIL}">albidriveways@gmail.com</a>.</div>
-<small>Prefer to talk? <a href="{TEL}" aria-label="Call 07909 600964">Call</a> or <a href="{WA}">WhatsApp</a></small></form>'''
+<div class="form-note" role="status" tabindex="-1" hidden></div>
+<template class="form-error">Sorry, your request could not be sent. Please try again, <a href="{TEL}" aria-label="Call 07909 600964">call us</a>, message us on <a href="{WA}">WhatsApp</a> or email <a href="{MAIL}">albidriveways@gmail.com</a>.</template>
+<small>Prefer to talk? <a href="{TEL}" aria-label="Call 07909 600964">Call</a> or <a href="{WA}">WhatsApp</a><br>We only use your details to reply to you. <a href="{{{{R}}}}privacy/">Privacy policy</a></small></form>'''
 
 def faq(items):
     return '<div class="faq">'+''.join(f'<details><summary>{q}</summary><p>{a}</p></details>' for q,a in items)+'</div>'
@@ -470,9 +472,19 @@ def wcl_page(slug,img,label):
 wcl_page('ealing',139,'Ealing')
 wcl_page('chiswick',117,'Chiswick')
 wcl_page('kensington-notting-hill',16,'Notting Hill · Holland Park · Kensington')
+b='<section class="hero hero-s privacy-top"><div class="wrap"><h1>Privacy <span>Policy</span></h1><p class="sub">How Albi Driveways looks after your details.</p></div></section>'
+b+=sec(f'''<h2>Who we are</h2><p>Albi Driveways is a family-run business based in Ruislip (HA4). We are responsible for the personal details you give us. You can reach us at <a href="{MAIL}">albidriveways@gmail.com</a> or on <a href="{TEL}">07909 600964</a>.</p>
+<h2>What we collect</h2><p>When you send the quote form, we receive your name, phone number, email address and anything you write in the message. If you call, email or WhatsApp us, we receive the details you share with us that way.</p>
+<h2>How we use it</h2><p>We use your details to reply to you, prepare your quote and carry out any work you ask us to do. The law allows this because you have asked us for a quote or a service, and because we need to run our business and keep proper records. We do not sell your details.</p>
+<h2>Who else handles it</h2><p>Our website and quote form are run on Wix, which stores the requests you send us. Our emails are handled by Google, and WhatsApp messages by WhatsApp. The website also loads its lettering from Google Fonts, which means Google receives your internet (IP) address. Some of these companies may store information outside the UK, under their own data protection safeguards.</p>
+<h2>How long we keep it</h2><p>We keep your details only for as long as we need them to deal with your enquiry, carry out and guarantee our work, and meet our legal and tax duties.</p>
+<h2>Cookies</h2><p>Wix may use cookies that are needed to keep the website secure and working.</p>
+<h2>Your rights</h2><p>You can ask to see the details we hold about you, have them corrected or deleted, ask us to limit how we use them, object to us using them, or ask for a copy to take elsewhere. Just email or call us. If you are unhappy with how we have handled your details, you can complain to the Information Commissioner's Office at <a href="https://ico.org.uk/make-a-complaint/">ico.org.uk</a>.</p>
+<p>Last updated: December 2026</p>''','privacy-text')
+page('privacy',*META['/privacy/'],b,[],'')
 assert faqschema(hfaq)==J('home.faq'), 'home FAQ schema differs from pack'
 assert BUILT==set(META),('pages vs meta.csv',set(META)^BUILT)
 
-open(os.path.join(OUT,'robots.txt'),'w').write("User-agent: *\nDisallow: /\n")
+open(os.path.join(OUT,'robots.txt'),'w').write("User-agent: *\nAllow: /\n")
 json.dump(sorted(PH),open(os.path.join(DATA,'placeholders.json'),'w'),indent=1,ensure_ascii=False)
 print(len(PH),'placeholders')

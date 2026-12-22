@@ -2,7 +2,7 @@
 
 Usage:  python3 src/seocheck.py [BASE_URL]
 Without BASE_URL it reads dist/. With one it fetches each page from the live site.
-Checks on every page: noindex, nofollow (remove at launch) and no STAGING wording; title and meta description equal
+Checks on every page: no noindex tag and no STAGING wording; title and meta description equal
 src/data/seo/meta.csv; every JSON-LD block parses; every FAQPage question and answer is visible
 on the page; the expected pack JSON-LD files are present unchanged.
 """
@@ -15,13 +15,13 @@ EXPECT={'/':['localbusiness','home.faq']}
 for s in ['ealing','chiswick','kensington-notting-hill']: EXPECT[f'/{s}/']=[s+'.service',s+'.faq']
 base=sys.argv[1].rstrip('/') if len(sys.argv)>1 else None
 def get(route):
-    if base: return urllib.request.urlopen(base+route+'index.html',timeout=30).read().decode('utf-8')
+    if base: return urllib.request.urlopen(base+(route.rstrip('/') or '/'),timeout=30).read().decode('utf-8')
     return open(os.path.join(ROOT,'dist',route.strip('/'),'index.html'),encoding='utf-8').read()
 txt=lambda t: html.unescape(re.sub(r'<[^>]+>','',re.sub(r'\s*<mark.*?</mark>','',t))).strip()
 bad=0; blocks=0; faqs=0
 for route,(t,d) in META.items():
     h=get(route); errs=[]
-    if '<meta name="robots" content="noindex, nofollow">' not in h: errs.append('noindex missing')
+    if 'noindex' in h: errs.append('noindex present')
     if 'STAGING' in h: errs.append('staging wording present')
     if [html.unescape(x) for x in re.findall(r'<title>(.*?)</title>',h)]!=[t]: errs.append('title')
     if [html.unescape(x) for x in re.findall(r'<meta name="description" content="([^"]*)">',h)]!=[d]: errs.append('description')

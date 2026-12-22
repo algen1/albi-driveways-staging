@@ -1,0 +1,28 @@
+---
+const { head, body } = Astro.props;
+---
+<!doctype html>
+<html lang="en-GB">
+	<head>
+		<Fragment set:html={head} />
+		<script is:inline>
+			/* Visitors are not tracked: only essential cookies unless they choose otherwise. */
+			(function () {
+				var done = false;
+				function deny() {
+					var m = window.consentPolicyManager;
+					if (done || !m) return;
+					done = true;
+					if (!m.getCurrentConsentPolicy().defaultPolicy) return;
+					m.setConsentPolicy({ functional: false, analytics: false, advertising: false, dataToThirdParty: false },
+						function () {}, function () { done = false; });
+				}
+				window.addEventListener('consentPolicyManagerReady', deny);
+				document.addEventListener('consentPolicyManagerReady', deny);
+				document.addEventListener('DOMContentLoaded', deny);
+				window.addEventListener('load', function () { deny(); setTimeout(deny, 1500); });
+			})();
+		</script>
+	</head>
+	<body><Fragment set:html={body} /></body>
+</html>

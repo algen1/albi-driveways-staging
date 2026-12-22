@@ -1,5 +1,64 @@
-document.querySelectorAll('form[data-preview]').forEach(function(f){
-  f.addEventListener('submit',function(e){e.preventDefault();var n=f.querySelector('.preview-note');if(n){n.hidden=false;n.scrollIntoView({block:'nearest',behavior:'smooth'});}});
+/* Quote form: sends to the "Contact Form" in the Albi Driveways Wix dashboard.
+   The client ID is a public visitor ID, not a password. */
+const WIX_CLIENT_ID = 'b9bf72f0-c6d7-4d40-ae6e-f969ad456fba';
+const WIX_FORM_ID = '33ed60ba-95a9-4826-add8-1cbb51134662';
+async function wixPost(path, body, token) {
+  const res = await fetch('https://www.wixapis.com' + path, {
+    method: 'POST',
+    headers: Object.assign({ 'Content-Type': 'application/json' }, token ? { Authorization: token } : {}),
+    body: JSON.stringify(body)
+  });
+  if (!res.ok) throw new Error('Wix ' + res.status + ' ' + await res.text());
+  return res.json();
+}
+function ukPhone(value) {
+  const n = value.replace(/\(0\)/g, '').replace(/[^\d+]/g, '')
+    .replace(/^00/, '+').replace(/^0/, '+44').replace(/^44/, '+44');
+  return /^\+44[1-9]\d{8,9}$/.test(n) ? n : '';
+}
+document.querySelectorAll('form[data-quote]').forEach(form => {
+  const note = form.querySelector('.form-note');
+  const button = form.querySelector('button[type=submit]');
+  const phone = form.elements.phone;
+  const label = button.textContent;
+  phone.addEventListener('input', () => phone.setCustomValidity(''));
+  function show(ok) {
+    note.classList.toggle('ok', ok);
+    if (ok) note.textContent = "Thank you, we've got your request. We'll get back to you within one day.";
+    else note.innerHTML = form.querySelector('.form-error').innerHTML;
+    note.hidden = false;
+    note.focus();
+  }
+  button.addEventListener('click', () => {
+    phone.setCustomValidity(phone.value && !ukPhone(phone.value) ? 'Please enter a full UK phone number' : '');
+  });
+  form.addEventListener('submit', async event => {
+    event.preventDefault();
+    if (button.disabled) return;
+    const get = key => form.elements[key].value.trim();
+    const [first, ...rest] = get('name').split(/\s+/);
+    const values = { first_name: first, email_d952: get('email'), phone_5d87: ukPhone(get('phone')) };
+    if (!first || !values.phone_5d87) { (first ? phone : form.elements.name).focus(); return; }
+    if (rest.length) values.last_name = rest.join(' ');
+    if (get('message')) values.write_a_message = get('message');
+    button.disabled = true;
+    button.textContent = 'Sending…';
+    note.hidden = true;
+    try {
+      const auth = await wixPost('/oauth2/token', { clientId: WIX_CLIENT_ID, grantType: 'anonymous' });
+      const { submission } = await wixPost('/form-submission-service/v4/submissions',
+        { submission: { formId: WIX_FORM_ID, submissions: values } }, auth.access_token);
+      if (!submission || !['CONFIRMED', 'PENDING'].includes(submission.status)) throw new Error('Not accepted');
+      form.reset();
+      show(true);
+    } catch (error) {
+      console.error(error);
+      show(false);
+    } finally {
+      button.disabled = false;
+      button.textContent = label;
+    }
+  });
 });
 const menu = document.getElementById('menu');
 const toggle = document.querySelector('.burger');
